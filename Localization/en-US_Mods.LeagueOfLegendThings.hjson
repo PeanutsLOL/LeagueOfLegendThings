@@ -317,6 +317,9 @@ Projectiles: {
 	ArcaneCometProj.DisplayName: Arcane Comet Proj
 	FirstStrikeProj.DisplayName: First Strike Proj
 	TrueIceBowAsheProjectile.DisplayName: True Ice Bow Ashe Projectile
+	TrueIceBowQueenAsheProjectile.DisplayName: Queen's Ice Arrow
+	TrueIceBowHighNoonAsheProjectile.DisplayName: Sunfire Arrow
+	TrueIceBowCosmicQueenAsheProjectile.DisplayName: Starfall Arrow
 }
 
 Configs: {
@@ -498,8 +501,29 @@ Items: {
 
 	TrueIceBowAshe: {
 		DisplayName: True Ice Bow
-		Description: A bow imbued with the power of ice. Attacks have a chance to fire an icy arrow that deals extra damage and slows enemies.
+		Description: A bow imbued with frost. Hits build Ranger's Focus (max 4 stacks; clears after about 2s without a hit). At 4 stacks, right-click to trigger Q: rapid fire for 5s; hits refresh the duration. Counterplay: taking more than 50 damage in one hit, or missing two consecutive Q volleys, immediately interrupts rapid fire and puts Q on a 5s cooldown (a heavy hit triggers the cooldown even if Q is not active).
 		FlavorText: This bow once belonged to a legendary frost archer, who left countless legendary stories on the battlefield with it.
+		Tooltip: ""
+	}
+
+	TrueIceBowQueenAshe: {
+		DisplayName: Queen's True Ice Bow
+		Description: Queen Ashe's advanced True Ice Bow. Arrows pierce 2 enemies and inflict Frostburn (4s) and Slow (3s). Hits build Ranger's Focus (max 4 stacks; clears after about 2s without a hit). At 4 stacks, right-click to trigger Q: a rapid five-arrow volley for 5s, each arrow dealing 40% damage; hits refresh the duration. Counterplay: taking more than 50 damage in one hit, or missing two consecutive Q volleys, immediately interrupts rapid fire and puts Q on a 5s cooldown (a heavy hit triggers the cooldown even if Q is not active).
+		FlavorText: On the day the crown was set, even the northern winter bowed.
+		Tooltip: ""
+	}
+
+	TrueIceBowHighNoonAshe: {
+		DisplayName: High Noon True Ice Bow
+		Description: A True Ice Bow infused with solar power. Arrows pierce 3 enemies, ignore 6 defense, and inflict Hellfire (5s) and Daybreak (5s). Hits build Ranger's Focus (max 4 stacks; clears after about 2s without a hit). At 4 stacks, right-click to trigger Q: a rapid five-arrow volley for 5s, each arrow dealing 46% damage, with a faster and slightly wider fan; hits refresh the duration. Counterplay: taking more than 50 damage in one hit, or missing two consecutive Q volleys, immediately interrupts rapid fire and puts Q on a 5s cooldown (a heavy hit triggers the cooldown even if Q is not active).
+		FlavorText: Under the high noon sun, even the wind steps aside for her.
+		Tooltip: ""
+	}
+
+	TrueIceBowCosmicQueenAshe: {
+		DisplayName: Cosmic Queen's True Ice Bow
+		Description: The Cosmic Queen's ultimate True Ice Bow. Arrows pierce 5 enemies, have 15 armor penetration, and inflict Star-Eclipse armor break (5s), Daybreak (5s), and Frostburn (4s). Hits build Ranger's Focus (max 4 stacks; clears after about 2s without a hit). At 4 stacks, right-click to trigger Q: a rapid seven-arrow star volley for 5s, each arrow dealing 38% damage, with a faster and wider fan; hits refresh the duration. Counterplay: taking more than 50 damage in one hit, or missing two consecutive Q volleys, immediately interrupts rapid fire and puts Q on a 5s cooldown (a heavy hit triggers the cooldown even if Q is not active).
+		FlavorText: The trails her arrows leave behind become new constellations.
 		Tooltip: ""
 	}
 }

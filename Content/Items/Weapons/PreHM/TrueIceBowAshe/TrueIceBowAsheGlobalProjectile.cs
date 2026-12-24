@@ -6,6 +6,8 @@ namespace LeagueOfLegendThings.Content.Items.Weapons.PreHM.TrueIceBowAshe
     public class TrueIceBowAsheGlobalProjectile : GlobalProjectile
     {
         public bool IsFromTrueIceBow;
+        // 右键 Q 连射时标记该箭属于哪一轮齐射；0 表示普通射击。由玩家端 RangersFocusPlayer 结算命中/未命中。
+        public int RapidRoundId;
         public bool NoDropVelocityInitialized;
         public float LockedVelocityY;
         

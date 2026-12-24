@@ -111,6 +111,23 @@ namespace LeagueOfLegendThings.Content.Items.Weapons.PreHM.TrueIceBowAshe
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item50, Projectile.Center);
+
+            // 若这是 Q 连射的箭，通知该玩家：这支箭已结束（无论是否命中），用于及时结算未命中轮次
+            var tag = Projectile.GetGlobalProjectile<TrueIceBowAsheGlobalProjectile>();
+            if (tag.IsFromTrueIceBow && tag.RapidRoundId > 0 && Projectile.owner >= 0 && Projectile.owner < Main.maxPlayers)
+            {
+                Main.player[Projectile.owner].GetModPlayer<RangersFocusPlayer>().NotifyRapidArrowEnded(tag.RapidRoundId);
+            }
+        }
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            // Q 箭命中时立即把对应轮次标记为命中轮；子类会先调用 base.OnHitNPC 再附加减益
+            var tag = Projectile.GetGlobalProjectile<TrueIceBowAsheGlobalProjectile>();
+            if (tag.IsFromTrueIceBow && tag.RapidRoundId > 0 && Projectile.owner >= 0 && Projectile.owner < Main.maxPlayers)
+            {
+                Main.player[Projectile.owner].GetModPlayer<RangersFocusPlayer>().NotifyRapidArrowHit(tag.RapidRoundId);
+            }
         }
     }
 }

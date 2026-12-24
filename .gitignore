@@ -50,6 +50,10 @@ Mod Sources/
 *.tmp
 *~
 
+# 像素贴图工坊的验证产物（工具本身要提交，截图和临时 js 不用）
+tools/_check.js
+tools/_shots/
+
 # Roadmap / plans — local only, not part of mod
 # (uncomment if you prefer to keep it local)
 # ROADMAP.md

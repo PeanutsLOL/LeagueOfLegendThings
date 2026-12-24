@@ -9,22 +9,29 @@ namespace LeagueOfLegendThings.Content.Items.Weapons.PreHM.TrueIceBowAshe
 {
     public class TrueIceBowAshe : ModItem
     {
-        // 普通射速（外层节奏）
-        private const int NormalUseTime = 32;
-        private static readonly int[] RapidFireShotOrder = { 2,1,3,0,4 };
+        // 普通射速（外层节奏）。子类可按阶段覆盖这些属性；基类沿用原值，行为保持不变。
+        protected virtual int NormalUseTime => 32;
 
-        // 五连发参数：保持外层节奏不变，在一次动画内打出5发
-        private const int RapidFireShots = 5;
-        private const int RapidUseTime = 2;
-        // 五连发结束到下一轮首发的间隔（按住左键时生效）
-        private const int RapidBurstGap = NormalUseTime - 5;
+        // 连射弹道槽位顺序：{ 2,1,3,0,4 } 表示从中间向两侧交错。子类可覆盖为 7 发等。
+        protected virtual int[] RapidFireShotOrder => DefaultRapidFireShotOrder;
+        private static readonly int[] DefaultRapidFireShotOrder = { 2,1,3,0,4 };
+
+        // 连发参数：保持外层节奏不变，在一次动画内打出 RapidFireShots 发
+        protected virtual int RapidFireShots => RapidFireShotOrder.Length;
+        protected virtual int RapidUseTime => 2;
+        // 连发结束到下一轮首发的间隔（按住左键时生效）
+        protected virtual int RapidBurstGap => NormalUseTime - 5;
         // 首发在0帧，末发在 RapidUseTime*(RapidFireShots-1) 帧，随后留出 RapidBurstGap
-        private const int RapidUseAnimation = RapidUseTime * (RapidFireShots - 1) + RapidBurstGap;
-        private const float RapidFireDamageMultiplier = 0.33f;
-        private const float RapidFireSpeedMultiplier = 1.08f;
-        private const float ShootSpeed = 24f;
-        private const float RapidFireVerticalSpacing = 18f;
-        private const float RemoteAimDistance = 1600f;
+        protected virtual int RapidUseAnimation => RapidUseTime * (RapidFireShots - 1) + RapidBurstGap;
+        protected virtual float RapidFireDamageMultiplier => 0.33f;
+        protected virtual float RapidFireSpeedMultiplier => 1.08f;
+        protected virtual float ShootSpeed => 24f;
+        protected virtual float RapidFireVerticalSpacing => 18f;
+        protected virtual float RemoteAimDistance => 1600f;
+
+        // 各阶段升级版覆盖以下属性（本体贴图均为 50×80，握把在画布中心 (25,40)）。
+        protected virtual int TierDamage => 36;
+        protected virtual int TierProjectileType => ModContent.ProjectileType<TrueIceBowAsheProjectile>();
         
         public override void SetStaticDefaults()
         {
@@ -33,7 +40,7 @@ namespace LeagueOfLegendThings.Content.Items.Weapons.PreHM.TrueIceBowAshe
 
         public override void SetDefaults()
         {
-            Item.damage = 36;
+            Item.damage = TierDamage;
             Item.DamageType = DamageClass.Ranged;
             Item.width = 20;
             Item.height = 20;
@@ -46,8 +53,18 @@ namespace LeagueOfLegendThings.Content.Items.Weapons.PreHM.TrueIceBowAshe
             Item.UseSound = null; // 使用自定义音效
             Item.autoReuse = true;
             Item.useLimitPerAnimation = 1;
-            Item.shoot = ModContent.ProjectileType<TrueIceBowAsheProjectile>();
+            Item.shoot = TierProjectileType;
             Item.shootSpeed = ShootSpeed;
+        }
+
+        public override Vector2? HoldoutOffset()
+        {
+            // Shoot 类非法杖武器的绘制位置 = 基准点 + offsetX + 贴图像素 x，旋转枢轴在基准点。
+            // 原版 15×64 贴图的握把约在 x≈5，默认 offsetX=+10，所以握把渲染在基准点前方约 15px。
+            // 新贴图 50×80 的握把在 x=25；改为 offsetX=-10 后握把仍在基准点前方约 15px，
+            // 旋转枢轴到握把的力臂也与旧贴图一致，不会整把弓前移 35px 或在瞄准时显得歪斜。
+            // 纵向仍使用贴图中心 y=40；四阶升级版继承同一握把位置 (25,40) 与本偏移。
+            return new Vector2(-10f, 0f);
         }
 
         public override float UseSpeedMultiplier(Player player)
@@ -69,7 +86,7 @@ namespace LeagueOfLegendThings.Content.Items.Weapons.PreHM.TrueIceBowAshe
             // 右键需要4层才能使用
             if (player.altFunctionUse == 2)
             {
-                if (focusPlayer.IsReady && !focusPlayer.RapidFireMode)
+                if (focusPlayer.IsReady && !focusPlayer.RapidFireMode && !focusPlayer.IsRapidCooldownActive)
                 {
                     // 切换到快速连射模式
                     focusPlayer.ActivateRapidFire();
@@ -159,7 +176,7 @@ namespace LeagueOfLegendThings.Content.Items.Weapons.PreHM.TrueIceBowAshe
                 shotIndex = RapidFireShots - 1;
 
             int verticalSlot = RapidFireShotOrder[shotIndex];
-            float offsetY = (verticalSlot - 2) * RapidFireVerticalSpacing;
+            float offsetY = (verticalSlot - (RapidFireShots - 1) / 2f) * RapidFireVerticalSpacing;
 
             Vector2 basePosition = position;
             position = basePosition + new Vector2(0f, offsetY);
@@ -178,9 +195,13 @@ namespace LeagueOfLegendThings.Content.Items.Weapons.PreHM.TrueIceBowAshe
         
         public override bool Shoot(Player player, Terraria.DataStructures.EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
+            var focusPlayer = player.GetModPlayer<RangersFocusPlayer>();
+            int rapidRoundId = focusPlayer.RapidFireMode ? focusPlayer.RegisterRapidShot(player, RapidFireShots) : 0;
+
             var proj = Projectile.NewProjectileDirect(source, position, velocity, type, damage, knockback, player.whoAmI);
             var tag = proj.GetGlobalProjectile<TrueIceBowAsheGlobalProjectile>();
             tag.IsFromTrueIceBow = true;
+            tag.RapidRoundId = rapidRoundId;
             tag.LockedVelocityY = velocity.Y;
             tag.NoDropVelocityInitialized = true;
             

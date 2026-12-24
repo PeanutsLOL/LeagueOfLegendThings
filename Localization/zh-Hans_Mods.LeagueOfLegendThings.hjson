@@ -317,6 +317,9 @@ Projectiles: {
 	ArcaneCometProj.DisplayName: 奥术彗星投射物
 	FirstStrikeProj.DisplayName: 先攻投射物
 	TrueIceBowAsheProjectile.DisplayName: 臻冰之弓投射物
+	TrueIceBowQueenAsheProjectile.DisplayName: 女皇冰晶箭
+	TrueIceBowHighNoonAsheProjectile.DisplayName: 日耀光矢
+	TrueIceBowCosmicQueenAsheProjectile.DisplayName: 掠星星矢
 }
 
 Configs: {
@@ -498,8 +501,29 @@ Items: {
 
 	TrueIceBowAshe: {
 		DisplayName: 臻冰之弓
-		Description: 蕴含冰霜之力的弓，攻击时有几率发射冰霜箭，造成额外伤害并减速敌人。
+		Description: 蕴含冰霜之力的弓。命中敌人可叠加游侠专注（最多 4 层，约 2 秒未命中则清空）；叠满后右键发动 Q：5 秒内快速五连射，每箭造成 33% 伤害，期间命中可刷新持续时间。反制：单次受伤超过 50 点，或 Q 连续两轮齐射未命中，会立即打断连射并使 Q 进入 5 秒冷却（重击即使未开 Q 也会触发冷却）。
 		FlavorText: 这把弓曾经属于一位传奇的冰霜射手，她用它在战场上留下了无数传奇的故事。
+		// Tooltip: ""
+	}
+
+	TrueIceBowQueenAshe: {
+		DisplayName: 女皇·臻冰之弓
+		Description: 女皇艾希的进阶臻冰之弓。箭矢穿透 2 个敌人，并附加 4 秒霜火灼烧与 3 秒减速。命中敌人可叠加游侠专注（最多 4 层，约 2 秒未命中则清空）；叠满后右键发动 Q：5 秒内快速五连射，每箭造成 40% 伤害，期间命中可刷新持续时间。反制：单次受伤超过 50 点，或 Q 连续两轮齐射未命中，会立即打断连射并使 Q 进入 5 秒冷却（重击即使未开 Q 也会触发冷却）。
+		FlavorText: 王冠加冕之日，极北的寒冬也俯首称臣。
+		// Tooltip: ""
+	}
+
+	TrueIceBowHighNoonAshe: {
+		DisplayName: 西部天使·臻冰之弓
+		Description: 注入日耀之力的臻冰之弓。箭矢穿透 3 个敌人并无视 6 点防御，附加 5 秒地狱火与 5 秒日耀灼烧。命中叠加游侠专注（最多 4 层，约 2 秒未命中则清空）；叠满后右键发动 Q：5 秒内快速五连射，每箭造成 46% 伤害，射速更快、扇面略宽，命中可刷新持续时间。反制：单次受伤超过 50 点，或 Q 连续两轮齐射未命中，会立即打断连射并使 Q 进入 5 秒冷却（重击即使未开 Q 也会触发冷却）。
+		FlavorText: 正午的烈日之下，连风都为她让路。
+		// Tooltip: ""
+	}
+
+	TrueIceBowCosmicQueenAshe: {
+		DisplayName: 掠星女皇·臻冰之弓
+		Description: 掠星女皇的终极臻冰之弓。箭矢穿透 5 个敌人，自带 15 点护甲穿透，并附加 5 秒星蚀破甲、5 秒日耀灼烧与 4 秒霜冻。命中叠加游侠专注（最多 4 层，约 2 秒未命中则清空）；叠满后右键发动 Q：5 秒内快速七连星矢，每箭造成 38% 伤害，射速更快、扇面更宽，命中可刷新持续时间。反制：单次受伤超过 50 点，或 Q 连续两轮齐射未命中，会立即打断连射并使 Q 进入 5 秒冷却（重击即使未开 Q 也会触发冷却）。
+		FlavorText: 她的箭矢划过的轨迹，成为了群星新的星座。
 		// Tooltip: ""
 	}
 }

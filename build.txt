@@ -1,4 +1,4 @@
 displayName = League of Legend Things
 author = PeanutsLOL
-version = 0.3.43
-buildIgnore = graphify-out/*, *.md, *.py, *.sln, *.csproj, *.user, Properties/*
+version = 0.3.44
+buildIgnore = graphify-out/*, *.md, *.py, *.sln, *.csproj, *.user, Properties/*, tools/*

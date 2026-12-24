@@ -3,7 +3,9 @@
 
 [h2]English[/h2]
 [list]
-[*]Keystones and small runes inspired by League of Legends
+[*]Runes, forging, Hextech augments and stat shards inspired by League of Legends
+[*]Ashe's True Ice Bow four-tier weapon line: Classic, Queen, High Noon and Cosmic Queen — each with its own themed skin, upgrade recipe and combat style
+[*]Ranger's Focus and right-click Q rapid fire (5/5/5/7-arrow volleys) with anti-abuse rules: a single hit over 50 damage or two consecutive missed Q volleys interrupts Q and triggers a 5-second cooldown
 [*]Custom UI for rune selection and descriptions
 [*]Visual and SFX feedback for procs
 [/list]
@@ -17,7 +19,9 @@
 
 [h2]中文[/h2]
 [list]
-[*]参考英雄联盟的符文系统（基石 + 小符文）
+[*]参考英雄联盟的符文、锻体、海克斯增幅与属性碎片系统
+[*]艾希「臻冰之弓」四阶升级线：经典 / 女皇 / 西部天使 / 掠星女皇，各阶专属皮肤贴图、进阶配方与战斗风格
+[*]游侠专注与右键 Q 快速连射（5/5/5/7 发扇面）；反滥用规则：单次实伤超过 50 点或连续两轮 Q 齐射未命中会打断连射并进入 5 秒冷却
 [*]内置符文选择与说明界面
 [*]触发效果带视觉与音效反馈
 [/list]
@@ -37,3 +41,5 @@
 [*]0.3.0 : 添加了锻体和海克斯，数值平衡待定
 [*]0.3.41 : 修复吸血池回血逻辑、Faith真随机双碎片、符文持久化、吸血池UI血条、符文直伤增强、本地化修复、军火商商店动态更新
 [*]0.3.43 : 符文界面重构（图标常驻铺开、右上角描述卡逐行居中并与系别选择行竖向中线对齐）、全部符文图标换成官方资源并迁至 Content/Icon/Runes/、存档改用稳定 ID（旧存档自动兼容）、新增死亡之火/残酷纪念品/第六感/深度守卫、补齐符文音效、吸血池与锻体界面重做
+[*]0.3.44 : 新增艾希「臻冰之弓」四阶升级线（女皇 / 西部天使 / 掠星女皇）：各阶 50×80 专属皮肤、困难模式早期→月亮领主后进阶配方与差异化属性（穿透 2/3/5、破甲 0/6/15、霜火/减速/地狱火/日耀/星蚀/霜冻）；四阶共用游侠专注与右键 Q 连射（5/5/5/7 发扇面）；弹体回归原版 32×5 细箭轮廓并做主题色换色；新增 Q 反滥用——单次实伤 >50 或连续两轮齐射未命中即打断连射、清空专注并进入 5 秒冷却（冷却中可叠层但不提前就绪/播音）；修复持握偏移、穿透箭共享无敌帧吞伤与冷却期间提前播放就绪音效的问题
+[/list]
