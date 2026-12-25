@@ -42,12 +42,18 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         // ---------- AD/AP 与武器面板缓存（新 40/60 模型；每帧由 UpdateEquips / ModifyWeaponDamage 刷新） ----------
         /// <summary>未穿装备时的手持武器原始面板 W（由 ModifyWeaponDamage 钩子前的 StatModifier 计算）。</summary>
         public float BaseWeaponPanel { get; private set; }
-        /// <summary>最终武器面板 min(W, y(x))（所有武器命中/效果读取 GetWeaponDamage 时实际得到的值）。</summary>
+        /// <summary>最终武器面板封顶值 P = min(W, y(x))（AD/AP 增伤注入前；有效面板见 EffectiveWeaponPanel）。</summary>
         public float FinalWeaponPanel { get; private set; }
-        /// <summary>最终 AD = 0.4×W + 0.6×(装备 AD 合计)。</summary>
+        /// <summary>最终 AD：物理武器 0.4×W + 0.6×装备 AD；魔法/召唤武器仅 0.6×装备 AD。</summary>
         public float FinalAd { get; private set; }
-        /// <summary>最终 AP = 0.4×W + 0.6×(装备 AP 合计)。</summary>
+        /// <summary>最终 AP：魔法/召唤武器 0.4×W + 0.6×装备 AP；物理武器仅 0.6×装备 AP。</summary>
         public float FinalAp { get; private set; }
+        /// <summary>AD 换算的物理伤害类别 Additive 增伤比例：AD/(AD+200)。</summary>
+        public float PhysicalDamageBonus { get; private set; }
+        /// <summary>AP 换算的魔法伤害类别 Additive 增伤比例：AP/(AP+200)。</summary>
+        public float MagicalDamageBonus { get; private set; }
+        /// <summary>基础封顶面板 P=min(W,y(x)) 叠加 AD/AP 增伤后的有效武器面板：P×(1+武器对应类型增伤)。</summary>
+        public float EffectiveWeaponPanel { get; private set; }
         /// <summary>当前装备提供的直接 AD 合计（含 Atma 等效果层转化，受 CapAd 封顶）。</summary>
         public float GearAd => (Stats?.Ad ?? 0f) + _effectAdBonus;
         /// <summary>当前装备提供的直接 AP 合计（含 Rabadon 乘区，受 CapAp 封顶）。</summary>
@@ -55,6 +61,10 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         /// <summary>当前生效的装备件数 x（0..7）。</summary>
         public int ActiveEquipmentCount => ActiveDefs.Count;
         private bool _skipPanelHook;
+        private uint _offenseCacheTick = uint.MaxValue;   // 本 tick 已计算缓存的标记
+        private uint _injectionTick = uint.MaxValue;      // AD/AP 增伤已注入伤害类别的 tick
+        private float _injectedPhysicalBonus;
+        private float _injectedMagicalBonus;
 
         /// <summary>按“剩余装备层上限”预留防御；返回实际可加值（已计入本帧其他效果的占用）。</summary>
         public int ReserveDefenseRoom(int wanted)
@@ -273,6 +283,9 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         /// <summary>供 HUD / 命令 / AdApHelper 在任意时机读取时保证缓存为当前手持武器（不改变其它系统）。</summary>
         public void EnsureOffenseCache()
         {
+            // 同一 tick 内 UpdateEquips（或 ModifyWeaponDamage）已刷新过缓存时直接复用；
+            // 避免在 AD/AP 增伤已注入伤害类别后再次用 GetWeaponDamage 计算 W 导致循环/重复计入增伤。
+            if (_offenseCacheTick == Main.GameUpdateCount) return;
             RefreshOffenseFromHeldWeapon();
         }
 
@@ -282,6 +295,10 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             FinalWeaponPanel = 0f;
             FinalAd = 0f;
             FinalAp = 0f;
+            PhysicalDamageBonus = 0f;
+            MagicalDamageBonus = 0f;
+            EffectiveWeaponPanel = 0f;
+            _offenseCacheTick = uint.MaxValue;
         }
 
         private void CacheOffense(float basePanel, bool magicalWeapon, bool updatePanelCache)
@@ -296,11 +313,48 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
                 FinalAd = ad;
                 FinalAp = ap;
                 FinalWeaponPanel = EquipmentStatSystem.ComputeFinalWeaponPanel(basePanel, ad, ap, ActiveEquipmentCount);
+                PhysicalDamageBonus = EquipmentStatSystem.ComputeDamageBonus(ad);
+                MagicalDamageBonus = EquipmentStatSystem.ComputeDamageBonus(ap);
+                float weaponBonus = magicalWeapon ? MagicalDamageBonus : PhysicalDamageBonus;
+                EffectiveWeaponPanel = FinalWeaponPanel * (1f + weaponBonus);
+                _offenseCacheTick = Main.GameUpdateCount;
             }
         }
 
+        /// <summary>由 <see cref="EquipmentStatSystem.ApplyOffense"/> 在 PostUpdateEquips 记录本 tick 对伤害类别的增伤注入量。</summary>
+        internal void RecordDamageInjection(float physicalBonus, float magicalBonus, uint tick)
+        {
+            _injectedPhysicalBonus = Math.Max(0f, physicalBonus);
+            _injectedMagicalBonus = Math.Max(0f, magicalBonus);
+            _injectionTick = tick;
+        }
+
         /// <summary>
-        /// 最终武器面板 = min(W, y(x))：在引擎汇总所有武器伤害修正后，对本次 StatModifier 缩放。
+        /// 当前物品对应类别在本 tick 已被注入的 Additive 增伤（用于从入参 StatModifier 还原原始武器面板 W）。
+        /// 按物品实际伤害类别归属判断是否吃到了 AddAd（近战/远程/投掷/默认）或 AddAp（魔法/召唤/混合）注入。
+        /// </summary>
+        public float GetInjectedDamageBonusForItem(Item item)
+        {
+            if (_injectionTick != Main.GameUpdateCount || item == null) return 0f;
+            DamageClass type = item.DamageType;
+            bool physical = type.CountsAsClass(DamageClass.Melee)
+                || type.CountsAsClass(DamageClass.Ranged)
+                || type.CountsAsClass(DamageClass.Throwing)
+                || type.CountsAsClass(DamageClass.Default);
+            bool magical = type.CountsAsClass(DamageClass.Magic)
+                || type.CountsAsClass(DamageClass.Summon)
+                || type.CountsAsClass(DamageClass.MagicSummonHybrid)
+                || type.CountsAsClass(DamageClass.SummonMeleeSpeed);
+            if (physical && magical)
+                return Math.Max(_injectedPhysicalBonus, _injectedMagicalBonus);
+            if (physical) return _injectedPhysicalBonus;
+            if (magical) return _injectedMagicalBonus;
+            return 0f;
+        }
+
+        /// <summary>
+        /// 面板封顶 P=min(W, y(x)) + AD/AP 伤害类别 Additive 增伤：在引擎汇总所有武器伤害修正后，
+        /// 先把入参 StatModifier 还原为未注入的原始面板 W，再按 P×(1+对应类型增伤) 缩放到最终有效面板。
         /// 只改“武器面板”的最终伤害，不改变装备被动/主动的独立 proc（仍走 EquipmentDamage 统一入口）。
         /// </summary>
         public override void ModifyWeaponDamage(Item item, ref StatModifier damage)
@@ -310,27 +364,48 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             // 只封顶当前手持武器：背包/对比/其它系统查询非手持物品时保持其原始面板（避免误伤离线比较）。
             if (Player == null || !ReferenceEquals(item, Player.HeldItem)) return;
 
-            float w = damage.ApplyTo(item.damage);
-            if (w <= 0.0001f) return;
+            float total = damage.ApplyTo(item.damage);
+            if (total <= 0.0001f) return;
 
+            bool magicalWeapon = AdApHelper.IsMagicalWeapon(item);
+            float injected = GetInjectedDamageBonusForItem(item);
+            // 入参 StatModifier 已含本 tick 的 AD/AP Additive 注入；还原未注入的原始武器面板 W（含符文/增幅器/碎片）。
+            StatModifier raw = new StatModifier(
+                Math.Max(0f, damage.Additive - injected),
+                damage.Multiplicative,
+                damage.Flat,
+                damage.Base);
+            float w = raw.ApplyTo(item.damage);
+            if (w <= 0.0001f)
+            {
+                w = total;
+                injected = 0f;
+            }
             float gearAd = GearAd;
             float gearAp = GearAp;
-            bool magicalWeapon = AdApHelper.IsMagicalWeapon(item);
             float ad = EquipmentStatSystem.ComputeFinalAd(w, gearAd, magicalWeapon);
             float ap = EquipmentStatSystem.ComputeFinalAp(w, gearAp, magicalWeapon);
             float panel = EquipmentStatSystem.ComputeFinalWeaponPanel(w, ad, ap, ActiveEquipmentCount);
+            float physicalBonus = EquipmentStatSystem.ComputeDamageBonus(ad);
+            float magicalBonus = EquipmentStatSystem.ComputeDamageBonus(ap);
+            float weaponBonus = magicalWeapon ? magicalBonus : physicalBonus;
+            float target = panel * (1f + weaponBonus);
 
-            if (panel < w - 0.0001f)
-                ScaleWeaponDamageModifier(ref damage, w, panel);
+            if (MathF.Abs(target - total) > 0.0001f)
+                ScaleWeaponDamageModifier(ref damage, total, target);
 
             BaseWeaponPanel = w;
             FinalWeaponPanel = panel;
             FinalAd = ad;
             FinalAp = ap;
+            PhysicalDamageBonus = physicalBonus;
+            MagicalDamageBonus = magicalBonus;
+            EffectiveWeaponPanel = target;
+            _offenseCacheTick = Main.GameUpdateCount;
         }
 
         /// <summary>
-        /// 把 StatModifier 的最终值从 current 缩放到 target（target ≤ current）：
+        /// 把 StatModifier 的最终值从 current 缩放到 target（可升可降；AD/AP 增伤可令有效面板高于 P）：
         /// final = ((base+Base)·Additive·Multiplicative) + Flat。
         /// 优先缩放非 Flat 部分；若目标低于现有 Flat，则直接压低 Flat 并把乘区归零。
         /// </summary>
@@ -352,7 +427,7 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             }
 
             float factor = (target - flat) / nonFlat;
-            damage *= Math.Clamp(factor, 0f, 1f);
+            damage *= Math.Max(0f, factor);
         }
 
         private string _lastIgnoredSignature = "";

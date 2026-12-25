@@ -556,7 +556,8 @@ UI: {
 		TooltipDrag: Hold left click to drag; hide, resize, or lock in Settings → Rune Config.
 		TooltipEquip: Equipment provides: Attack Damage +{0:0.#} / Ability Power +{1:0.#}
 		TooltipEquipCalamity: Equipment provides (Calamity): Attack Damage +{0:0.#} / Ability Power +{1:0.#}
-		TooltipPanel: Weapon panel: {0:0.#} → {1:0.#} (capped at original {0:0.#}; x = {2}/{3} pieces)
+		TooltipPanel: Weapon panel: {0:0.#} → {1:0.#} (capped at min(W, y); x = {2}/{3} pieces), effective panel after AD/AP bonus {4:0.#}
+        TooltipDamage: AD/AP damage bonus: physical +{0:0.#}% / magic +{1:0.#}% (weapon hits, runes and augments; fixed equipment procs excluded)
 	}
 
 	EquipmentHud: {

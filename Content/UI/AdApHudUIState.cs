@@ -227,8 +227,14 @@ namespace LeagueOfLegendThings.Content.UI
                     "Mods.LeagueOfLegendThings.UI.AdApHud.TooltipPanel",
                     ep.BaseWeaponPanel, ep.FinalWeaponPanel,
                     Math.Clamp(ep.ActiveEquipmentCount, 0, EquipmentStatSystem.PanelCurveMaxPieces),
-                    EquipmentStatSystem.PanelCurveMaxPieces);
+                    EquipmentStatSystem.PanelCurveMaxPieces,
+                    ep.EffectiveWeaponPanel);
                 lines.Add((panelLine, new Color(196, 176, 126), scale));
+                string bonusLine = Language.GetTextValue(
+                    "Mods.LeagueOfLegendThings.UI.AdApHud.TooltipDamage",
+                    ep.PhysicalDamageBonus * 100f,
+                    ep.MagicalDamageBonus * 100f);
+                lines.Add((bonusLine, new Color(214, 168, 150), scale));
             }
             lines.Add((line3, new Color(155, 158, 170), scale * 0.9f));
 

@@ -33,6 +33,15 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         /// <summary>p：归一化幂指数 0.75（先快后慢）。</summary>
         public const float PanelCurveExponent = 0.75f;
 
+        // ==================== AD/AP 增伤（恢复伤害类别 Additive 注入） ====================
+        /// <summary>
+        /// AD/AP → 对应伤害类型 Additive 增伤的中点常数 K：
+        /// `bonus = stat / (stat + K)`（递减收益，0→0、K→50%、∞→100%）。
+        /// K=200 时：AD=40 → +16.7%，AD=244 → +55.0%；AP=40 → +16.7%，AP=460 → +69.7%。
+        /// 与旧装备层 +60%/+70% 量级接近，同时避免高 AD/AP 线性爆炸。
+        /// </summary>
+        public const float DamageBonusHalfPoint = 200f;
+
         /// <summary>返回某件装备在当前 profile 下实际生效的本地数值（未封顶）。</summary>
         public static EquipmentStats EffectiveStats(EquipmentDef def, EquipmentProfile profile)
         {
@@ -183,6 +192,34 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             if (weaponBasePanel <= 0f) return 0f;
             float y = ComputePanelCurveValue(ad, ap, activePieces);
             return Math.Min(weaponBasePanel, Math.Max(0f, y));
+        }
+
+        /// <summary>AD/AP 点数换算为对应伤害类别的 Additive 增伤比例：stat / (stat + 200)。</summary>
+        public static float ComputeDamageBonus(float stat)
+        {
+            if (stat <= 0f) return 0f;
+            return stat / (stat + DamageBonusHalfPoint);
+        }
+
+        /// <summary>
+        /// 在装备/类型转换/增幅器结算后，把最终 AD/AP 换算成物理/魔法伤害类别的 Additive 增伤注入：
+        /// - AD → 物理类（Melee/Ranged/Throwing/Default）；AP → Magic/Summon；
+        /// - 所有武器命中、吃 GetPhysicalBonus/GetMagicalBonus 的符文/增幅器都会生效；
+        /// - 装备固定 proc 仍走独立固定值/百分比生命结算，不吃该增伤（用户确认口径）。
+        /// 记录注入量与本 tick 编号，ModifyWeaponDamage 据此从入参 StatModifier 中还原未注入的原始面板 W。
+        /// </summary>
+        public static void ApplyOffense(Player player)
+        {
+            if (player == null) return;
+            EquipmentPlayer ep = player.GetModPlayer<EquipmentPlayer>();
+            if (ep == null) return;
+            float physicalBonus = Math.Max(0f, ep.PhysicalDamageBonus);
+            float magicalBonus = Math.Max(0f, ep.MagicalDamageBonus);
+            if (physicalBonus > 0f)
+                AdApHelper.AddAd(player, physicalBonus);
+            if (magicalBonus > 0f)
+                AdApHelper.AddAp(player, magicalBonus);
+            ep.RecordDamageInjection(physicalBonus, magicalBonus, Main.GameUpdateCount);
         }
     }
 }

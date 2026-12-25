@@ -140,6 +140,14 @@ INFO（10 条，非缺陷）：
 - **验证**：`verify_equipment.py --skip-build --skip-gen --strict` → **PASS 70 / FAIL 0 / WARN 7 / INFO 11**（脚本公式/示例/不变量/缓存断言已更新为类型归属：15 组示例 + 随机不变量、异类装备、按类型 split）；`dotnet build -p:BuildMod=false` 编译 0 错误 / 3 既有警告（用户当时运行游戏占用 `.tmod`，未重新打包/冒烟）。
 - **平衡提示**：见 DECISIONS 示例；空装/7 件纯防御面板为此前双属性同加版本的 36%/40%（原来 72%/80%）；如需维持旧裸装手感，可调 `PanelCurveBaseFactor`（0.9→更高）或装备权重，待用户确认。
 
+## 11. 修复记录：恢复 AD/AP 伤害类别增伤注入（2026-12-25 17:xx，分支 `fix/adap-damage-injection`，依赖 #2）
+
+- **改动**：`EquipmentStatSystem.ComputeDamageBonus / DamageBonusHalfPoint=200 / ApplyOffense`：`bonus=stat/(stat+200)`，AD→物理类、AP→魔法/召唤类别 Additive；`MayhemPlayer.PostUpdateEquips` 在类型转换后单次注入；`EquipmentPlayer` 新增 `PhysicalDamageBonus/MagicalDamageBonus/EffectiveWeaponPanel`、注入 tick 记录、`GetInjectedDamageBonusForItem`；`RefreshOffenseFromHeldWeapon` 缓存/`EnsureOffenseCache` 同 tick 复用；`ModifyWeaponDamage` 从入参减去本 tick 注入、按当前类型算 `P` 与 `target=P×(1+武器增伤)`，生成 `StatModifier` 缩放支持向上（增伤）与向下（封顶）；HUD/`/equipstats` 展示增伤与有效面板；README/SCHEMA/DECISIONS/tools README 同步。
+- **口径**：武器命中、`GetWeaponDamage` 装备效果、吃 `GetPhysicalBonus/GetMagicalBonus` 的符文/增幅器（LightemUp/Zealot/Warlock 等）与 `RuneDamageHelper` Additive 生效；固定装备 proc 不吃（用户确认）。平衡公式解释见 `DECISIONS.md` 末节。
+- **验证**：`verify_equipment.py --skip-build --skip-gen --strict` → **PASS 70 / FAIL 0 / WARN 7 / INFO 11**（新增 ApplyOffense/Modify/缩放数学/反向放大/HUD 断言）；`dotnet build ... -p:BuildMod=false` → 0 错误 / 3 既有无关警告。运行时（实际命中/增伤是否与面板一致、注入后无重复叠层）待打包冒烟或实机确认（用户当时在运行游戏占用 `.tmod`）。
+- **Copilot review 修复（PR #3）**：`MayhemPlayer.PostUpdateEquips` 在 `ApplyHeldWeaponConversion()` 之后、`ApplyOffense(Player)` 之前新增 `Player.GetModPlayer<EquipmentPlayer>().RefreshOffenseFromHeldWeapon()`，按转换后的有效类型（ADAPt→Magic/Summon，EscAPADe→物理）重建武器面板/AD/AP/增伤缓存，再注入对应类别；`EnsureOffenseCache` 同 tick 复用该刷新结果。验证脚本的 ADAPt 断言已要求 `Restore → Convert → RefreshOffenseFromHeldWeapon → ApplyOffense`；复跑 PASS 70 / FAIL 0。
+- **未验证/风险**：`ScaleWeaponDamageModifier` 依赖 tML `StatModifier.ApplyTo` 语义（已有数学仿真）；注入从 `damage.Additive` 减去一次依赖 `AddAd/AddAp` 对相应伤害类别“只加一次”（Melee/Ranged/Throwing/Default 与 Magic/Summon/Hybrid 按继承关系）；若游戏内发现武器伤害/符文增伤偏差或异常，先核对 `GetInjectedDamageBonusForItem` 与 Additive 的对应关系。平衡数值为建议值（K=200），可按实机调参。
+
 ## 9. Lead 收尾补丁记录（12:37，新模型验收后）
 
 - **仅手持封顶**：`EquipmentPlayer.ModifyWeaponDamage` 入口加入 `if (Player == null || !ReferenceEquals(item, Player.HeldItem)) return;`；非手持 `GetWeaponDamage` 查询不再受当前装备封顶影响，缓存写回只在手持时发生。已重跑 `verify_equipment.py --skip-build --skip-gen --strict` → **PASS 70 / FAIL 0 / WARN 7 / INFO 11**（脚本对入口门控/缓存路径检查均通过）；`generate_equipment.py --check --strict` 47/47；`build_tml.ps1` 0 错误 / 3 既有警告；`verify_calamity.py` 13/13。
