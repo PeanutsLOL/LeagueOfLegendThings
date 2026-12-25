@@ -375,7 +375,7 @@ Configs: {
 
 		ShowAdApHud: {
 			Label: Show AD/AP Panel
-			Tooltip: Shows final AD / AP calculated from the held weapon (40%) and equipment (60%), plus the final weapon panel cap relative to the original panel.
+			Tooltip: Shows final AD / AP (the held weapon's 40% goes only to its own damage type; equipment's 60% goes to its AD/AP) and the final weapon panel cap.
 		}
 
 		AdApHudScale: {
@@ -551,8 +551,8 @@ UI: {
 	}
 
 	AdApHud: {
-		TooltipAd: AD = 0.4 × held weapon original panel + 0.6 × equipment Attack Damage
-		TooltipAp: AP = 0.4 × held weapon original panel + 0.6 × equipment Ability Power
+		TooltipAd: AD = 0.4 × physical weapon original panel + 0.6 × equipment Attack Damage (magic/summon weapons use only the equipment AD share)
+		TooltipAp: AP = 0.4 × magic/summon weapon original panel + 0.6 × equipment Ability Power (physical weapons use only the equipment AP share)
 		TooltipDrag: Hold left click to drag; hide, resize, or lock in Settings → Rune Config.
 		TooltipEquip: Equipment provides: Attack Damage +{0:0.#} / Ability Power +{1:0.#}
 		TooltipEquipCalamity: Equipment provides (Calamity): Attack Damage +{0:0.#} / Ability Power +{1:0.#}

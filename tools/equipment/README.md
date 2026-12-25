@@ -162,7 +162,7 @@ pwsh -NoProfile -File .\tools\build_tml.ps1
 
 - 核心：`Content/Systems/Equipment/` — `EquipmentDef/Profile/Catalog/Player/StatSystem/Effect/EffectRegistry/Damage/GlobalNPC/GlobalProjectile/Recipes/System/Keybinds`。
 - 物品基类：`Content/Items/Equipment/EquipmentItem.cs`（饰品；`Item.accessory = true`；工具提示由数据+本地化动态拼装，不显示 LR 原值）；材料：`Content/Items/Equipment/Materials/ArenaPrism.cs`。
-- AD/AP（2026-12-25 直接 AD/AP 改版）：装备直接提供 AD/AP 点数；`EquipmentStatSystem` 计算 `AD = 0.4×W + 0.6×G_AD`、`AP = 0.4×W + 0.6×G_AP` 与 `P = min(W, y(x))`（`y=(AD+AP)×0.9+Δ×((x-1)/6)^0.75`，`Δ=0.1×(AD+AP)`，`x=有效装备件数`），由 `EquipmentPlayer.ModifyWeaponDamage` 应用到武器面板；不再向伤害类别注入 Additive。HUD 悬停显示装备直接 AD/AP 与 W→P。
+- AD/AP（2026-12-25 直接 AD/AP 改版）：装备直接提供 AD/AP 点数；`EquipmentStatSystem` 按武器伤害类型计算：物理武器 `AD = 0.4×W + 0.6×G_AD`、`AP = 0.6×G_AP`；魔法/召唤武器 `AP = 0.4×W + 0.6×G_AP`、`AD = 0.6×G_AD`；`P = min(W, y(x))`（`y=(AD+AP)×(0.9+0.1×((x-1)/6)^0.75)`，`x=有效装备件数`），由 `EquipmentPlayer.ModifyWeaponDamage` 应用到武器面板；不再向伤害类别注入 Additive。HUD 悬停显示装备直接 AD/AP 与 W→P。
 - 吸血：装备 `vampPct` 进 `LeechPoolCollector.TotalLeechPercent`，仅武器命中经 `EquipmentPlayer.OnHitNPCWithItem/Proj` → `LeechPoolPlayer.TryConsume`；装备 proc 不触发。
 - 主动：`EquipmentKeybinds`（默认 F，可改键）→ `EquipmentPlayer.ProcessTriggers` → `TryUseFirstReadyActive`（按饰品栏顺序触发第一件冷却就绪的主动；CD 吃装备技能急速与 Calamity 冷却缩放）；HUD：`Content/UI/EquipmentActiveHudSystem.cs`。
 - 开发者命令：`Content/Commands/EquipmentDevCommand.cs`（`/equipstats`、`/equipgive`，需开发者模式）。

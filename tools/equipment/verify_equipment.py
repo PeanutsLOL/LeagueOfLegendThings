@@ -2941,16 +2941,18 @@ def audit_core_new(manifest_by_id, all_data, effects):
     def body_of(sig_re):
         mm = find_method_body(stat, sig_re)
         return mm[0] if mm else ""
-    f_ad = body_of(r"public static float ComputeFinalAd\(float weaponBasePanel, float gearAd\)")
-    f_ap = body_of(r"public static float ComputeFinalAp\(float weaponBasePanel, float gearAp\)")
+    f_ad = body_of(r"public static float ComputeFinalAd\(float weaponBasePanel, float gearAd, bool magicalWeapon\)")
+    f_ap = body_of(r"public static float ComputeFinalAp\(float weaponBasePanel, float gearAp, bool magicalWeapon\)")
     f_prog = body_of(r"public static float PanelCurveProgress\(int activePieces\)")
     f_curve = body_of(r"public static float ComputePanelCurveValue\(float ad, float ap, int activePieces\)")
     f_final = body_of(r"public static float ComputeFinalWeaponPanel\(float weaponBasePanel, float ad, float ap, int activePieces\)")
     checks_f = [
-        ("ComputeFinalAd = 0.4×max(0,W) + 0.6×max(0,gearAd)", f_ad,
-         [r"WeaponAdApWeight \* Math\.Max\(0f, weaponBasePanel\)", r"EquipmentAdApWeight \* Math\.Max\(0f, gearAd\)"]),
-        ("ComputeFinalAp = 0.4×max(0,W) + 0.6×max(0,gearAp)", f_ap,
-         [r"WeaponAdApWeight \* Math\.Max\(0f, weaponBasePanel\)", r"EquipmentAdApWeight \* Math\.Max\(0f, gearAp\)"]),
+        ("ComputeFinalAd：物理 0.4×max(0,W)+0.6×max(0,gearAd)，魔法/召唤只计 0.6×max(0,gearAd)", f_ad,
+         [r"float weaponShare = magicalWeapon \? 0f : WeaponAdApWeight \* Math\.Max\(0f, weaponBasePanel\);",
+          r"return weaponShare \+ EquipmentAdApWeight \* Math\.Max\(0f, gearAd\);"]),
+        ("ComputeFinalAp：魔法/召唤 0.4×max(0,W)+0.6×max(0,gearAp)，物理只计 0.6×max(0,gearAp)", f_ap,
+         [r"float weaponShare = magicalWeapon \? WeaponAdApWeight \* Math\.Max\(0f, weaponBasePanel\) : 0f;",
+          r"return weaponShare \+ EquipmentAdApWeight \* Math\.Max\(0f, gearAp\);"]),
         ("PanelCurveProgress：x=clamp(activePieces<=0?1:activePieces,1,7)，t=(x-1)/(N-1) clamp 0..1", f_prog,
          [r"const int n = PanelCurveMaxPieces;", r"Math\.Clamp\(activePieces <= 0 \? 1 : activePieces, 1, n\)", r"\(x - 1f\) / \(n - 1f\)"]),
         ("ComputePanelCurveValue：y = 0.9·sum + Δ·g(t)，sum=max(0,AD)+max(0,AP)，g=t^0.75，Δ=0.10·sum", f_curve,
@@ -2965,12 +2967,12 @@ def audit_core_new(manifest_by_id, all_data, effects):
             fail("核心/AD-AP 公式", f"{desc} — 未匹配 {miss}")
             f_ok = False
     if f_ok:
-        ok("核心/AD-AP 公式", "ComputeFinalAd / ComputeFinalAp / PanelCurveProgress / ComputePanelCurveValue / ComputeFinalWeaponPanel 实现与 0.4W+0.6G、t=(x−1)/6、g=t^0.75、Δ=0.1·(AD+AP)、P=min(W,y) 逐式一致")
+        ok("核心/AD-AP 公式", "ComputeFinalAd / ComputeFinalAp 按武器伤害类型归属（物理→AD、魔法/召唤→AP，异类装备仍计 0.6G）；PanelCurveProgress / ComputePanelCurveValue / ComputeFinalWeaponPanel 与 t=(x−1)/6、g=t^0.75、Δ=0.1·(AD+AP)、P=min(W,y) 逐式一致")
 
     # ---- 4.3 Python 独立数值模型：平衡示例与不变量 ----
-    def model(W, gear_ad, gear_ap, x):
-        ad = 0.4 * W + 0.6 * gear_ad
-        ap = 0.4 * W + 0.6 * gear_ap
+    def model(W, gear_ad, gear_ap, x, magical=False):
+        ad = 0.6 * gear_ad + (0.0 if magical else 0.4 * W)
+        ap = 0.6 * gear_ap + (0.4 * W if magical else 0.0)
         xx = min(max(x, 1), 7)
         t = (xx - 1) / 6.0
         g = t ** 0.75 if t > 0 else 0.0
@@ -2981,37 +2983,44 @@ def audit_core_new(manifest_by_id, all_data, effects):
     def approx(a, b, tol=0.06):
         return abs(a - b) <= tol
     examples = [
-        # name, W, gearAD, gearAP, x, expAD, expAP, expP
-        ("空装 W=100 (x=0)", 100, 0, 0, 0, 40, 40, 72),
-        ("空装 W=300 (x=0)", 300, 0, 0, 0, 120, 120, 216),
-        ("1×IE W=100 (gearAD=75,x=1)", 100, 75, 0, 1, 85, 40, 100),
-        ("1×IE W=300", 300, 75, 0, 1, 165, 120, 256.5),
-        ("2×AD IE+GA W=100 (gearAD=130,x=2)", 100, 130, 0, 2, 118, 40, 100),
-        ("2×AD IE+GA W=300", 300, 130, 0, 2, 198, 120, 294.5),
-        ("6×AD IE+GA+Goredrinker+Galeforce+Maw+BC W=100 (gearAD=340,x=6)", 100, 340, 0, 6, 244, 40, 100),
-        ("6×AD W=300", 300, 340, 0, 6, 324, 120, 300),
-        ("7×纯防御 W=100 (G=0,x=7)", 100, 0, 0, 7, 40, 40, 80),
-        ("7×纯防御 W=300", 300, 0, 0, 7, 120, 120, 240),
-        ("6×AP 含 Rabadon 封顶 gearAP=700 W=100 (x=6)", 100, 0, 700, 6, 40, 460, 100),
-        ("6×AP 含 Rabadon 封顶 gearAP=700 W=300", 300, 0, 700, 6, 120, 540, 300),
+        # name, W, gearAD, gearAP, x, expAD, expAP, expP, magical
+        ("物理空装 W=100 (x=0)", 100, 0, 0, 0, 40, 0, 36, False),
+        ("物理空装 W=300 (x=0)", 300, 0, 0, 0, 120, 0, 108, False),
+        ("法术空装 W=100 (x=0)", 100, 0, 0, 0, 0, 40, 36, True),
+        ("物理 1×IE W=100 (gearAD=75,x=1)", 100, 75, 0, 1, 85, 0, 76.5, False),
+        ("物理 1×IE W=300", 300, 75, 0, 1, 165, 0, 148.5, False),
+        ("物理 2×AD IE+GA W=100 (gearAD=130,x=2)", 100, 130, 0, 2, 118, 0, 100, False),
+        ("物理 2×AD IE+GA W=300", 300, 130, 0, 2, 198, 0, 183.4, False),
+        ("物理 6×AD W=100 (gearAD=340,x=6)", 100, 340, 0, 6, 244, 0, 100, False),
+        ("物理 6×AD W=300", 300, 340, 0, 6, 324, 0, 300, False),
+        ("物理 7×纯防御 W=100 (G=0,x=7)", 100, 0, 0, 7, 40, 0, 40, False),
+        ("物理 7×纯防御 W=300", 300, 0, 0, 7, 120, 0, 120, False),
+        ("法术 6×AP 含 Rabadon 封顶 gearAP=700 W=100 (x=6)", 100, 0, 700, 6, 0, 460, 100, True),
+        ("法术 6×AP 含 Rabadon 封顶 gearAP=700 W=300", 300, 0, 700, 6, 0, 540, 300, True),
+        ("物理+异类 AP 装 W=100 gearAD=75 gearAP=60 x=2", 100, 75, 60, 2, 85, 36, 100, False),
+        ("法术+异类 AD 装 W=100 gearAD=75 gearAP=0 x=1", 100, 75, 0, 1, 45, 40, 76.5, True),
     ]
     ex_ok = True
-    for name, W, ga, gp, x, ead, eap, ep in examples:
-        ad, ap, y, P = model(W, ga, gp, x)
+    for name, W, ga, gp, x, ead, eap, ep, magical in examples:
+        ad, ap, y, P = model(W, ga, gp, x, magical)
         if not (approx(ad, ead) and approx(ap, eap) and approx(P, ep)):
             fail("核心/AD-AP 数值示例", f"{name}: 模型得 AD={ad:.2f} AP={ap:.2f} P={P:.2f}，期望 AD={ead} AP={eap} P={ep}")
             ex_ok = False
-    # 不变量随机扫：P≤W、P≥0.72W（G≥0）、空装 0.72W、7 纯防御 0.80W、y=(AD+AP)(0.9+0.1t^0.75)
+    # 不变量随机扫：AD/AP 按类型归属、异类装备计入；P≤W 且 P≥0.36W（G≥0）；y=(AD+AP)(0.9+0.1t^0.75)
     inv_ok = True
     for W in (10, 37.5, 100, 250, 300, 777):
         for ga, gp in ((0, 0), (75, 0), (0, 130), (200, 300), (400, 700)):
             for x in range(0, 8):
-                ad, ap, y, P = model(W, ga, gp, x)
+                ad_p, ap_p, y_p, P_p = model(W, ga, gp, x, False)
+                ad_m, ap_m, y_m, P_m = model(W, ga, gp, x, True)
                 t = (min(max(x, 1), 7) - 1) / 6.0
-                if not (P <= W + 1e-9 and P >= 0.72 * W - 1e-6 and approx(y, (ad + ap) * (0.9 + 0.1 * (t ** 0.75)), 1e-6)):
+                okp = (P_p <= W + 1e-9 and P_p >= 0.36 * W - 1e-6 and P_m <= W + 1e-9 and P_m >= 0.36 * W - 1e-6)
+                oky = approx(y_p, (ad_p + ap_p) * (0.9 + 0.1 * (t ** 0.75)), 1e-6) and approx(y_m, (ad_m + ap_m) * (0.9 + 0.1 * (t ** 0.75)), 1e-6)
+                oksplit = approx(ad_p + ap_p, 0.4 * W + 0.6 * (ga + gp), 1e-6) and approx(ad_p, 0.4 * W + 0.6 * ga, 1e-6) and approx(ap_p, 0.6 * gp, 1e-6) and approx(ad_m, 0.6 * ga, 1e-6) and approx(ap_m, 0.4 * W + 0.6 * gp, 1e-6)
+                if not (okp and oky and oksplit and approx(P_p, P_m, 1e-6)):
                     inv_ok = False
     if ex_ok and inv_ok:
-        ok("核心/AD-AP 数值示例", f"12 组平衡示例全部吻合（空装 0.72W、1×IE W=100→AD85/AP40/P100、W=300→165/120/256.5、2×AD→294.5、6×AD→P=100/300、7×纯防御→0.80W=80/240、6×AP+死亡之帽封顶 700→P=100/300）；随机扫 W/G/x 验证 P≤W 且 P≥0.72W、y=(AD+AP)(0.9+0.1·t^0.75) 恒等")
+        ok("核心/AD-AP 数值示例", "15 组平衡示例全部吻合（按类型归属：物理空装 P=0.36W、1×IE W=100→AD85/AP0/P76.5、W=300→AD165/P148.5、2×AD→P100/183.4、6×AD→P100/300、7×纯防御→0.40W、法术空装 AP40/P36、6×AP+死亡之帽→AP460/P100 与 540/P300、异类装备仍计入）；随机扫 W/G/x 验证 AD/AP 类型归属、AD+AP=0.4W+0.6(G_AD+G_AP)、P≤W 且 P≥0.36W、y=(AD+AP)(0.9+0.1·t^0.75) 恒等")
     elif ex_ok:
         warn("核心/AD-AP 数值示例", "12 组示例吻合，但随机不变量扫描发现边界偏差（请查）")
 
@@ -3137,14 +3146,14 @@ def audit_core_new(manifest_by_id, all_data, effects):
             ("空手/非伤害物品清缓存", "if (held == null || held.IsAir || held.damage <= 0)" in rb and "ClearOffenseCache();" in rb),
             ("_skipPanelHook=true 包住 GetWeaponDamage(held) 且 finally 复位（防递归/自封顶）", "_skipPanelHook = true;" in rb and "w = Player.GetWeaponDamage(held);" in rb and "finally" in rb and "_skipPanelHook = false;" in rb),
             ("异常回退 held.damage", "w = held.damage;" in rb),
-            ("CacheOffense(w, true)", "CacheOffense(w, true);" in rb),
+            ("按手持武器类型 CacheOffense(w, IsMagicalWeapon(held), true)", "CacheOffense(w, AdApHelper.IsMagicalWeapon(held), true);" in rb),
         ]
         for desc, cond in need:
             if not cond:
                 fail("核心/AD-AP 注入与缓存", f"RefreshOffenseFromHeldWeapon 缺少：{desc}")
                 okp = False
         if all(c for _, c in need):
-            ok("核心/AD-AP 注入与缓存", "RefreshOffenseFromHeldWeapon：空手/非伤害物品 ClearOffenseCache→0；否则 _skipPanelHook=true 下 Player.GetWeaponDamage(held) 取 W（异常回退 held.damage），finally 复位，再 CacheOffense(w, true)；EnsureOffenseCache 走同一路径")
+            ok("核心/AD-AP 注入与缓存", "RefreshOffenseFromHeldWeapon：空手/非伤害物品 ClearOffenseCache→0；否则 _skipPanelHook=true 下 Player.GetWeaponDamage(held) 取 W（异常回退 held.damage），finally 复位，再按 AdApHelper.IsMagicalWeapon(held) 归属武器 40% 调 CacheOffense(w, magical, true)；EnsureOffenseCache 走同一路径")
     else:
         fail("核心/AD-AP 注入与缓存", "未找到 RefreshOffenseFromHeldWeapon/EnsureOffenseCache")
         okp = False
@@ -3157,7 +3166,7 @@ def audit_core_new(manifest_by_id, all_data, effects):
             ("item null/damage<=0 return", "if (item == null || item.damage <= 0) return;" in mb),
             ("w = damage.ApplyTo(item.damage) 取当前原始面板", "float w = damage.ApplyTo(item.damage);" in mb and "if (w <= 0.0001f) return;" in mb),
             ("gearAd=GearAd, gearAp=GearAp", "float gearAd = GearAd;" in mb and "float gearAp = GearAp;" in mb),
-            ("ad=ComputeFinalAd(w,gearAd), ap=ComputeFinalAp(w,gearAp)", "float ad = EquipmentStatSystem.ComputeFinalAd(w, gearAd);" in mb and "float ap = EquipmentStatSystem.ComputeFinalAp(w, gearAp);" in mb),
+            ("按 item 类型：ad=ComputeFinalAd(w,gearAd,magicalWeapon), ap=ComputeFinalAp(w,gearAp,magicalWeapon)", "bool magicalWeapon = AdApHelper.IsMagicalWeapon(item);" in mb and "float ad = EquipmentStatSystem.ComputeFinalAd(w, gearAd, magicalWeapon);" in mb and "float ap = EquipmentStatSystem.ComputeFinalAp(w, gearAp, magicalWeapon);" in mb),
             ("panel=ComputeFinalWeaponPanel(w,ad,ap,ActiveEquipmentCount)", "float panel = EquipmentStatSystem.ComputeFinalWeaponPanel(w, ad, ap, ActiveEquipmentCount);" in mb),
             ("仅 panel < w-ε 时 ScaleWeaponDamageModifier(ref damage,w,panel)", "if (panel < w - 0.0001f)" in mb and "ScaleWeaponDamageModifier(ref damage, w, panel);" in mb),
             ("仅手持物品更新缓存（ReferenceEquals(item, Player.HeldItem)）", "ReferenceEquals(item, Player.HeldItem)" in mb and "BaseWeaponPanel = w;" in mb and "FinalWeaponPanel = panel;" in mb and "FinalAd = ad;" in mb and "FinalAp = ap;" in mb),

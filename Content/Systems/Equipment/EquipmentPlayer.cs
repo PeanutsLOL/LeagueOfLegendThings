@@ -267,7 +267,7 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             {
                 _skipPanelHook = false;
             }
-            CacheOffense(w, true);
+            CacheOffense(w, AdApHelper.IsMagicalWeapon(held), true);
         }
 
         /// <summary>供 HUD / 命令 / AdApHelper 在任意时机读取时保证缓存为当前手持武器（不改变其它系统）。</summary>
@@ -284,12 +284,12 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             FinalAp = 0f;
         }
 
-        private void CacheOffense(float basePanel, bool updatePanelCache)
+        private void CacheOffense(float basePanel, bool magicalWeapon, bool updatePanelCache)
         {
             float gearAd = GearAd;
             float gearAp = GearAp;
-            float ad = EquipmentStatSystem.ComputeFinalAd(basePanel, gearAd);
-            float ap = EquipmentStatSystem.ComputeFinalAp(basePanel, gearAp);
+            float ad = EquipmentStatSystem.ComputeFinalAd(basePanel, gearAd, magicalWeapon);
+            float ap = EquipmentStatSystem.ComputeFinalAp(basePanel, gearAp, magicalWeapon);
             if (updatePanelCache)
             {
                 BaseWeaponPanel = basePanel;
@@ -315,8 +315,9 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
 
             float gearAd = GearAd;
             float gearAp = GearAp;
-            float ad = EquipmentStatSystem.ComputeFinalAd(w, gearAd);
-            float ap = EquipmentStatSystem.ComputeFinalAp(w, gearAp);
+            bool magicalWeapon = AdApHelper.IsMagicalWeapon(item);
+            float ad = EquipmentStatSystem.ComputeFinalAd(w, gearAd, magicalWeapon);
+            float ap = EquipmentStatSystem.ComputeFinalAp(w, gearAp, magicalWeapon);
             float panel = EquipmentStatSystem.ComputeFinalWeaponPanel(w, ad, ap, ActiveEquipmentCount);
 
             if (panel < w - 0.0001f)
