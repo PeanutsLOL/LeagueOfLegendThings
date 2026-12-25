@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -7,268 +8,225 @@ using LeagueOfLegendThings.Content.Systems;
 namespace LeagueOfLegendThings.Content.Buffs.Mayhem
 {
     /// <summary>
-    /// 棱彩增幅器 — 取自 LoL ARAM Mayhem 真实列表
-    /// 共 9 个，击败全部机械 Boss 后随机获得一个
+    /// 棱彩增幅器 — 取自 op.gg / LoL Wiki 的 ARAM: Mayhem 当前列表。
+    /// 已过滤掉依赖英雄技能、召唤师技能、装备任务、友军/地形等当前尚未实现的内容。
     /// </summary>
     public static class PrismaticAugments
     {
-        /// <summary>所有棱彩增幅器的内部名称</summary>
+        /// <summary>所有棱彩增幅器的内部名称（按 op.gg 当前棱彩池筛选）</summary>
         public static readonly string[] AllAugments = new[]
         {
-            "Goliath",            // 最大生命 +35%，全伤害 +15%，体型 +50%
-            "GiantSlayer",        // 体型 -25%，根据体型差增伤
-            "GlassCannon",       // 生命上限 50%，额外 30% 真实伤害
-            "DualWield",          // 攻击额外发射一枚 40% 伤害的弹体
-            "Earthwake",          // 冲刺/瞬移后留下爆炸路径
-            "Eureka",             // 法力每 100 点获得 1% 攻速
-            "CircleOfDeath",      // 治疗量的 50% 对最近敌人造成伤害
-            "CantTouchThis",      // 每 45 秒获得 1 秒无敌
-            "Dropkick"            // 低血量处决
+            "Goliath",            // 歌利亚巨人：+35% 生命、+15% 适应之力、体型增大
+            "GiantSlayer",        // 巨人杀手：变小、+20% 移速、按目标体型差增伤
+            "GlassCannon",        // 玻璃大炮：最大生命 -30%，造成额外 15% 伤害
+            "DualWield",          // 双刀流：攻击额外发射 40% 伤害飞弹，+10% 攻速
+            "DoubleTap",          // 双发快射：暴击追加一次 30% 伤害攻击特效，+25% 暴击率
+            "Dropkick",           // 飞身踢：攻击处决低生命目标并回复生命
+            "CircleOfDeath",      // 死亡之环：治疗量的 70% 伤害最近敌人
+            "HandOfBaron",        // 男爵之手：+25% 适应之力
+            "StatsOnStatsOnStats",// 属性叠属性叠属性：获得 4 个属性锻造器并提高高阶概率
+            "TapDancer",          // 踢踏舞：攻击叠移速，按移速获得攻速
+            "MasterofDuality",    // 物法皆修：攻击叠法术强度
+            "OminousPact"         // 不祥契约：已损失生命越高，AP/移速/全能吸血越高
         };
 
         /// <summary>随机抽取一个棱彩增幅器</summary>
         public static string Roll() => AllAugments[Main.rand.Next(AllAugments.Length)];
 
-        // ============ 常量和状态 ============
+        // ============ 常量 ============
 
-        /// <summary>CantTouchThis 冷却（帧）</summary>
-        public const int CantTouchCooldown = 45 * 60;
-        /// <summary>CantTouchThis 无敌时长（帧）</summary>
-        public const int CantTouchDuration = 1 * 60;
+        public const int TapDancerDuration = 5 * 60;
+        public const int MasterDualityDuration = 5 * 60;
 
-        /// <summary>Dropkick 处决阈值基础值</summary>
-        public const float DropkickExecuteBase = 0.05f;
+        // ============ 被动 / 每帧属性 ============
 
-        // ============ 被动效果 ============
-
-        /// <summary>
-        /// 应用持续性的棱彩增幅器被动效果
-        /// </summary>
-        public static void ApplyPassive(Player player, string augment,
-            ref int cantTouchTimer, ref bool cantTouchReady)
+        public static void ApplyMaxLifePassive(MayhemPlayer mp)
         {
-            if (string.IsNullOrEmpty(augment)) return;
+            if (mp == null || mp.HasShardholder || string.IsNullOrEmpty(mp.PrismaticAugment)) return;
+            Player player = mp.Player;
 
-            switch (augment)
+            switch (mp.PrismaticAugment)
             {
                 case "Goliath":
-                    // 最大生命 +35%，全伤害 +15%，体型 +50%
                     player.statLifeMax2 = (int)(player.statLifeMax2 * 1.35f);
-                    player.GetDamage(DamageClass.Generic) += 0.15f;
-                    // 体型 +50% 通过修改 hitbox 不好实现，改为移速 -5% 作为平衡
-                    player.moveSpeed -= 0.05f;
-                    player.statDefense += 10; // 额外防御补偿
-                    break;
-
-                case "GiantSlayer":
-                    // 体型 -25%（速度 +10% 作为补偿），根据体型差增伤在 ModifyHitNPC 处理
-                    player.moveSpeed += 0.10f;
-                    // 体积减小 25% 在 Terraria 中通过修改 hitbox 实现
-                    // 如果需要：可以改为闪避率 +5%
-                    // 此处简化为移速 +10% + 暴击 +5%
-                    player.GetCritChance(DamageClass.Generic) += 5;
                     break;
 
                 case "GlassCannon":
-                    // 生命上限限制为 50%，额外 30% 真实伤害在 ModifyHitNPC 处理
-                    player.statLifeMax2 = player.statLifeMax2 / 2;
-                    // 回复效果增强作为补偿
-                    // 显示强烈的视觉效果
-                    if (Main.rand.NextBool(30))
-                    {
-                        Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.RedTorch);
-                        d.velocity = Main.rand.NextVector2Circular(2f, 2f);
-                        d.noGravity = true;
-                        d.scale = 1.5f;
-                    }
-                    break;
-
-                case "Eureka":
-                    // 法力每 100 点获得 1% 攻击速度
-                    int manaHundreds = player.statManaMax2 / 100;
-                    float asFromMana = manaHundreds * 0.01f;
-                    if (asFromMana > 0)
-                    {
-                        player.GetAttackSpeed(DamageClass.Melee) += asFromMana;
-                        player.GetAttackSpeed(DamageClass.Ranged) += asFromMana;
-                    }
-                    break;
-
-                case "CantTouchThis":
-                    // CantTouchThis 计时器
-                    if (!cantTouchReady)
-                    {
-                        if (cantTouchTimer < CantTouchCooldown)
-                            cantTouchTimer++;
-                        if (cantTouchTimer >= CantTouchCooldown)
-                            cantTouchReady = true;
-                    }
+                    player.statLifeMax2 = (int)(player.statLifeMax2 * 0.70f);
                     break;
             }
         }
 
-        // ============ 伤害修改 ============
-
-        /// <summary>
-        /// 在 ModifyHitNPC 中修改伤害
-        /// </summary>
-        public static void ModifyHitNPC(Player player, string augment, NPC target, ref NPC.HitModifiers modifiers,
-            ref bool cantTouchReady, ref int cantTouchTimer)
+        public static void ApplyPassive(MayhemPlayer mp)
         {
-            if (string.IsNullOrEmpty(augment)) return;
+            if (mp == null || mp.HasShardholder || string.IsNullOrEmpty(mp.PrismaticAugment)) return;
+            Player player = mp.Player;
 
-            switch (augment)
+            switch (mp.PrismaticAugment)
             {
-                case "GlassCannon":
-                    // 额外 30% 真实伤害
-                    modifiers.ScalingBonusDamage += 0.30f;
+                case "Goliath":
+                    AdApHelper.AddAdaptive(player, 0.15f);
                     break;
 
                 case "GiantSlayer":
-                    // 基础增伤 15%（简化的版本）
-                    modifiers.ScalingBonusDamage += 0.15f;
+                    player.moveSpeed += 0.20f;
                     break;
 
-                case "Dropkick":
-                    // 处决低血量敌人：在 OnHitNPC 中检查目标血量
-                    // 此处不修改伤害
+                case "DualWield":
+                    player.GetAttackSpeed(DamageClass.Melee) += 0.10f;
+                    player.GetAttackSpeed(DamageClass.Ranged) += 0.10f;
                     break;
 
-                case "CantTouchThis":
-                    // CantTouchThis 的无敌在 PostUpdate 中处理免疫帧
+                case "DoubleTap":
+                    player.GetCritChance(DamageClass.Generic) += 25f;
+                    break;
+
+                case "HandOfBaron":
+                    AdApHelper.AddAdaptive(player, 0.25f);
+                    break;
+
+                case "TapDancer":
+                    if (mp.tapDancerTimer > 0)
+                    {
+                        mp.tapDancerTimer--;
+                        if (mp.tapDancerTimer == 0) mp.tapDancerStacks = 0;
+                    }
+                    else if (mp.tapDancerStacks != 0)
+                    {
+                        mp.tapDancerStacks = 0;
+                    }
+                    if (mp.tapDancerStacks > 0)
+                    {
+                        // 每层 +10 移动速度（以 330 基准换算为 moveSpeed）；攻速为总移速数值的 10%
+                        float flatMs = 10f * mp.tapDancerStacks;
+                        player.moveSpeed += flatMs / 330f;
+                        float totalMs = 330f * player.moveSpeed;
+                        float asBonus = 0.10f * totalMs / 100f;
+                        player.GetAttackSpeed(DamageClass.Melee) += asBonus;
+                        player.GetAttackSpeed(DamageClass.Ranged) += asBonus;
+                    }
+                    break;
+
+                case "MasterofDuality":
+                    if (mp.masterDualityTimer > 0)
+                    {
+                        mp.masterDualityTimer--;
+                        if (mp.masterDualityTimer == 0) mp.masterDualityStacks = 0;
+                    }
+                    else if (mp.masterDualityStacks != 0)
+                    {
+                        mp.masterDualityStacks = 0;
+                    }
+                    if (mp.masterDualityStacks > 0)
+                    {
+                        float apPerStack = AdApHelper.LevelLerp(player, 0.015f, 0.045f);
+                        AdApHelper.AddAp(player, mp.masterDualityStacks * apPerStack);
+                    }
+                    break;
+
+                case "OminousPact":
+                    float missing = 1f - Math.Clamp(player.statLife / (float)Math.Max(1, player.statLifeMax2), 0f, 1f);
+                    float factor = Math.Clamp(missing / 0.70f, 0f, 1f);
+                    AdApHelper.AddAp(player, 0.30f * factor); // 75~150 AP → 15%~30% AP
+                    player.moveSpeed += 0.50f * factor;
                     break;
             }
         }
 
-        /// <summary>
-        /// 处理投射物的 ModifyHitNPCWithProj
-        /// </summary>
-        public static void ModifyHitNPCWithProj(Player player, string augment, Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
-        {
-            if (string.IsNullOrEmpty(augment)) return;
+        // ============ 命中前修正 ============
 
-            switch (augment)
+        public static void ModifyHitNPC(MayhemPlayer mp, NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (mp == null || mp.HasShardholder || string.IsNullOrEmpty(mp.PrismaticAugment)) return;
+            Player player = mp.Player;
+
+            switch (mp.PrismaticAugment)
             {
                 case "GlassCannon":
-                    modifiers.ScalingBonusDamage += 0.30f;
+                    // 造成额外 15% 真实伤害（Terraria 中以缩放增伤近似）
+                    modifiers.ScalingBonusDamage += 0.15f;
                     break;
 
                 case "GiantSlayer":
-                    modifiers.ScalingBonusDamage += 0.15f;
+                    // 对体型大于自己的敌人造成 10%~30% 额外伤害
+                    float playerSize = Math.Max(1f, Math.Max(player.width, player.height));
+                    float targetSize = Math.Max(target.width, target.height);
+                    float ratio = targetSize / playerSize;
+                    float sizeBonus = ratio >= 3f ? 0.30f : ratio >= 2f ? 0.25f : ratio >= 1.5f ? 0.15f : ratio >= 1.1f ? 0.10f : 0f;
+                    modifiers.ScalingBonusDamage += sizeBonus;
                     break;
             }
         }
 
         // ============ 命中效果 ============
 
-        /// <summary>
-        /// 处理命中时的棱彩增幅器效果（DualWield 额外弹体、Dropkick 处决等）
-        /// </summary>
-        public static void OnHitNPC(Player player, string augment, Item item, NPC target, NPC.HitInfo hit, int damageDone)
+        public static void OnHitNPC(MayhemPlayer mp, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (string.IsNullOrEmpty(augment)) return;
+            if (mp == null || mp.HasShardholder || string.IsNullOrEmpty(mp.PrismaticAugment)) return;
             if (target.lifeMax <= 5 || target.friendly) return;
+            Player player = mp.Player;
 
-            switch (augment)
+            switch (mp.PrismaticAugment)
             {
-                case "Dropkick":
-                    // 处决：当目标生命低于阈值时直接击杀
-                    float executeThreshold = DropkickExecuteBase;
-                    // 加成：每 50 基础伤害 +1%，最多 15%
-                    int baseDmg = item.damage;
-                    executeThreshold += (baseDmg / 50) * 0.01f;
-                    if (executeThreshold > 0.15f) executeThreshold = 0.15f;
-
-                    float hpPercent = (float)target.life / target.lifeMax;
-                    if (hpPercent <= executeThreshold)
+                case "DualWield":
+                    if (damageDone > 0)
                     {
-                        // 处决击杀：造成大量伤害
-                        int executeDmg = target.life + 9999;
-                        target.SimpleStrikeNPC(executeDmg, player.direction, crit: false, knockBack: 0f, damageType: DamageClass.Generic);
+                        int bolt = Math.Max(1, (int)MathF.Round(damageDone * 0.40f));
+                        target.SimpleStrikeNPC(bolt, player.direction, crit: false, knockBack: 0f, damageType: DamageClass.Generic);
+                        if (target.life <= 0) mp.NotifyKillFromAugment(target, bolt);
+                        SpawnDust(target.Center, DustID.SilverFlame, 3);
+                    }
+                    break;
 
-                        // 处决回血（50 点）
-                        player.statLife += 50;
-                        player.HealEffect(50);
+                case "DoubleTap":
+                    if (hit.Crit)
+                    {
+                        int extra = Math.Max(1, (int)MathF.Round(damageDone * 0.30f));
+                        target.SimpleStrikeNPC(extra, player.direction, crit: false, knockBack: 0f, damageType: DamageClass.Generic);
+                        if (target.life <= 0) mp.NotifyKillFromAugment(target, extra);
+                        SpawnDust(target.Center, DustID.GoldFlame, 4);
+                    }
+                    break;
 
-                        // 爆炸粒子效果
-                        for (int i = 0; i < 10; i++)
+                case "Dropkick":
+                    // 以命中前生命判定是否满足处决条件，避免任何满血击杀都触发回血
+                    int preHitLife = mp.ConsumePreHitLife(target, damageDone);
+                    float threshold = Math.Clamp(0.05f + damageDone / 50f * 0.01f, 0.05f, 0.15f);
+                    if (preHitLife <= target.lifeMax * threshold)
+                    {
+                        if (target.life > 0)
                         {
-                            Vector2 pos = target.Center + Main.rand.NextVector2Circular(50f, 50f);
-                            Dust d = Dust.NewDustDirect(pos, 2, 2, DustID.RedTorch);
-                            d.velocity = Vector2.Normalize(pos - target.Center) * 6f;
-                            d.noGravity = true;
-                            d.scale = 1.8f;
+                            int executeDmg = target.life + 9999;
+                            target.SimpleStrikeNPC(executeDmg, player.direction, crit: false, knockBack: 0f, damageType: DamageClass.Generic);
+                            if (target.life <= 0) mp.NotifyKillFromAugment(target, executeDmg);
                         }
+                        mp.HealFromAugment(50f);
+                        SpawnDust(target.Center, DustID.RedTorch, 8);
                     }
                     break;
 
-                case "CircleOfDeath":
-                    // 治疗量的 50% 对最近敌人造成伤害
-                    // 这里简化：每次命中额外造成 10 点魔法伤害
-                    target.SimpleStrikeNPC(10, player.direction, crit: false, knockBack: 0f, damageType: DamageClass.Generic);
+                case "TapDancer":
+                    mp.tapDancerStacks++;
+                    mp.tapDancerTimer = TapDancerDuration;
+                    break;
+
+                case "MasterofDuality":
+                    mp.masterDualityStacks++;
+                    mp.masterDualityTimer = MasterDualityDuration;
                     break;
             }
         }
 
-        /// <summary>
-        /// 处理投射物命中时的棱彩效果
-        /// </summary>
-        public static void OnHitNPCWithProj(Player player, string augment, Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
+        // ============ 工具 ============
+
+        private static void SpawnDust(Vector2 center, int dustId, int count)
         {
-            if (string.IsNullOrEmpty(augment)) return;
-            if (target.lifeMax <= 5 || target.friendly) return;
-
-            switch (augment)
+            for (int i = 0; i < count; i++)
             {
-                case "Dropkick":
-                    float executeThreshold = DropkickExecuteBase;
-                    executeThreshold += (proj.damage / 50) * 0.01f;
-                    if (executeThreshold > 0.15f) executeThreshold = 0.15f;
-
-                    float hpPercent = (float)target.life / target.lifeMax;
-                    if (hpPercent <= executeThreshold)
-                    {
-                        int executeDmg = target.life + 9999;
-                        target.SimpleStrikeNPC(executeDmg, player.direction, crit: false, knockBack: 0f, damageType: DamageClass.Generic);
-                        player.statLife += 50;
-                        player.HealEffect(50);
-                    }
-                    break;
-
-                case "CircleOfDeath":
-                    target.SimpleStrikeNPC(10, player.direction, crit: false, knockBack: 0f, damageType: DamageClass.Generic);
-                    break;
-            }
-        }
-
-        // ============ CantTouchThis 无敌逻辑 ============
-
-        /// <summary>
-        /// 在 PostUpdate 中处理 CantTouchThis 的周期性无敌
-        /// </summary>
-        public static void UpdateCantTouchThis(Player player, ref bool cantTouchReady, ref int cantTouchTimer)
-        {
-            if (!cantTouchReady) return;
-
-            // 进入无敌状态（免疫帧）
-            player.immune = true;
-            player.immuneTime = CantTouchDuration;
-
-            // 如果已有更长的免疫帧，跳过
-            if (player.immuneTime < CantTouchDuration)
-                player.immuneTime = CantTouchDuration;
-
-            // 重置
-            cantTouchReady = false;
-            cantTouchTimer = 0;
-
-            // 视觉效果
-            for (int i = 0; i < 5; i++)
-            {
-                Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.GoldFlame);
+                Dust d = Dust.NewDustDirect(center - Vector2.One * 8f, 16, 16, dustId);
                 d.velocity = Main.rand.NextVector2Circular(4f, 4f);
                 d.noGravity = true;
-                d.scale = 1.5f;
+                d.scale = 1.2f;
             }
         }
     }

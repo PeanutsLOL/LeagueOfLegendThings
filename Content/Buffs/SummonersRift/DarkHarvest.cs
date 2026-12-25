@@ -65,7 +65,7 @@ namespace LeagueOfLegendThings.Content.Buffs.SummonersRift
                 return;
 
             int heldItemDamage = RuneDamageHelper.GetHeldWeaponDamage(Player);
-            float classBonus = RuneDamageHelper.GetHighestClassBonus(Player);
+            float classBonus = RuneDamageHelper.GetHeldWeaponBonus(Player);
             int hpDmg = RuneDamageHelper.GetPercentHPDamage(target, 0.02f);
             float rawDamage = (60f + 30f * soulCount + heldItemDamage * 0.25f) * (1f + classBonus) + hpDmg;
             int bonusDamage = Math.Max(1, (int)MathF.Round(rawDamage));

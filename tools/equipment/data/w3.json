@@ -1,0 +1,743 @@
+{
+  "wave": "W3",
+  "items": [
+    {
+      "id": "GargoyleStoneplate",
+      "kind": "Prismatic",
+      "stage": "T4",
+      "ep": 150,
+      "tags": [
+        "Tank",
+        "Active",
+        "Shield"
+      ],
+      "role": "Tank / active shield",
+      "lr": {
+        "armor": 55,
+        "mr": 55,
+        "abilityHaste": 10,
+        "moveSpeed": 8,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "defense": 42,
+        "maxLife": 60
+      },
+      "passive": "GargoyleStoneplate",
+      "tooltip": {
+        "zh": [
+          "主动 F（冷却 60 秒）：获得相当于最大生命 28% 的护盾，持续 4 秒。",
+          "护盾可被打破；重复使用只刷新护盾量与持续时间，不叠加。",
+          "护盾值受治疗与护盾强度加成；Boss 战中正常生效，无额外限制。"
+        ],
+        "en": [
+          "Active F (60s cooldown): gain a shield equal to 28% of your max health for 4s.",
+          "The shield can be broken; recasting only refreshes its amount and duration, never stacks.",
+          "Shield strength scales with heal/shield power; works normally against Bosses with no extra restriction."
+        ]
+      },
+      "flavor": {
+        "zh": "石像般沉默，也石像般难以撼动。",
+        "en": "Silent as stone, and just as hard to move."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 8
+          },
+          {
+            "item": "FragmentStardust",
+            "count": 8
+          },
+          {
+            "item": "ArenaPrism",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "Goredrinker",
+      "kind": "Prismatic",
+      "stage": "T4",
+      "ep": 150,
+      "tags": [
+        "AD",
+        "HP",
+        "Sustain",
+        "Active"
+      ],
+      "role": "Fighter / active AoE heal",
+      "lr": {
+        "ad": 55,
+        "hp": 400,
+        "abilityHaste": 20,
+        "omnivamp": 8,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ad": 55,
+        "maxLife": 80,
+        "vampPct": 5,
+        "haste": 15
+      },
+      "passive": "Goredrinker",
+      "tooltip": {
+        "zh": [
+          "主动 F（冷却 20 秒）：挥砍周围 220 像素内的敌人，造成 100 + 你最大生命 12% 的物理伤害。",
+          "每命中一个敌人回复你最大生命 4% 的生命，单次施放最多回复 12%（命中 3 个即达上限）。",
+          "对 Boss 正常生效；伤害为普通物理伤害，受防御减免，不造成真实伤害。"
+        ],
+        "en": [
+          "Active F (20s cooldown): cleave enemies within 220 pixels for 100 + 12% of your max health as physical damage.",
+          "Heal 4% of your max health per enemy hit, up to 12% per cast (capped at 3 enemies hit).",
+          "Works normally against Bosses; damage is ordinary physical damage reduced by defense and never true damage."
+        ]
+      },
+      "flavor": {
+        "zh": "渴血者的战斧，在敌群中劈开一条生路。",
+        "en": "A bloodthirsty axe that carves a way through the crowd."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 8
+          },
+          {
+            "item": "FragmentVortex",
+            "count": 8
+          },
+          {
+            "item": "ArenaPrism",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "DivineSunderer",
+      "kind": "Prismatic",
+      "stage": "T4",
+      "ep": 150,
+      "tags": [
+        "AD",
+        "HP",
+        "OnHit",
+        "Spellblade"
+      ],
+      "role": "Fighter / %HP spellblade",
+      "lr": {
+        "ad": 40,
+        "hp": 300,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ad": 40,
+        "maxLife": 70,
+        "haste": 15
+      },
+      "passive": "DivineSunderer",
+      "tooltip": {
+        "zh": [
+          "咒刃：武器命中敌人时触发（内置冷却 1.5 秒），额外造成目标最大生命 6% 的物理伤害（单次上限 80）。",
+          "触发时回复你最大生命 2% 的生命；对 Boss 伤害改为其最大生命 4%，单次上限 40，仍会回复。",
+          "百分比伤害为普通物理伤害，受防御减免，不造成真实伤害；仅武器命中触发，装备特效不触发。"
+        ],
+        "en": [
+          "Spellblade: weapon hits trigger a 1.5s internal cooldown and deal bonus physical damage equal to 6% of the target's max health (80 cap per hit).",
+          "The trigger heals you for 2% of your max health; against Bosses the damage is 4% of their max health (40 cap) and the heal still applies.",
+          "Percent-health damage is ordinary physical damage reduced by defense, never true damage; only weapon hits trigger it, not equipment procs."
+        ]
+      },
+      "flavor": {
+        "zh": "斩开凡俗之躯，也斩开敌人的生命之本。",
+        "en": "A blade that sunders flesh and the very life beneath it."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 8
+          },
+          {
+            "item": "FragmentVortex",
+            "count": 8
+          },
+          {
+            "item": "ArenaPrism",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "DemonicEmbrace",
+      "kind": "Prismatic",
+      "stage": "T4",
+      "ep": 150,
+      "tags": [
+        "AP",
+        "HP",
+        "Burn"
+      ],
+      "role": "AP bruiser / burn",
+      "lr": {
+        "ap": 75,
+        "hp": 350,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ap": 75,
+        "maxLife": 70
+      },
+      "passive": "DemonicEmbrace",
+      "tooltip": {
+        "zh": [
+          "灼烧：你的魔法伤害命中敌人时点燃其 3 秒，每秒造成目标最大生命 1.5% 的魔法伤害（每跳上限 35）。",
+          "重复命中只刷新持续时间，不叠加；对 Boss 灼烧减半为每秒 0.75% 最大生命，每跳上限 25。",
+          "只要场上存在你点燃的敌人，你获得 +8 防御；灼烧为普通魔法伤害，受防御减免，不造成真实伤害。"
+        ],
+        "en": [
+          "Burn: your magic damage ignites enemies for 3s, dealing 1.5% of their max health per second as magic damage (35 cap per tick).",
+          "Reapplying refreshes the duration instead of stacking; against Bosses the burn is halved to 0.75% max health per second (25 cap per tick).",
+          "While any enemy is burning from you, gain +8 defense; burn is ordinary magic damage reduced by defense, never true damage."
+        ]
+      },
+      "flavor": {
+        "zh": "拥抱恶魔的人，终将让敌人一同燃烧。",
+        "en": "Whoever embraces the demon lets the enemy burn alongside them."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 8
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 8
+          },
+          {
+            "item": "ArenaPrism",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "NightHarvester",
+      "kind": "Prismatic",
+      "stage": "T4",
+      "ep": 150,
+      "tags": [
+        "AP",
+        "HP",
+        "Burst",
+        "MoveSpeed"
+      ],
+      "role": "AP burst / move speed",
+      "lr": {
+        "ap": 90,
+        "hp": 300,
+        "abilityHaste": 25,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ap": 90,
+        "maxLife": 60,
+        "haste": 10
+      },
+      "passive": "NightHarvester",
+      "tooltip": {
+        "zh": [
+          "收割：你的武器或弹幕命中敌人时，以目标为中心爆发（半径 140 像素）。",
+          "爆发对范围内敌人造成 90 + 其最大生命 12% 的魔法伤害，并使你移速提高 15%，持续 2 秒。",
+          "对同一目标内置冷却 6 秒；百分比部分单次上限 60，对 Boss 上限降为 30。",
+          "爆发伤害为普通魔法伤害，受防御减免；召唤物与鞭子不触发，爆发不会再次触发命中效果。"
+        ],
+        "en": [
+          "Harvest: when your weapon or projectile hits an enemy, it erupts around the target (140-pixel radius).",
+          "The burst deals 90 + 12% of each enemy's max health as magic damage to enemies inside and grants you +15% move speed for 2s.",
+          "6s internal cooldown per target; the percent portion is capped at 60 per enemy per burst (30 against Bosses).",
+          "Burst damage is ordinary magic damage reduced by defense; minions and whips do not trigger it, and the burst cannot retrigger on-hit effects."
+        ]
+      },
+      "flavor": {
+        "zh": "夜幕降临之时，收割便已开始。",
+        "en": "When night falls, the harvest begins."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 8
+          },
+          {
+            "item": "FragmentVortex",
+            "count": 8
+          },
+          {
+            "item": "ArenaPrism",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "Everfrost",
+      "kind": "Prismatic",
+      "stage": "T4",
+      "ep": 150,
+      "tags": [
+        "AP",
+        "HP",
+        "Active",
+        "Control"
+      ],
+      "role": "AP control / active",
+      "lr": {
+        "ap": 70,
+        "hp": 250,
+        "mana": 600,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ap": 70,
+        "maxLife": 70,
+        "haste": 10
+      },
+      "passive": "Everfrost",
+      "tooltip": {
+        "zh": [
+          "主动 F（冷却 50 秒）：向鼠标方向喷出寒霜，覆盖前方 520 像素、70° 的锥形范围。",
+          "命中的普通敌人冰冻（无法移动）1.25 秒，解冻后减速 35% 持续 2 秒。",
+          "命中的 Boss 不冰冻，改为减速 35% 持续 2.5 秒，并使其受到的武器与弹幕伤害提高 10% 持续 2.5 秒。"
+        ],
+        "en": [
+          "Active F (50s cooldown): unleash frost toward the cursor in a 70° cone reaching 520 pixels.",
+          "Non-Boss enemies hit are frozen (unable to move) for 1.25s, then slowed by 35% for 2s after thawing.",
+          "Bosses are not frozen; they are slowed by 35% for 2.5s and take 10% more damage from your weapon and projectile hits for 2.5s instead."
+        ]
+      },
+      "flavor": {
+        "zh": "永冻的寒意，让时间在敌人身上停滞。",
+        "en": "Everlasting frost makes time stand still for its victims."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 8
+          },
+          {
+            "item": "FragmentStardust",
+            "count": 8
+          },
+          {
+            "item": "ArenaPrism",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrownOfTheShatteredQueen",
+      "kind": "Prismatic",
+      "stage": "T4",
+      "ep": 150,
+      "tags": [
+        "AP",
+        "HP",
+        "Shield"
+      ],
+      "role": "AP / safeguard",
+      "lr": {
+        "ap": 85,
+        "hp": 250,
+        "mana": 600,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ap": 85,
+        "maxLife": 60,
+        "haste": 10
+      },
+      "passive": "CrownOfTheShatteredQueen",
+      "tooltip": {
+        "zh": [
+          "王冠：受到伤害时触发，当次伤害及随后 1.5 秒内你所受的伤害降低 55%，内置冷却 28 秒。",
+          "减伤对 Boss 与普通敌人一致；冷却期间受到伤害不会触发，脱战不重置冷却。"
+        ],
+        "en": [
+          "Safeguard: when you take damage, that hit and all damage you take for the next 1.5s are reduced by 55%. 28s internal cooldown.",
+          "Applies equally to Boss and normal enemy damage; it cannot trigger while on cooldown, and the cooldown does not reset out of combat."
+        ]
+      },
+      "flavor": {
+        "zh": "碎裂的王冠，仍守得住王座上的最后一人。",
+        "en": "A shattered crown still guards the last one on the throne."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 8
+          },
+          {
+            "item": "FragmentStardust",
+            "count": 8
+          },
+          {
+            "item": "ArenaPrism",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "Galeforce",
+      "kind": "Prismatic",
+      "stage": "T4",
+      "ep": 150,
+      "tags": [
+        "AD",
+        "Crit",
+        "AttackSpeed",
+        "Active"
+      ],
+      "role": "AD / active dash + missiles",
+      "lr": {
+        "ad": 50,
+        "attackSpeed": 15,
+        "critChance": 20,
+        "moveSpeed": 7,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ad": 50,
+        "attackSpeedPct": 12,
+        "critChancePct": 25,
+        "moveSpeedPct": 3
+      },
+      "passive": "Galeforce",
+      "tooltip": {
+        "zh": [
+          "主动 F（冷却 50 秒）：向鼠标方向冲刺至多 300 像素（到达鼠标位置或遇实心方块即停止），并发射 3 枚追踪飞弹。",
+          "每枚飞弹追踪 900 像素内当前生命最低的敌人（目标不足 3 个时可重复锁定）。",
+          "每枚飞弹造成 60 + 你手持武器伤害 40% 的物理伤害；对 Boss 正常生效，受防御减免，不触发其他装备命中效果。"
+        ],
+        "en": [
+          "Active F (50s cooldown): dash up to 300 pixels toward the cursor (stopping at the cursor or at solid tiles) and launch 3 homing missiles.",
+          "Each missile seeks the lowest-health enemy within 900 pixels (multiple missiles may lock the same target).",
+          "Each deals 60 + 40% of your held weapon's damage as physical damage; works normally against Bosses, is reduced by defense, and triggers no other equipment on-hit effects."
+        ]
+      },
+      "flavor": {
+        "zh": "风起于青萍之末，致命于瞬息之间。",
+        "en": "A gust, a blur, and then nothing."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 6
+          },
+          {
+            "item": "FragmentVortex",
+            "count": 8
+          },
+          {
+            "item": "ArenaPrism",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "WarmogsArmor",
+      "kind": "Prismatic",
+      "stage": "T4",
+      "ep": 150,
+      "tags": [
+        "Tank",
+        "HP",
+        "Regen"
+      ],
+      "role": "Tank / massive HP + regen",
+      "lr": {
+        "hp": 920,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "maxLife": 240
+      },
+      "passive": "WarmogsArmor",
+      "tooltip": {
+        "zh": [
+          "狂徒之心：5 秒未受到伤害后，每秒回复最大生命 2%；生命低于 50% 时，回复速度提高为每秒 4%。",
+          "受到任意伤害会重置 5 秒计时；回复量受治疗与护盾强度加成，Boss 战中只要 5 秒未受伤同样生效。"
+        ],
+        "en": [
+          "Warmog's Heart: after 5s without taking damage, regenerate 2% of your max health per second; below 50% health this rises to 4% per second.",
+          "Taking any damage resets the 5s timer; regeneration scales with heal/shield power and also works during Boss fights once you avoid damage for 5s."
+        ]
+      },
+      "flavor": {
+        "zh": "厚重的铠甲里，跳动着一颗永不疲惫的心。",
+        "en": "Beneath the heavy plates beats a heart that never tires."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 8
+          },
+          {
+            "item": "FragmentStardust",
+            "count": 8
+          },
+          {
+            "item": "ArenaPrism",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "BlackHoleGauntlet",
+      "kind": "Prismatic",
+      "stage": "T4",
+      "ep": 150,
+      "tags": [
+        "Tank",
+        "HP",
+        "Active",
+        "AoE"
+      ],
+      "role": "Tank / active black hole",
+      "lr": {
+        "hp": 900,
+        "abilityHaste": 25,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "maxLife": 80,
+        "defense": 30,
+        "haste": 15
+      },
+      "passive": "BlackHoleGauntlet",
+      "tooltip": {
+        "zh": [
+          "主动 F（冷却 70 秒）：在鼠标位置（最远 500 像素）生成持续 3 秒的黑洞，半径 180 像素。",
+          "每秒对范围内敌人造成其最大生命 1.5% 的魔法伤害（每跳上限 35，总计上限 420），并减速 35%、向中心牵引。",
+          "对 Boss 不牵引，伤害改为每秒 0.75% 最大生命（每跳上限 30，总计上限 240），仍减速 35%。",
+          "百分比伤害为普通魔法伤害，受防御减免，不造成真实伤害；重复施放会替换旧黑洞。"
+        ],
+        "en": [
+          "Active F (70s cooldown): create a black hole at the cursor (up to 500 pixels away) that lasts 3s with a 180-pixel radius.",
+          "Each second, enemies inside take 1.5% of their max health as magic damage (35 cap per tick, 420 total), are slowed by 35%, and are pulled toward the center.",
+          "Bosses are not pulled, take 0.75% max health per second instead (30 cap per tick, 240 total), and are still slowed by 35%.",
+          "Percent-health damage is ordinary magic damage reduced by defense, never true damage; recasting replaces the old black hole."
+        ]
+      },
+      "flavor": {
+        "zh": "握紧它，连光也无法逃脱。",
+        "en": "Clench your fist, and even light cannot escape."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 8
+          },
+          {
+            "item": "FragmentStardust",
+            "count": 8
+          },
+          {
+            "item": "ArenaPrism",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "AnathemaChains",
+      "kind": "ArenaLegendary",
+      "stage": "T4",
+      "ep": 100,
+      "tags": [
+        "HP",
+        "Tank",
+        "Mark"
+      ],
+      "role": "Boss mark / tank",
+      "lr": {
+        "hp": 650,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "maxLife": 130,
+        "haste": 20
+      },
+      "passive": "AnathemaChains",
+      "tooltip": {
+        "zh": [
+          "宿敌：自动标记 2400 像素内的 Boss；没有 Boss 时标记 900 像素内最近的敌人。",
+          "宿敌的直接攻击对你造成的伤害降低 18%，你对其造成的伤害提高 10%。",
+          "目标死亡或离开范围（Boss 2400 / 普通 1600 像素）后自动改标；减伤与增伤对 Boss 正常生效。"
+        ],
+        "en": [
+          "Nemesis: automatically marks the Boss within 2400 pixels; when no Boss is active, marks the nearest enemy within 900 pixels.",
+          "Direct attacks from your marked enemy deal 18% less damage to you, and you deal 10% more damage to it.",
+          "Retargets when it dies or leaves range (2400 pixels for Bosses, 1600 for others); both effects apply normally to Bosses."
+        ]
+      },
+      "flavor": {
+        "zh": "被锁链系住的宿敌，逃不出你的清算。",
+        "en": "The nemesis bound by these chains cannot escape your reckoning."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 8
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "AtmasReckoning",
+      "kind": "ArenaLegendary",
+      "stage": "T4",
+      "ep": 100,
+      "tags": [
+        "Crit",
+        "HP",
+        "Tank"
+      ],
+      "role": "Crit tank",
+      "lr": {
+        "hp": 700,
+        "critChance": 20,
+        "abilityHaste": 10,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "maxLife": 80,
+        "critChancePct": 25
+      },
+      "passive": "AtmasReckoning",
+      "tooltip": {
+        "zh": [
+          "暴击转化：每 2% 总暴击率提供 +1 防御（最多 +20）。",
+          "每 1% 总暴击率提供 +0.5 攻击力（最多 +40）；总暴击率含装备、武器与增益。",
+          "转化所得计入装备防御与攻击力上限。"
+        ],
+        "en": [
+          "Critical conversion: every 2% total crit chance grants +1 defense (max +20).",
+          "Every 1% total crit chance grants +0.5 Attack Damage (max +40); total crit includes equipment, weapon, and buff crit.",
+          "Converted stats count toward equipment defense and AD caps."
+        ]
+      },
+      "flavor": {
+        "zh": "以暴击为刃，以血肉为盾。",
+        "en": "Crit as the blade, flesh as the shield."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 8
+          },
+          {
+            "item": "FragmentVortex",
+            "count": 8
+          }
+        ]
+      }
+    }
+  ]
+}

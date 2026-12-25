@@ -1,0 +1,850 @@
+{
+  "wave": "W1",
+  "items": [
+    {
+      "id": "MawOfMalmortius",
+      "kind": "Legendary",
+      "stage": "T1",
+      "ep": 100,
+      "tags": [
+        "AD",
+        "Defense",
+        "Shield"
+      ],
+      "role": "AD / magic resist / low-health shield",
+      "lr": {
+        "ad": 60,
+        "abilityHaste": 15,
+        "mr": 40,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ad": 60,
+        "defense": 14
+      },
+      "passive": "MawOfMalmortius",
+      "tooltip": {
+        "zh": [
+          "救主灵刃：生命值降至 35% 以下时，获得可吸收 15% 最大生命值伤害的护盾，持续 5 秒（45 秒冷却）。",
+          "护盾可被打破；护盾值受治疗与护盾强度加成；对 Boss 同样生效。"
+        ],
+        "en": [
+          "Lifeline: When your health drops below 35%, gain a shield that absorbs 15% of your max health for 5 seconds (45-second cooldown).",
+          "The shield can be broken and scales with heal/shield power; it works normally against Bosses."
+        ]
+      },
+      "flavor": {
+        "zh": "以魔抗铸成的獠牙，在绝境中反咬一口。",
+        "en": "Fangs forged from spellward, bared when hope runs thinnest."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 10
+          },
+          {
+            "item": "SoulofNight",
+            "count": 8
+          },
+          {
+            "item": "CrystalShard",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RylaisCrystalScepter",
+      "kind": "Legendary",
+      "stage": "T1",
+      "ep": 100,
+      "tags": [
+        "AP",
+        "Health",
+        "Slow"
+      ],
+      "role": "AP / health / slow",
+      "lr": {
+        "ap": 65,
+        "hp": 400,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ap": 65,
+        "maxLife": 60
+      },
+      "passive": "RylaisCrystalScepter",
+      "tooltip": {
+        "zh": [
+          "霜缚：魔法伤害命中使敌人减速 20%，持续 1.5 秒；对 Boss 减速减半为 10%。",
+          "减速取最高值，不叠加；重复命中刷新持续时间。"
+        ],
+        "en": [
+          "Rimebind: Magic damage slows enemies by 20% for 1.5 seconds; against Bosses the slow is halved to 10%.",
+          "Slows take the highest value and do not stack; rehits refresh the duration."
+        ]
+      },
+      "flavor": {
+        "zh": "寒晶低语，所触之物皆被凝滞。",
+        "en": "The crystal whispers, and everything it touches slows to a crawl."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 10
+          },
+          {
+            "item": "SoulofLight",
+            "count": 8
+          },
+          {
+            "item": "FrostCore",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "Morellonomicon",
+      "kind": "Legendary",
+      "stage": "T1",
+      "ep": 100,
+      "tags": [
+        "AP",
+        "Mana",
+        "Grievous"
+      ],
+      "role": "AP / mana / grievous wounds",
+      "lr": {
+        "ap": 75,
+        "hp": 350,
+        "abilityHaste": 15,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ap": 75,
+        "mana": 80
+      },
+      "passive": "Morellonomicon",
+      "tooltip": {
+        "zh": [
+          "咒印：魔法伤害命中施加 40% 重伤，持续 3 秒（使目标的生命回复降低 40%）。",
+          "对 Boss 改为完全抑制其自然再生；重复命中刷新持续时间，不叠加。"
+        ],
+        "en": [
+          "Hex: Magic damage applies 40% Grievous Wounds for 3 seconds (reduces the target's health regeneration by 40%).",
+          "Against Bosses it fully suppresses natural regeneration instead; rehits refresh the duration without stacking."
+        ]
+      },
+      "flavor": {
+        "zh": "禁忌的咒文，让伤口拒绝愈合。",
+        "en": "Forbidden verses that teach a wound to refuse its own healing."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 10
+          },
+          {
+            "item": "SoulofNight",
+            "count": 8
+          },
+          {
+            "item": "PixieDust",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "BerserkersGreaves",
+      "kind": "Boots",
+      "stage": "T1",
+      "ep": 60,
+      "tags": [
+        "AttackSpeed",
+        "MoveSpeed",
+        "Boots"
+      ],
+      "role": "Attack speed / move speed",
+      "lr": {
+        "attackSpeed": 30,
+        "moveSpeed": 45,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "attackSpeedPct": 15,
+        "moveSpeedPct": 8
+      },
+      "passive": null,
+      "tooltip": {
+        "zh": [],
+        "en": []
+      },
+      "flavor": {
+        "zh": "踏风而行，愈战愈快。",
+        "en": "Ride the wind, and quicken with every blow."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 9
+          },
+          {
+            "item": "SoulofLight",
+            "count": 7
+          },
+          {
+            "item": "Feather",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "IonianBootsOfLucidity",
+      "kind": "Boots",
+      "stage": "T1",
+      "ep": 60,
+      "tags": [
+        "Haste",
+        "MoveSpeed",
+        "Boots"
+      ],
+      "role": "Ability haste / move speed",
+      "lr": {
+        "abilityHaste": 10,
+        "moveSpeed": 45,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "haste": 20,
+        "moveSpeedPct": 7
+      },
+      "passive": null,
+      "tooltip": {
+        "zh": [],
+        "en": []
+      },
+      "flavor": {
+        "zh": "明澈之心，令每一次主动都更快到来。",
+        "en": "A lucid mind brings every active back sooner."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 8
+          },
+          {
+            "item": "SoulofLight",
+            "count": 6
+          },
+          {
+            "item": "FallenStar",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "MercurysTreads",
+      "kind": "Boots",
+      "stage": "T1",
+      "ep": 60,
+      "tags": [
+        "Defense",
+        "Tenacity",
+        "MoveSpeed",
+        "Boots"
+      ],
+      "role": "Magic resist / tenacity / move speed",
+      "lr": {
+        "mr": 20,
+        "moveSpeed": 45,
+        "tenacity": 30,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "defense": 8,
+        "tenacityPct": 20,
+        "moveSpeedPct": 7
+      },
+      "passive": null,
+      "tooltip": {
+        "zh": [],
+        "en": []
+      },
+      "flavor": {
+        "zh": "净化身心，令诅咒与迟滞难以近身。",
+        "en": "A purified step leaves curses and hindrances far behind."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 8
+          },
+          {
+            "item": "SoulofLight",
+            "count": 6
+          },
+          {
+            "item": "FrostCore",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "BootsOfSwiftness",
+      "kind": "Boots",
+      "stage": "T1",
+      "ep": 60,
+      "tags": [
+        "MoveSpeed",
+        "Tenacity",
+        "Boots"
+      ],
+      "role": "Move speed / slow resist",
+      "lr": {
+        "moveSpeed": 55,
+        "tenacity": 25,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "moveSpeedPct": 10,
+        "tenacityPct": 20
+      },
+      "passive": null,
+      "tooltip": {
+        "zh": [],
+        "en": []
+      },
+      "flavor": {
+        "zh": "轻装上阵，步履如风。",
+        "en": "Lighter than air and quicker than the wind."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 8
+          },
+          {
+            "item": "SoulofLight",
+            "count": 6
+          },
+          {
+            "item": "Feather",
+            "count": 2
+          },
+          {
+            "item": "FallenStar",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "BlackCleaver",
+      "kind": "Legendary",
+      "stage": "T2",
+      "ep": 100,
+      "tags": [
+        "AD",
+        "HP",
+        "ArmorShred"
+      ],
+      "role": "AD / HP / armor shred",
+      "lr": {
+        "ad": 45,
+        "hp": 400,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ad": 45,
+        "maxLife": 90
+      },
+      "passive": "BlackCleaver",
+      "tooltip": {
+        "zh": [
+          "切割：物理伤害命中施加 1 层破甲，每层使目标护甲降低 5%，持续 5 秒，至多 6 层（30%）。",
+          "同一目标每 0.25 秒至多叠 1 层；重复命中刷新持续时间，5 秒未命中则清空。",
+          "破甲与其他来源的护甲穿透相加，不叠乘。"
+        ],
+        "en": [
+          "Carve: Physical damage applies 1 Carve stack, reducing the target's armor by 5% per stack for 5 seconds, up to 6 stacks (30%).",
+          "A target can gain at most 1 stack every 0.25 seconds; rehits refresh the duration, and stacks clear after 5 seconds without a hit.",
+          "Armor shred adds with other sources of armor penetration and never multiplies."
+        ]
+      },
+      "flavor": {
+        "zh": "每一道裂痕，都让敌人的护甲更薄一分。",
+        "en": "Every cut leaves the enemy's armor a little thinner."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "ChlorophyteBar",
+            "count": 12
+          },
+          {
+            "item": "BeetleHusk",
+            "count": 8
+          },
+          {
+            "item": "SoulofNight",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "BladeOfTheRuinedKing",
+      "kind": "Legendary",
+      "stage": "T2",
+      "ep": 100,
+      "tags": [
+        "AD",
+        "AttackSpeed",
+        "Sustain",
+        "OnHit"
+      ],
+      "role": "AD / attack speed / lifesteal / %HP",
+      "lr": {
+        "ad": 40,
+        "attackSpeed": 25,
+        "lifesteal": 10,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ad": 40,
+        "attackSpeedPct": 12,
+        "vampPct": 4
+      },
+      "passive": "BladeOfTheRuinedKing",
+      "tooltip": {
+        "zh": [
+          "破败：武器命中额外造成目标当前生命 4% 的物理伤害，每次至多 60 点。",
+          "对 Boss 伤害与上限减半：当前生命 2%，每次至多 30 点。",
+          "此伤害为普通物理伤害，受防御减免，不触发其他装备的命中效果。",
+          "灾厄联动配置：内置冷却 0.5 秒（每 0.5 秒至多触发 1 次）。"
+        ],
+        "en": [
+          "Ruined: Weapon hits deal bonus physical damage equal to 4% of the target's current health, capped at 60 per hit.",
+          "Against Bosses both the damage and the cap are halved: 2% of current health, capped at 30 per hit.",
+          "This is ordinary physical damage reduced by defense and triggers no other equipment on-hit effects.",
+          "Calamity profile: 0.5s internal cooldown (at most once every 0.5s)."
+        ]
+      },
+      "flavor": {
+        "zh": "剑锋所指，亡者的低语令生命凋零。",
+        "en": "Where the blade points, the whispers of the ruined drain life away."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "ChlorophyteBar",
+            "count": 12
+          },
+          {
+            "item": "BeetleHusk",
+            "count": 8
+          },
+          {
+            "item": "SoulofNight",
+            "count": 8
+          },
+          {
+            "item": "Feather",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "LiandrysTorment",
+      "kind": "Legendary",
+      "stage": "T2",
+      "ep": 100,
+      "tags": [
+        "AP",
+        "Mana",
+        "Burn"
+      ],
+      "role": "AP / mana / burn",
+      "lr": {
+        "ap": 60,
+        "hp": 300,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ap": 60,
+        "mana": 100
+      },
+      "passive": "LiandrysTorment",
+      "tooltip": {
+        "zh": [
+          "折磨：魔法伤害命中点燃目标 3 秒，每秒造成其最大生命 2% 的魔法伤害（每跳上限 60）。",
+          "对 Boss 灼烧减半为每秒 1% 最大生命，每跳上限 40；重复命中只刷新持续时间，不叠加。",
+          "灼烧为普通魔法伤害，受防御减免，不造成真实伤害。"
+        ],
+        "en": [
+          "Torment: Magic damage ignites the target for 3 seconds, dealing 2% of its max health per second as magic damage (up to 60 per tick).",
+          "Against Bosses the burn is halved to 1% of max health per second, up to 40 per tick; rehits refresh the duration instead of stacking.",
+          "The burn is ordinary magic damage reduced by defense and never deals true damage."
+        ]
+      },
+      "flavor": {
+        "zh": "灼烧灵魂的苦痛，远比火焰更持久。",
+        "en": "The torment of a burning soul outlasts any flame."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "ChlorophyteBar",
+            "count": 12
+          },
+          {
+            "item": "BeetleHusk",
+            "count": 8
+          },
+          {
+            "item": "SoulofNight",
+            "count": 8
+          },
+          {
+            "item": "TurtleShell",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "NashorsTooth",
+      "kind": "Legendary",
+      "stage": "T2",
+      "ep": 100,
+      "tags": [
+        "AP",
+        "AttackSpeed",
+        "OnHit"
+      ],
+      "role": "AP / attack speed / on-hit magic",
+      "lr": {
+        "ap": 80,
+        "attackSpeed": 50,
+        "abilityHaste": 15,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ap": 80,
+        "attackSpeedPct": 12,
+        "attackSpeedTarget": "Magic"
+      },
+      "passive": "NashorsTooth",
+      "tooltip": {
+        "zh": [
+          "尖牙：武器命中额外造成 12 + 15% 法术强度的魔法伤害。",
+          "该伤害为普通魔法伤害，受防御减免；仅武器命中触发，装备特效不触发。"
+        ],
+        "en": [
+          "Icathian Bite: Weapon hits deal 12 + 15% Ability Power as bonus magic damage on-hit.",
+          "This is ordinary magic damage reduced by defense; only weapon hits trigger it, not equipment procs."
+        ]
+      },
+      "flavor": {
+        "zh": "以毒牙淬炼的利刃，让每一次挥击都带上魔法的回响。",
+        "en": "A fang-tempered blade that lends every strike an echo of magic."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "ChlorophyteBar",
+            "count": 12
+          },
+          {
+            "item": "BeetleHusk",
+            "count": 8
+          },
+          {
+            "item": "SoulofLight",
+            "count": 8
+          },
+          {
+            "item": "Feather",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "IcebornGauntlet",
+      "kind": "Legendary",
+      "stage": "T2",
+      "ep": 100,
+      "tags": [
+        "Tank",
+        "Defense",
+        "Haste",
+        "Slow"
+      ],
+      "role": "Armor / ability haste / slow field",
+      "lr": {
+        "hp": 300,
+        "armor": 50,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "defense": 28,
+        "haste": 10
+      },
+      "passive": "IcebornGauntlet",
+      "tooltip": {
+        "zh": [
+          "霜域：武器命中时，使目标周围半径 6 格（96 像素）内的敌人减速 30%，持续 2 秒。",
+          "对 Boss 减速减半为 15%；触发冷却 1.5 秒；减速取最高值，不叠加。"
+        ],
+        "en": [
+          "Frost Field: Weapon hits slow enemies within a 6-tile (96-pixel) radius of the target by 30% for 2 seconds.",
+          "Against Bosses the slow is halved to 15%; this effect has a 1.5-second cooldown; slows take the highest value and do not stack."
+        ]
+      },
+      "flavor": {
+        "zh": "寒霜自拳心蔓延，将战场凝成冰原。",
+        "en": "Frost spreads from the knuckles and turns the battlefield to ice."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "ChlorophyteBar",
+            "count": 12
+          },
+          {
+            "item": "BeetleHusk",
+            "count": 8
+          },
+          {
+            "item": "SoulofLight",
+            "count": 6
+          },
+          {
+            "item": "FrostCore",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "SteraksGage",
+      "kind": "Legendary",
+      "stage": "T2",
+      "ep": 100,
+      "tags": [
+        "Tank",
+        "AD",
+        "Shield"
+      ],
+      "role": "HP / AD / shield",
+      "lr": {
+        "hp": 400,
+        "tenacity": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ad": 40.0,
+        "maxLife": 100
+      },
+      "passive": "SteraksGage",
+      "tooltip": {
+        "zh": [
+          "血怒护主：生命值降至 40% 以下时，获得可吸收 20% 最大生命值伤害的护盾，持续 5 秒（60 秒冷却）。",
+          "护盾可被打破；护盾值受治疗与护盾强度加成；对 Boss 同样生效。"
+        ],
+        "en": [
+          "Bloodguard: When your health drops below 40%, gain a shield that absorbs 20% of your max health for 5 seconds (60-second cooldown).",
+          "The shield can be broken and scales with heal/shield power; it works normally against Bosses."
+        ]
+      },
+      "flavor": {
+        "zh": "越是濒临绝境，护主的战意越炽烈。",
+        "en": "The closer to defeat, the fiercer the will to stand."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "ChlorophyteBar",
+            "count": 12
+          },
+          {
+            "item": "BeetleHusk",
+            "count": 8
+          },
+          {
+            "item": "SoulofMight",
+            "count": 10
+          },
+          {
+            "item": "TurtleShell",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "RanduinsOmen",
+      "kind": "Legendary",
+      "stage": "T2",
+      "ep": 100,
+      "tags": [
+        "Tank",
+        "Defense",
+        "Active",
+        "Slow"
+      ],
+      "role": "Armor / HP / crit reduction / slow",
+      "lr": {
+        "hp": 350,
+        "armor": 75,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "defense": 35,
+        "maxLife": 80
+      },
+      "passive": "RanduinsOmen",
+      "tooltip": {
+        "zh": [
+          "坚毅：受到的单次直接/弹幕伤害若其基础伤害超过你最大生命的 15%，该次伤害降低 15%。",
+          "主动 F（冷却 45 秒，受技能急速影响）：使周围 10 格（160 像素）内的敌人减速 35%，持续 2 秒。",
+          "主动对 Boss 同样生效；减速取最高值，不叠加。"
+        ],
+        "en": [
+          "Resilience: When a single direct or projectile hit has base damage above 15% of your max health, that hit deals 15% less damage.",
+          "Active F (45-second cooldown, affected by Ability Haste): Slow enemies within 10 tiles (160 pixels) by 35% for 2 seconds.",
+          "The active works normally against Bosses; slows take the highest value and do not stack."
+        ]
+      },
+      "flavor": {
+        "zh": "凛冬的意志，让最猛烈的冲击也为之冷却。",
+        "en": "The will of winter cools even the fiercest blow."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "ChlorophyteBar",
+            "count": 12
+          },
+          {
+            "item": "BeetleHusk",
+            "count": 8
+          },
+          {
+            "item": "SoulofNight",
+            "count": 10
+          },
+          {
+            "item": "TurtleShell",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "MortalReminder",
+      "kind": "Legendary",
+      "stage": "T2",
+      "ep": 100,
+      "tags": [
+        "AD",
+        "Crit",
+        "Penetration",
+        "Grievous"
+      ],
+      "role": "AD / crit / armor pen / grievous",
+      "lr": {
+        "ad": 35,
+        "critChance": 25,
+        "armorPen": 30,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "local": {
+        "ad": 35,
+        "critChancePct": 20,
+        "penPct": 15
+      },
+      "passive": "MortalReminder",
+      "tooltip": {
+        "zh": [
+          "死刑宣告：物理伤害命中施加 40% 重伤，持续 3 秒（使目标的生命回复降低 40%）。",
+          "对 Boss 改为完全抑制其自然再生；重复命中刷新持续时间，不叠加。"
+        ],
+        "en": [
+          "Death Sentence: Physical damage applies 40% Grievous Wounds for 3 seconds (reduces the target's health regeneration by 40%).",
+          "Against Bosses it fully suppresses natural regeneration instead; rehits refresh the duration without stacking."
+        ]
+      },
+      "flavor": {
+        "zh": "最后通牒：要么止血，要么伏诛。",
+        "en": "A final ultimatum: staunch the wound, or be judged."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "ChlorophyteBar",
+            "count": 12
+          },
+          {
+            "item": "BeetleHusk",
+            "count": 8
+          },
+          {
+            "item": "SoulofLight",
+            "count": 10
+          },
+          {
+            "item": "Feather",
+            "count": 2
+          }
+        ]
+      }
+    }
+  ]
+}

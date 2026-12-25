@@ -10,16 +10,17 @@ namespace LeagueOfLegendThings.Content.Systems
     public static class RuneDamageHelper
     {
         /// <summary>
-        /// 获取玩家最高的单一职业伤害加成（含全伤害加成）。
-        /// 例：12%近战 + 8%全伤 → 返回 0.20
+        /// 获取当前手持武器对应伤害类型的加成（含全伤害加成），即该武器换算后的 AD / AP 加成。
+        /// 例：手持远程武器且有 12% 远程 + 8% 全伤 → 返回 0.20
         /// </summary>
-        public static float GetHighestClassBonus(Player player)
+        public static float GetHeldWeaponBonus(Player player)
         {
-            float melee  = player.GetTotalDamage(DamageClass.Melee).Additive;
-            float ranged = player.GetTotalDamage(DamageClass.Ranged).Additive;
-            float magic  = player.GetTotalDamage(DamageClass.Magic).Additive;
-            float summon = player.GetTotalDamage(DamageClass.Summon).Additive;
-            return Math.Max(Math.Max(melee, ranged), Math.Max(magic, summon));
+            Item held = player?.HeldItem;
+            if (held == null || held.IsAir || held.damage <= 0) return 0f;
+            var total = player.GetTotalDamage(held.DamageType);
+            // 固定 AD/AP 点数按占武器基础伤害的比例并入，确保锻体的固定点数也能作用于符文伤害
+            float flatRatio = total.Flat / Math.Max(1f, held.damage);
+            return total.Additive + flatRatio;
         }
 
         /// <summary>手持武器的原始面板伤害</summary>

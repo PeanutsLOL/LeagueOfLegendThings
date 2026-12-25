@@ -1,0 +1,495 @@
+{
+  "wave": "W0",
+  "items": [
+    {
+      "id": "DoranBlade",
+      "kind": "Starter",
+      "stage": "T0",
+      "ep": 35,
+      "tags": [
+        "AD",
+        "Sustain"
+      ],
+      "role": "Starter AD / sustain",
+      "lr": {
+        "ad": 10,
+        "hp": 150,
+        "lifesteal": 2.5,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "local": {
+        "ad": 10,
+        "maxLife": 30,
+        "vampPct": 2
+      },
+      "passive": null,
+      "tooltip": {
+        "zh": [],
+        "en": []
+      },
+      "flavor": {
+        "zh": "多兰家族的旧刃，朴素却可靠。",
+        "en": "An old blade of the Doran line, plain but dependable."
+      },
+      "recipe": {
+        "station": "IronAnvil",
+        "materials": [
+          {
+            "group": "IronLeadBar",
+            "count": 8
+          },
+          {
+            "item": "Ruby",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "DoranBow",
+      "kind": "Starter",
+      "stage": "T0",
+      "ep": 35,
+      "tags": [
+        "AD",
+        "AttackSpeed",
+        "Sustain"
+      ],
+      "role": "Starter AS / sustain",
+      "lr": {
+        "ad": 8,
+        "attackSpeed": 15,
+        "lifesteal": 1.5,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "local": {
+        "ad": 8,
+        "attackSpeedPct": 8,
+        "vampPct": 1.5
+      },
+      "passive": null,
+      "tooltip": {
+        "zh": [],
+        "en": []
+      },
+      "flavor": {
+        "zh": "轻巧的猎弓，适合把握每一次出手的节奏。",
+        "en": "A nimble hunting bow for those who live on the rhythm of every shot."
+      },
+      "recipe": {
+        "station": "IronAnvil",
+        "materials": [
+          {
+            "group": "IronLeadBar",
+            "count": 6
+          },
+          {
+            "item": "Wood",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "DoranHelm",
+      "kind": "Starter",
+      "stage": "T0",
+      "ep": 35,
+      "tags": [
+        "Tank",
+        "OnHit"
+      ],
+      "role": "Starter HP / defenses",
+      "lr": {
+        "hp": 150,
+        "armor": 10,
+        "mr": 10,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "local": {
+        "maxLife": 30,
+        "defense": 4
+      },
+      "passive": "DoranHelm",
+      "tooltip": {
+        "zh": [
+          "补刀：对生命值低于 50% 的非 Boss 敌人造成的伤害提高 5%。"
+        ],
+        "en": [
+          "Last Hit: deal 5% more damage to non-boss enemies below 50% health."
+        ]
+      },
+      "flavor": {
+        "zh": "打磨过的铁盔，让每一次补刀都恰到好处。",
+        "en": "A burnished iron helm that makes every finishing blow count."
+      },
+      "recipe": {
+        "station": "IronAnvil",
+        "materials": [
+          {
+            "group": "IronLeadBar",
+            "count": 10
+          },
+          {
+            "item": "StoneBlock",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "DoranRing",
+      "kind": "Starter",
+      "stage": "T0",
+      "ep": 35,
+      "tags": [
+        "AP",
+        "Mana"
+      ],
+      "role": "Starter AP / mana",
+      "lr": {
+        "ap": 16,
+        "hp": 100,
+        "mana": 120,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "local": {
+        "ap": 16,
+        "maxLife": 25,
+        "mana": 40
+      },
+      "passive": "DoranRing",
+      "tooltip": {
+        "zh": [
+          "回响：击败敌人时回复 8 点法力（每秒至多触发一次）。"
+        ],
+        "en": [
+          "Echo: killing an enemy restores 8 mana (at most once per second)."
+        ]
+      },
+      "flavor": {
+        "zh": "戒面上的星屑仍在低语，提醒佩戴者保持专注。",
+        "en": "Stardust on the band still whispers, urging its wearer to stay focused."
+      },
+      "recipe": {
+        "station": "IronAnvil",
+        "materials": [
+          {
+            "group": "IronLeadBar",
+            "count": 6
+          },
+          {
+            "item": "FallenStar",
+            "count": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "DoranShield",
+      "kind": "Starter",
+      "stage": "T0",
+      "ep": 35,
+      "tags": [
+        "Tank",
+        "Sustain"
+      ],
+      "role": "Starter HP / regen",
+      "lr": {
+        "hp": 150,
+        "armor": 10,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "local": {
+        "maxLife": 30,
+        "defense": 5
+      },
+      "passive": "DoranShield",
+      "tooltip": {
+        "zh": [
+          "坚守：3 秒未受到伤害后，每秒回复 2% 最大生命。"
+        ],
+        "en": [
+          "Resolve: after 3 seconds without taking damage, regenerate 2% of max health per second."
+        ]
+      },
+      "flavor": {
+        "zh": "一面能让人稳住呼吸的旧盾。",
+        "en": "An old shield that steadies the breath of whoever carries it."
+      },
+      "recipe": {
+        "station": "IronAnvil",
+        "materials": [
+          {
+            "group": "IronLeadBar",
+            "count": 8
+          },
+          {
+            "item": "Wood",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "SorcerersShoes",
+      "kind": "Boots",
+      "stage": "T1",
+      "ep": 60,
+      "tags": [
+        "AP",
+        "Penetration",
+        "Boots"
+      ],
+      "role": "AP / magic pen / move speed",
+      "lr": {
+        "ap": 15,
+        "magicPen": 12,
+        "moveSpeed": 45,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "local": {
+        "ap": 15,
+        "penPct": 8,
+        "moveSpeedPct": 8
+      },
+      "passive": null,
+      "tooltip": {
+        "zh": [],
+        "en": []
+      },
+      "flavor": {
+        "zh": "每一步都踏在魔法的脉络上。",
+        "en": "Every step lands on a thread of arcane current."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 8
+          },
+          {
+            "item": "SoulofNight",
+            "count": 6
+          },
+          {
+            "item": "FrostCore",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "PlatedSteelcaps",
+      "kind": "Boots",
+      "stage": "T1",
+      "ep": 60,
+      "tags": [
+        "Tank",
+        "Boots"
+      ],
+      "role": "Armor / attack damage reduction / move speed",
+      "lr": {
+        "armor": 25,
+        "moveSpeed": 45,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "local": {
+        "defense": 10,
+        "moveSpeedPct": 7
+      },
+      "passive": "PlatedSteelcaps",
+      "tooltip": {
+        "zh": [
+          "铁板：受到的直接接触与近战伤害降低 8%。"
+        ],
+        "en": [
+          "Steelplating: incoming direct contact and melee damage is reduced by 8%."
+        ]
+      },
+      "flavor": {
+        "zh": "厚重的钢板让每一步都格外踏实。",
+        "en": "Heavy steel plates make every step feel grounded."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 8
+          },
+          {
+            "item": "SoulofNight",
+            "count": 8
+          },
+          {
+            "group": "IronLeadBar",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "Thornmail",
+      "kind": "Legendary",
+      "stage": "T1",
+      "ep": 100,
+      "tags": [
+        "Tank",
+        "Reflect"
+      ],
+      "role": "Armor / reflect",
+      "lr": {
+        "armor": 75,
+        "hp": 350,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "local": {
+        "defense": 30,
+        "maxLife": 80
+      },
+      "passive": "Thornmail",
+      "tooltip": {
+        "zh": [
+          "荆棘：受到直接接触或近战伤害时，向攻击者反弹相当于所受伤害 25% + 8 的物理伤害（单次上限 60；对 Boss 上限 30）。"
+        ],
+        "en": [
+          "Thorns: when hit by direct contact or melee damage, reflect physical damage equal to 25% of damage taken + 8 back at the attacker (cap 60 per hit; cap 30 against bosses)."
+        ]
+      },
+      "flavor": {
+        "zh": "每一道伤痕，都会原样奉还。",
+        "en": "Every wound is returned in kind."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 10
+          },
+          {
+            "item": "SoulofNight",
+            "count": 8
+          },
+          {
+            "group": "IronLeadBar",
+            "count": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "SpiritVisage",
+      "kind": "Legendary",
+      "stage": "T1",
+      "ep": 100,
+      "tags": [
+        "Tank",
+        "Sustain"
+      ],
+      "role": "HP / magic resist / heal-shield power",
+      "lr": {
+        "hp": 400,
+        "mr": 50,
+        "healShieldPower": 15,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "local": {
+        "maxLife": 80,
+        "defense": 14,
+        "healShieldPct": 15
+      },
+      "passive": null,
+      "tooltip": {
+        "zh": [],
+        "en": []
+      },
+      "flavor": {
+        "zh": "披上它的人，伤口愈合得比旁人更快。",
+        "en": "Those who wear it mend faster than others."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 10
+          },
+          {
+            "item": "SoulofLight",
+            "count": 8
+          },
+          {
+            "item": "SoulofNight",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "PhantomDancer",
+      "kind": "Legendary",
+      "stage": "T1",
+      "ep": 100,
+      "tags": [
+        "AttackSpeed",
+        "Crit",
+        "MoveSpeed"
+      ],
+      "role": "Attack speed / crit / move speed",
+      "lr": {
+        "attackSpeed": 40,
+        "critChance": 15,
+        "moveSpeed": 8,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "local": {
+        "attackSpeedPct": 12,
+        "critChancePct": 15,
+        "moveSpeedPct": 5
+      },
+      "passive": "PhantomDancer",
+      "tooltip": {
+        "zh": [
+          "舞步：暴击命中后，获得 +10% 移动速度与 +6% 攻击速度，持续 2 秒（可刷新，不叠加）。"
+        ],
+        "en": [
+          "Dance: critting grants +10% move speed and +6% attack speed for 2 seconds (refreshes, does not stack)."
+        ]
+      },
+      "flavor": {
+        "zh": "她起舞时，敌人只看见残影。",
+        "en": "When she dances, enemies see only afterimages."
+      },
+      "recipe": {
+        "station": "MythrilAnvil",
+        "materials": [
+          {
+            "item": "HallowedBar",
+            "count": 10
+          },
+          {
+            "item": "SoulofLight",
+            "count": 8
+          },
+          {
+            "item": "Feather",
+            "count": 8
+          }
+        ]
+      }
+    }
+  ]
+}

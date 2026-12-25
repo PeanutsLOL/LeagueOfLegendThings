@@ -122,8 +122,8 @@ namespace LeagueOfLegendThings.Content.Buffs.SummonersRift
                 float scalingFactor = System.Math.Min(ratio, 20f);
                 int baseDmg = (int)(300f + 1100f * scalingFactor);
 
-                // 增强：最高职业加成 + 武器面板 + 1%目标HP
-                float classBonus = RuneDamageHelper.GetHighestClassBonus(Player);
+                // 增强：手持武器对应加成 + 武器面板 + 1%目标HP
+                float classBonus = RuneDamageHelper.GetHeldWeaponBonus(Player);
                 int weaponDmg = RuneDamageHelper.GetHeldWeaponDamage(Player);
                 int hpDmg = RuneDamageHelper.GetPercentHPDamage(target, 0.01f);
                 int bonusDamage = (int)(baseDmg * (1f + classBonus)) + weaponDmg + hpDmg;

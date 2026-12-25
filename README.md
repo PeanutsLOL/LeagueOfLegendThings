@@ -54,9 +54,27 @@
 > **Q 反滥用（2026-12-22 深夜追加）**：单次实际受伤 **> 50** 或 **连续两轮 Q 齐射未命中** → 立即打断连射、清空专注并进入 **5 秒 Q 冷却**（轻伤仍断 Q 但不追加冷却；重击即使当时未开 Q 也会触发冷却）。判定口径、轮次追踪与验证状态见 **[ASHE_TRUE_ICE_BOW_TIERS.md](./ASHE_TRUE_ICE_BOW_TIERS.md)** 第 8 节。
 > 冷却期间普攻可继续叠层，但**不会提前进入就绪/播放就绪音效**；冷却结束当帧若已保持 4 层才正式就绪并播放音效。
 
+## ⚔️ 装备系统（Equipment）
+
+以**饰品**为载体的 LoL 风格装备系统，共 **47 件**成品（数据驱动、可批量扩展）：
+
+- **阶段**：T0 多兰 5 件（多兰之刃 / 弓 / 盔 / 戒 / 盾）→ T1（6 件传说 + 6 双靴子）→ T2（8 件）→ T3（9 件）→ T4（心之钢 + 10 件斗魂棱彩 + 2 件斗魂专属传说）。
+- **数值（2026-12-25 直接 AD/AP 改版）**：装备直接提供 **AD / AP 点数**（如无尽之刃 `+75 攻击力`、`+25% 暴击率`、`+15% 暴击伤害`；死亡之帽 `+130 法术强度`），不再以 `% 武器伤害` 折算。`最终AD = 0.4×手持武器原始面板 W + 0.6×装备AD合计`，`最终AP = 0.4×W + 0.6×装备AP合计`；`最终武器面板 = min(W, y(x))`，`y(x) = (AD+AP)×0.9 + Δ×((x-1)/(N-1))^0.75`，`Δ = 0.10×(AD+AP)`、`N=7`、`x=有效装备件数`（等价于 `0.9→1.0` 的归一化幂曲线；空装 72% W，7 件纯防御装 80% W，AD/AP 装备可把面板拉回原始面板但不超过 W）。装备 AD/AP 合计上限 Vanilla 400/700、Calamity 450/800（Calamity 直接值 ×1.10），生命/防御/攻速/暴击/暴伤/穿透等属性与上限沿用规划 §5；暴击伤害使用真实 `HitModifiers.CritDamage` 层，穿透映射为 `ScalingArmorPenetration`。
+- **唯一性**：同名唯一、靴子最多 1 双、棱彩最多 1 件（只统计有效饰品栏，不计时装/社交栏）。
+- **获取**：全部可合成，只使用原版材料 + 终盘材料「斗魂棱彩」（月亮领主掉落 2–4 个）；配方不出现任何装备成品，铁/铅、秘银/山铜、任意木材使用 `RecipeGroup`。制作站：铁砧/铅砧 → 秘银砧/山铜砧 → 远古操纵机。
+- **主动装备**（中娅沙漏、石像鬼石板甲、渴血战斧、永霜、狂风之力、黑洞护手、兰顿之兆）：默认 **F** 键触发（设置 → 按键绑定可改键），每件独立冷却并吃装备技能急速；左下角主动 HUD 显示图标与冷却。死亡/受控时不可用。
+- **Boss 适配**：控制改为减速/易伤/减伤；百分比生命伤害有 Boss 系数与单次上限；装备 proc 不会再次触发装备/增幅器/符文的命中链，增幅器飞弹也不触发装备命中。
+- **灾厄可选软联动**：`Auto`（检测到 CalamityMod 时自动切灾厄配方/数值）/ `Vanilla` / `Calamity`（未安装时回退基础并告警）。不引用 Calamity 程序集；T0 多兰保持基础配方，T1–T4 替换灾厄进度材料（T4 仍需斗魂棱彩）；灾厄材料缺失时自动回退基础配方。设置见 **设置 → 装备系统 → 灾厄联动配置**。
+- **文档 / 工具**：设计见 [EQUIPMENT_SYSTEM_PLAN.md](./EQUIPMENT_SYSTEM_PLAN.md)；数据规范 [tools/equipment/data/SCHEMA.md](./tools/equipment/data/SCHEMA.md)；修改 `tools/equipment/data/w*.json` 后运行 `python tools\equipment\generate_equipment.py` 生成物品类、数据表、本地化与平衡表；验收记录见 [tools/equipment/VERIFICATION.md](./tools/equipment/VERIFICATION.md)。
+- **开发者测试命令**（需先在 设置 → 符文配置 → 开发者模式 中开启）：`/equipstats` 打印装备聚合、直接 AD/AP、W/最终面板与 `x`/`y(x)` 明细；`/equipgive <Id|all>` 获取测试装备。
+
+> **版权署名**：League of Legends item names and original icon artwork are property of Riot Games; pixelized/modified for this non-commercial fan project. 本模组与 Riot Games 无关联；装备图标为 32×32 衍生像素图（详见 [tools/equipment/README.md](./tools/equipment/README.md)）。
+
 ---
 
 ## 🛠️ Credits
 > **tModLoader LeagueOfLegendThings** > **Developed By:** PeanutsLOL & GitHub Copilot
 >
 > **Thanks for Riot Games gave us such a game to play**
+>
+> League of Legends item names and original icon artwork are property of Riot Games; pixelized/modified for this non-commercial fan project.

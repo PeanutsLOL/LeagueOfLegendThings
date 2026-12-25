@@ -1,0 +1,532 @@
+{
+  "wave": "W2",
+  "items": [
+    {
+      "id": "InfinityEdge",
+      "kind": "Legendary",
+      "stage": "T3",
+      "ep": 100,
+      "tags": [
+        "AD",
+        "Crit"
+      ],
+      "role": "AD / crit / crit damage",
+      "lr": {
+        "ad": 75,
+        "critChance": 25,
+        "critDamage": 30,
+        "patch": "V16.24.1"
+      },
+      "local": {
+        "ad": 75,
+        "critChancePct": 25,
+        "critDamageBonus": 0.15
+      },
+      "passive": null,
+      "tooltip": {
+        "zh": [],
+        "en": []
+      },
+      "flavor": {
+        "zh": "当锋芒越过极限，暴击便不再是偶然。",
+        "en": "When the edge crosses its limit, a critical strike is no longer chance."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "SpectreBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 6
+          },
+          {
+            "item": "SoulofMight",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "RabadonsDeathcap",
+      "kind": "Legendary",
+      "stage": "T3",
+      "ep": 100,
+      "tags": [
+        "AP",
+        "Scaling"
+      ],
+      "role": "AP / AP multiplier",
+      "lr": {
+        "ap": 130,
+        "patch": "V16.24.1"
+      },
+      "local": {
+        "ap": 130
+      },
+      "passive": "RabadonsDeathcap",
+      "tooltip": {
+        "zh": [
+          "魔法巨著：装备提供的法术强度总值提高 30%（×1.30，含本装备的法术强度）。",
+          "提高后的总值计入装备 AP 上限。"
+        ],
+        "en": [
+          "Magical Opus: Total Ability Power from equipment is increased by 30% (x1.30, including this item's Ability Power).",
+          "The amplified total counts toward the equipment AP cap."
+        ]
+      },
+      "flavor": {
+        "zh": "戴上它的人，会让整片战场的魔法为之俯首。",
+        "en": "Those who don the cap make all magic on the battlefield bow."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "SpectreBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 8
+          },
+          {
+            "item": "SoulofLight",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "ZhonyasHourglass",
+      "kind": "Legendary",
+      "stage": "T3",
+      "ep": 100,
+      "tags": [
+        "AP",
+        "Active",
+        "Defense"
+      ],
+      "role": "AP / armor / stasis active",
+      "lr": {
+        "ap": 105,
+        "armor": 50,
+        "patch": "V16.24.1"
+      },
+      "local": {
+        "ap": 105,
+        "defense": 18
+      },
+      "passive": "ZhonyasHourglass",
+      "tooltip": {
+        "zh": [
+          "主动（F）：进入 2.5 秒金身，期间无法行动并免疫一切伤害。",
+          "金身结束后 1.5 秒内受到的伤害降低 30%；冷却 90 秒（受技能急速影响）。",
+          "Boss 战同样有效；死亡或受控时不可使用。"
+        ],
+        "en": [
+          "Active (F): Enter stasis for 2.5 seconds; you cannot act and are immune to all damage.",
+          "For 1.5 seconds after stasis ends, incoming damage is reduced by 30%; 90-second cooldown (affected by Ability Haste).",
+          "Works against bosses; cannot be used while dead or controlled."
+        ]
+      },
+      "flavor": {
+        "zh": "凝固的瞬间里，生死只差一粒沙。",
+        "en": "In a frozen moment, life and death hang on a single grain of sand."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "SpectreBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 6
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "GuardianAngel",
+      "kind": "Legendary",
+      "stage": "T3",
+      "ep": 100,
+      "tags": [
+        "AD",
+        "Defense",
+        "Revive"
+      ],
+      "role": "AD / armor / revive",
+      "lr": {
+        "ad": 55,
+        "armor": 45,
+        "patch": "V16.24.1"
+      },
+      "local": {
+        "ad": 55,
+        "defense": 18
+      },
+      "passive": "GuardianAngel",
+      "tooltip": {
+        "zh": [
+          "重生：受到致命伤害时改为复活，恢复 40% 最大生命，并获得 2 秒无敌。",
+          "冷却 180 秒；每场 Boss 战仅能触发 1 次；离开世界后重置。"
+        ],
+        "en": [
+          "Rebirth: When taking lethal damage, you revive instead, restoring 40% of max health and gaining 2 seconds of invulnerability.",
+          "180-second cooldown; only once per boss fight; resets when leaving the world."
+        ]
+      },
+      "flavor": {
+        "zh": "羽翼垂落之处，死亡也要退让一步。",
+        "en": "Where the wings descend, even death takes a step back."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "SpectreBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 6
+          },
+          {
+            "item": "SoulofMight",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "VoidStaff",
+      "kind": "Legendary",
+      "stage": "T3",
+      "ep": 100,
+      "tags": [
+        "AP",
+        "Penetration"
+      ],
+      "role": "AP / magic penetration",
+      "lr": {
+        "ap": 95,
+        "magicPen": 40,
+        "patch": "V16.24.1"
+      },
+      "local": {
+        "ap": 95,
+        "penPct": 20
+      },
+      "passive": null,
+      "tooltip": {
+        "zh": [],
+        "en": []
+      },
+      "flavor": {
+        "zh": "虚空不问来处，只吞噬挡在面前的一切。",
+        "en": "The Void asks not where you came from; it simply devours all that stands before it."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "SpectreBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 6
+          },
+          {
+            "item": "SoulofNight",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "TrinityForce",
+      "kind": "Legendary",
+      "stage": "T3",
+      "ep": 100,
+      "tags": [
+        "AD",
+        "AttackSpeed",
+        "Spellblade"
+      ],
+      "role": "AD / attack speed / HP / spellblade",
+      "lr": {
+        "ad": 36,
+        "attackSpeed": 30,
+        "hp": 333,
+        "abilityHaste": 15,
+        "patch": "V16.24.1"
+      },
+      "local": {
+        "ad": 36,
+        "attackSpeedPct": 12,
+        "attackSpeedTarget": "Physical",
+        "maxLife": 70
+      },
+      "passive": "TrinityForce",
+      "tooltip": {
+        "zh": [
+          "咒刃：下一次普攻额外造成 60% 武器伤害的物理伤害；触发后进入 1.5 秒冷却。",
+          "仅武器命中可触发；额外伤害为普通物理伤害，受防御减免，不触发其他装备的命中效果。"
+        ],
+        "en": [
+          "Spellblade: Your next basic attack deals bonus physical damage equal to 60% of your weapon damage; this effect has a 1.5-second cooldown after triggering.",
+          "Only weapon hits trigger it; the bonus damage is ordinary physical damage reduced by defense and triggers no other equipment on-hit effects."
+        ]
+      },
+      "flavor": {
+        "zh": "三种力量环环相扣，挥出完美的一击。",
+        "en": "Three forces interlock to deliver the perfect strike."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "SpectreBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentVortex",
+            "count": 6
+          },
+          {
+            "item": "SoulofMight",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "Shadowflame",
+      "kind": "Legendary",
+      "stage": "T3",
+      "ep": 100,
+      "tags": [
+        "AP",
+        "Penetration",
+        "Execute"
+      ],
+      "role": "AP / magic pen / execute",
+      "lr": {
+        "ap": 110,
+        "magicPen": 15,
+        "patch": "V16.24.1"
+      },
+      "local": {
+        "ap": 110,
+        "penPct": 8
+      },
+      "passive": "Shadowflame",
+      "tooltip": {
+        "zh": [
+          "影焰：对生命值低于 40% 的敌人造成的魔法伤害提高 15%（按命中前目标当前生命比例判定）。",
+          "对 Boss 同样生效，无额外削减。"
+        ],
+        "en": [
+          "Cinderbloom: Magic damage dealt to enemies below 40% health is increased by 15% (checked against the target's health before the hit).",
+          "Also applies to bosses with no additional reduction."
+        ]
+      },
+      "flavor": {
+        "zh": "余烬未熄者，最容易被暗焰吞噬。",
+        "en": "Those whose embers still smolder are the first to be consumed by shadowflame."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "SpectreBar",
+            "count": 10
+          },
+          {
+            "item": "FragmentNebula",
+            "count": 8
+          },
+          {
+            "item": "SoulofNight",
+            "count": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "FrozenHeart",
+      "kind": "Legendary",
+      "stage": "T3",
+      "ep": 100,
+      "tags": [
+        "Tank",
+        "Aura",
+        "Haste"
+      ],
+      "role": "Armor / mana / haste / attack slow",
+      "lr": {
+        "armor": 75,
+        "mana": 400,
+        "abilityHaste": 20,
+        "patch": "V16.24.1"
+      },
+      "local": {
+        "defense": 30,
+        "mana": 100,
+        "haste": 20
+      },
+      "passive": "FrozenHeart",
+      "tooltip": {
+        "zh": [
+          "冰霜光环（12 格）：范围内的敌人移动速度降低 20%，且其攻击造成的伤害降低 12%。",
+          "对 Boss：移动速度降低 10%，攻击造成的伤害降低 6%。",
+          "减速与攻击迟滞均取最高值，不叠加；离开光环 0.5 秒后效果消失。"
+        ],
+        "en": [
+          "Frost Aura (12 tiles): Enemies within range have their movement speed reduced by 20% and deal 12% less damage with their attacks.",
+          "Against bosses: movement speed is reduced by 10% and attack damage is reduced by 6%.",
+          "Both the slow and attack chill take the highest value and do not stack; they fade 0.5 seconds after leaving the aura."
+        ]
+      },
+      "flavor": {
+        "zh": "一颗永不融化的心，让周围的血液也随之凝滞。",
+        "en": "A heart that never thaws slows the blood of all around it."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "SpectreBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 6
+          },
+          {
+            "item": "FrostCore",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "ForceOfNature",
+      "kind": "Legendary",
+      "stage": "T3",
+      "ep": 100,
+      "tags": [
+        "Tank",
+        "MagicResist",
+        "MoveSpeed"
+      ],
+      "role": "Magic resist / HP / move speed / stacks",
+      "lr": {
+        "hp": 400,
+        "mr": 55,
+        "moveSpeed": 4,
+        "patch": "V16.24.1"
+      },
+      "local": {
+        "maxLife": 80,
+        "defense": 14,
+        "moveSpeedPct": 4
+      },
+      "passive": "ForceOfNature",
+      "tooltip": {
+        "zh": [
+          "坚定：受到魔法/元素伤害时获得 1 层（每 0.5 秒至多 1 层）；每层使受到的伤害降低 3%。",
+          "最多 5 层（15%）；8 秒未受到魔法/元素伤害后清空层数，死亡或离开世界后同样清空。"
+        ],
+        "en": [
+          "Steadfast: Taking magic or elemental damage grants 1 stack (at most once every 0.5 seconds); each stack reduces damage taken by 3%.",
+          "Up to 5 stacks (15%); stacks are cleared after 8 seconds without taking magic or elemental damage, or on death or when leaving the world."
+        ]
+      },
+      "flavor": {
+        "zh": "自然从不急于反击，却从不遗忘每一次伤害。",
+        "en": "Nature is never quick to strike back, yet never forgets a wound."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "SpectreBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentVortex",
+            "count": 6
+          },
+          {
+            "item": "SoulofLight",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "Heartsteel",
+      "kind": "Legendary",
+      "stage": "T4",
+      "ep": 100,
+      "tags": [
+        "Tank",
+        "HP",
+        "Stacking"
+      ],
+      "role": "HP / stacking",
+      "lr": {
+        "hp": 900,
+        "patch": "V16.24.1"
+      },
+      "local": {
+        "maxLife": 180
+      },
+      "passive": "Heartsteel",
+      "tooltip": {
+        "zh": [
+          "巨像消耗：对同一目标连续武器命中叠 1 层（每 0.5 秒至多 1 层，最多 3 层）；第 3 层触发并清零层数。",
+          "触发时额外造成 70 + 6% 最大生命的物理伤害，并获得 +6 最大生命（本场累计，上限 +60）。",
+          "切换目标或 3 秒未命中同一目标时清空层数；死亡或离开世界时清空层数与生命加成。"
+        ],
+        "en": [
+          "Colossal Consumption: Consecutive weapon hits on the same target grant 1 stack (at most once every 0.5 seconds, max 3 stacks); the 3rd stack triggers the effect and resets stacks to 0.",
+          "The trigger deals bonus physical damage equal to 70 + 6% of your max health and grants +6 max health (accumulates this run, up to +60).",
+          "Stacks are cleared when switching targets or after 3 seconds without hitting the same target; death or leaving the world clears both stacks and bonus max health."
+        ]
+      },
+      "flavor": {
+        "zh": "每一次心跳，都让钢铁与血肉一同变得更沉重。",
+        "en": "With every heartbeat, iron and flesh grow heavier together."
+      },
+      "recipe": {
+        "station": "AncientManipulator",
+        "materials": [
+          {
+            "item": "LunarBar",
+            "count": 12
+          },
+          {
+            "item": "FragmentSolar",
+            "count": 8
+          },
+          {
+            "item": "FragmentStardust",
+            "count": 8
+          }
+        ]
+      }
+    }
+  ]
+}

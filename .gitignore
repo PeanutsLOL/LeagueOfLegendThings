@@ -57,3 +57,10 @@ tools/_shots/
 # Roadmap / plans — local only, not part of mod
 # (uncomment if you prefer to keep it local)
 # ROADMAP.md
+
+# Equipment icon raw cache (re-download with tools/equipment/fetch_icons.py)
+tools/equipment/cache/
+
+# Python bytecode cache
+__pycache__/
+*.pyc

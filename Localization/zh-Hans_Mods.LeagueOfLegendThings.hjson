@@ -320,9 +320,26 @@ Projectiles: {
 	TrueIceBowQueenAsheProjectile.DisplayName: 女皇冰晶箭
 	TrueIceBowHighNoonAsheProjectile.DisplayName: 日耀光矢
 	TrueIceBowCosmicQueenAsheProjectile.DisplayName: 掠星星矢
+	// CriticalMissileProjectile.DisplayName: Critical Missile Projectile
+	// TyphoonMissileProjectile.DisplayName: Typhoon Missile Projectile
+	// LightemUpMissileProjectile.DisplayName: Lightem Up Missile Projectile
+	// LightemUpOrbProjectile.DisplayName: Lightem Up Orb Projectile
+	// GaleforceMissileProjectile.DisplayName: Galeforce Missile Projectile
 }
 
 Configs: {
+	// BEGIN equipment-generated (auto; do not edit by hand)
+	EquipmentConfig: {
+		DisplayName: "装备系统"
+		ProfileMode: {
+			Label: "灾厄联动配置"
+			Tooltip: "Auto：检测到灾厄模组时自动使用灾厄配方与数值；Vanilla：始终使用基础方案；Calamity：强制灾厄方案（未安装时回退基础并给出警告）。"
+			Auto: "自动（Auto）"
+			Vanilla: "基础方案（Vanilla）"
+			Calamity: "灾厄联动（Calamity）"
+		}
+	}
+	// END equipment-generated
 	RuneConfig: {
 		DisplayName: 符文配置
 
@@ -349,6 +366,60 @@ Configs: {
 		LeechPoolBarY: {
 			Label: 吸血池状态条 Y 坐标
 			Tooltip: ""
+		}
+
+		StatAnvilUIScale: {
+			Label: 锻体界面大小（%）
+			Tooltip: 调整锻体（属性锻造）选择界面的整体大小，包括标题、卡片、图标和文字。100% 为默认大小，范围 60%–130%。
+		}
+
+		ShowAdApHud: {
+			Label: 显示 AD/AP 面板
+			Tooltip: 在左下角显示由手持武器（40%）与装备（60%）计算出的最终 AD / AP，以及最终武器面板与原始面板的封顶关系。
+		}
+
+		AdApHudScale: {
+			Label: AD/AP 面板大小（%）
+			Tooltip: 调整左下角 AD/AP 面板的整体大小，100% 为默认，范围 80%–150%。
+		}
+
+		AdApHudLocked: {
+			Label: 锁定 AD/AP 面板位置
+			Tooltip: 禁止拖动 AD/AP 面板。
+		}
+
+		AdApHudX: {
+			Label: AD/AP 面板 X 坐标
+			Tooltip: 拖动面板后自动保存；-1 表示使用默认左下角位置。
+		}
+
+		AdApHudY: {
+			Label: AD/AP 面板 Y 坐标
+			Tooltip: 拖动面板后自动保存；-1 表示使用默认左下角位置。
+		}
+
+		DeveloperMode: {
+			Label: 开发者模式（自选海克斯）
+			Tooltip: 开启后，增幅器选择界面会显示【开发者自选】按钮，也可用 /mayhemdev 打开自选面板，直接选择任意已实现的增幅器进行测试；同时无视黄金 / 棱彩层级解锁条件。
+		}
+	}
+
+	EquipmentProfileMode: {
+		// Tooltip: ""
+
+		Auto: {
+			// Label: Auto
+			// Tooltip: ""
+		}
+
+		Vanilla: {
+			// Label: Vanilla
+			// Tooltip: ""
+		}
+
+		Calamity: {
+			// Label: Calamity
+			// Tooltip: ""
 		}
 	}
 }
@@ -422,7 +493,7 @@ UI: {
 			Summon_Aery: 召唤艾黎协助你。
 			Arcane_Comet: 周围会有奥术彗星，魔法攻击命中时触发额外攻击效果。
 			Stormraiders_Surge: 对同一目标连续三次命中会短暂提高移动速度。
-			Deathfire_Touch: 魔法伤害会灼烧目标3秒，伤害受最高职业加成影响。连续灼烧3秒后伤害提升75%。
+			Deathfire_Touch: 魔法伤害会灼烧目标3秒，伤害受手持武器对应加成影响。连续灼烧3秒后伤害提升75%。
 			Axiom_Arcanist: 增加4%法术伤害。
 			Manaflow_Band: 每层增加5点最大法力（最多6层），命中有冷却。
 			Nimbus_Cloak: 使用药水后短时间获得移动速度加成。
@@ -479,6 +550,31 @@ UI: {
 			'''
 	}
 
+	AdApHud: {
+		TooltipAd: AD = 0.4×手持武器原始面板 + 0.6×装备攻击力
+		TooltipAp: AP = 0.4×手持武器原始面板 + 0.6×装备法术强度
+		TooltipDrag: 按住左键拖动位置；可在 设置 → 符文配置 中隐藏、缩放或锁定。
+		TooltipEquip: 装备提供：攻击力 +{0:0.#} / 法术强度 +{1:0.#}
+		TooltipEquipCalamity: 装备提供（灾厄）：攻击力 +{0:0.#} / 法术强度 +{1:0.#}
+		TooltipPanel: 武器面板：{0:0.#} → {1:0.#}（原始面板 {0:0.#} 封顶；x = {2}/{3} 件）
+	}
+
+	EquipmentHud: {
+		Title: 装备主动 [{0}]
+		Ready: 就绪
+	}
+
+	SelectedAugments: {
+		Button: 海克斯 {0}/3
+		Title: 已选海克斯
+		None: 未选择
+		TierSilver: 白银
+		TierGold: 黄金
+		TierPrismatic: 棱彩
+		Shardholder: 碎片增幅器生效中，增幅器效果已禁用。
+		Close: ×
+	}
+
 	LeechPool: {
 		Tooltip: 吸血池: {0}/{1}
 		TooltipRegen: 恢复: +{0}/秒
@@ -486,6 +582,201 @@ UI: {
 }
 
 Items: {
+	// BEGIN equipment-generated (auto; do not edit by hand)
+		DoranBlade: {
+			DisplayName: "多兰之刃"
+		}
+
+		DoranBow: {
+			DisplayName: "多兰之弓"
+		}
+
+		DoranHelm: {
+			DisplayName: "多兰之盔"
+		}
+
+		DoranRing: {
+			DisplayName: "多兰之戒"
+		}
+
+		DoranShield: {
+			DisplayName: "多兰之盾"
+		}
+
+		PhantomDancer: {
+			DisplayName: "幻影之舞"
+		}
+
+		MawOfMalmortius: {
+			DisplayName: "玛莫提乌斯之噬"
+		}
+
+		RylaisCrystalScepter: {
+			DisplayName: "瑞莱的冰晶节杖"
+		}
+
+		Morellonomicon: {
+			DisplayName: "莫雷洛秘典"
+		}
+
+		Thornmail: {
+			DisplayName: "荆棘之甲"
+		}
+
+		SpiritVisage: {
+			DisplayName: "振奋盔甲"
+		}
+
+		BlackCleaver: {
+			DisplayName: "黑色切割者"
+		}
+
+		BladeOfTheRuinedKing: {
+			DisplayName: "破败王者之刃"
+		}
+
+		LiandrysTorment: {
+			DisplayName: "兰德里的折磨"
+		}
+
+		NashorsTooth: {
+			DisplayName: "纳什之牙"
+		}
+
+		IcebornGauntlet: {
+			DisplayName: "冰脉护手"
+		}
+
+		SteraksGage: {
+			DisplayName: "斯特拉克的挑战护手"
+		}
+
+		RanduinsOmen: {
+			DisplayName: "兰顿之兆"
+		}
+
+		MortalReminder: {
+			DisplayName: "凡性的提醒"
+		}
+
+		InfinityEdge: {
+			DisplayName: "无尽之刃"
+		}
+
+		RabadonsDeathcap: {
+			DisplayName: "灭世者的死亡之帽"
+		}
+
+		ZhonyasHourglass: {
+			DisplayName: "中娅沙漏"
+		}
+
+		GuardianAngel: {
+			DisplayName: "守护天使"
+		}
+
+		VoidStaff: {
+			DisplayName: "虚空之杖"
+		}
+
+		TrinityForce: {
+			DisplayName: "三相之力"
+		}
+
+		Shadowflame: {
+			DisplayName: "影焰"
+		}
+
+		FrozenHeart: {
+			DisplayName: "冰霜之心"
+		}
+
+		ForceOfNature: {
+			DisplayName: "自然之力"
+		}
+
+		Heartsteel: {
+			DisplayName: "心之钢"
+		}
+
+		GargoyleStoneplate: {
+			DisplayName: "石像鬼石板甲"
+		}
+
+		Goredrinker: {
+			DisplayName: "渴血战斧"
+		}
+
+		DivineSunderer: {
+			DisplayName: "神圣分离者"
+		}
+
+		DemonicEmbrace: {
+			DisplayName: "恶魔之拥"
+		}
+
+		NightHarvester: {
+			DisplayName: "暗夜收割者"
+		}
+
+		Everfrost: {
+			DisplayName: "永霜"
+		}
+
+		CrownOfTheShatteredQueen: {
+			DisplayName: "破碎王后之冕"
+		}
+
+		Galeforce: {
+			DisplayName: "狂风之力"
+		}
+
+		WarmogsArmor: {
+			DisplayName: "狂徒铠甲"
+		}
+
+		BlackHoleGauntlet: {
+			DisplayName: "黑洞护手"
+		}
+
+		AnathemaChains: {
+			DisplayName: "厌恨锁链"
+		}
+
+		AtmasReckoning: {
+			DisplayName: "阿塔玛的清算"
+		}
+
+		BerserkersGreaves: {
+			DisplayName: "狂战士胫甲"
+		}
+
+		IonianBootsOfLucidity: {
+			DisplayName: "明朗之靴"
+		}
+
+		SorcerersShoes: {
+			DisplayName: "法师之靴"
+		}
+
+		PlatedSteelcaps: {
+			DisplayName: "铁板靴"
+		}
+
+		MercurysTreads: {
+			DisplayName: "水银之靴"
+		}
+
+		BootsOfSwiftness: {
+			DisplayName: "轻灵之靴"
+		}
+
+		ArenaPrism: {
+			DisplayName: "斗魂棱彩"
+			Tooltip: "斗魂竞技场的终盘结晶。由月亮领主掉落，也可与夜明锭、四柱碎片一起在远古操纵机合成棱彩装备。"
+		}
+
+	// END equipment-generated
 	StatBonusAnvilItem: {
 		DisplayName: 属性锻造器
 		Description: 打开锻造选择界面。从三个随机属性碎片中选择一个。棱彩轮次可能出现增幅器碎片。
@@ -531,157 +822,252 @@ Items: {
 MayhemAugments: {
 	Silver: {
 		BluntForce: {
-			DisplayName: 残暴之力
-			Description: 全伤害 +20%
+			DisplayName: 大力
+			Description: 攻击力提高 20%（作用于物理武器伤害）。
+		}
+
+		ForgedByTheMaster: {
+			DisplayName: 大师铸就
+			Description: 装备与强化符文造成的伤害提高 45%。
 		}
 
 		Deft: {
 			DisplayName: 灵巧
-			Description: 攻击速度 +60%
-		}
-
-		BuffBuddies: {
-			DisplayName: 霸符兄弟
-			Description: 命中附加灼烧(3秒) + 恢复法力
+			Description: 获得 60% 攻击速度。
 		}
 
 		Erosion: {
 			DisplayName: 侵蚀
-			Description: 命中降低目标防御 1.5%/层 (最多20层)
-		}
-
-		Adamant: {
-			DisplayName: 坚如磐石
-			Description: 暴击时叠加防御
-		}
-
-		CrackOpenThatEgg: {
-			DisplayName: 打开你的蛋
-			Description: 护盾消失时造成100%护盾值的伤害
+			Description: 造成伤害会施加持续 4 秒的侵蚀：每层使目标护甲降低 1.5%，最多 20 层（30%），以护甲穿透结算。
 		}
 
 		DiveBomber: {
 			DisplayName: 俯冲轰炸
-			Description: 死亡时爆炸, 造成20%最大生命伤害
+			Description: 阵亡时爆炸，对 500 范围内敌人造成其最大生命 20% 的伤害。
 		}
 
 		DontBlink: {
 			DisplayName: 唯快不破
-			Description: 比目标移速越快, 伤害越高
+			Description: 每比目标多 10 移动速度，对其多造成 1% 伤害。
 		}
 
 		EscAPADe: {
 			DisplayName: 魔法转物理
-			Description: 转化30%魔法伤害为额外伤害
+			Description: 将额外法术强度转化为额外攻击力（1 攻击力 / 1.66 法强），并提高 15% 攻击力。
 		}
 
-		Flashbang: {
-			DisplayName: 闪光弹
-			Description: 突进时产生爆炸
-		}
-
-		GuiltyPleasure: {
-			DisplayName: 恶趣味
-			Description: 暴击恢复5生命 (1秒冷却)
-		}
-	}
-
-	Gold: {
-		AllForYou: {
-			DisplayName: 全心为你
-			Description: 治疗效果 +30%
-		}
-
-		CelestialBody: {
-			DisplayName: 星界躯体
-			Description: 最大生命 +30%, 伤害 -10%
-		}
-
-		Cerberus: {
-			DisplayName: 地狱三头犬
-			Description: 每3次命中触发额外伤害+攻速爆发
-		}
-
-		CriticalRhythm: {
-			DisplayName: 暴击律动
-			Description: 暴击叠加6%攻速/层 (最多10层)
-		}
-
-		DemonsDance: {
-			DisplayName: 魔鬼之舞
-			Description: 移速+8%, 生命偷取3%
-		}
-
-		DoubleTap: {
-			DisplayName: 双发快射
-			Description: 暴击额外造成30%伤害
+		ADAPt: {
+			DisplayName: 物理转魔法
+			Description: 将额外攻击力转化为法术强度（1 法强 / 0.6 额外攻击力），并提高 15% 法术强度。
 		}
 
 		EscapePlan: {
 			DisplayName: 逃跑计划
-			Description: 低血量时获得巨量护盾+加速 (75秒冷却)
+			Description: 降至 35% 生命以下时，获得相当于 65% 最大生命的护盾和 150% 额外移速，持续 5 秒（75 秒冷却）。
+		}
+
+		FirstAidKit: {
+			DisplayName: 急救用具
+			Description: 获得 20% 治疗强度（增幅器造成的治疗提高 20%）。
+		}
+
+		Goredrink: {
+			DisplayName: 渴血
+			Description: 获得 15% 全能吸血。
+		}
+
+		Homeguard: {
+			DisplayName: 家园卫士
+			Description: 获得 100% 额外移动速度；受到伤害后该效果失效 6 秒。
+		}
+
+		HeavyHitter: {
+			DisplayName: 重量级打击手
+			Description: 普通攻击额外造成相当于你 3.5% 最大生命的物理伤害。
+		}
+
+		LightemUp: {
+			DisplayName: 点亮他们！
+			Description: 攻击积累层数；每层在身后凝聚 1 枚飞弹，叠满 4 层后等待 1 秒，再沿鼠标方向直线发射 4 发追踪飞弹（等待期间可继续叠层凝聚下一组），每组总计造成 44–320（随等级）魔法伤害，并受额外 AD/AP 加成。
+		}
+
+		KillSecured: {
+			DisplayName: 杀意翻涌
+			Description: 附近存在生命低于 40% 的敌人时，获得 60% 额外移动速度。
+		}
+
+		LonelyWarrior: {
+			DisplayName: 孤勇者
+			Description: 600 范围内每有一个敌人，获得 15% 攻速与 10 护甲（最多 5 层）。
+		}
+
+		MindtoMatter: {
+			DisplayName: 由心及物
+			Description: 最大生命提高，数值相当于最大法力值的 50%。
+		}
+
+		Stats: {
+			DisplayName: 属性！
+			Description: 立刻获得 2 个属性锻造器。
+		}
+
+		TransmuteGold: {
+			DisplayName: 质变：黄金阶
+			Description: 立刻获得 1 个随机黄金阶强化符文。
+		}
+
+		Typhoon: {
+			DisplayName: 台风
+			Description: 攻击会向命中的目标发射飞弹，造成 10–30（随等级）固定物理伤害。
+		}
+
+		Zealot: {
+			DisplayName: 狂热者
+			Description: 获得 35% 攻速和 25% 暴击率；每 100 法术强度额外获得 5% 攻速和 5% 暴击率。
+		}
+
+		WitchfulThinking: {
+			DisplayName: 巫师式思考
+			Description: 随等级获得 20–80 法术强度（按比例转化为 5%–20% 额外 AP）。
+		}
+
+		TankItOrLeaveIt: {
+			DisplayName: 会心防御
+			Description: 获得 25% 暴击率；你的暴击率（最多 50%）有几率触发会心防御，使所受伤害降低 20%。
+		}
+	}
+
+	Gold: {
+		CriticalMissile: {
+			DisplayName: 暴击飞弹
+			Description: 暴击时发射飞弹，造成 15–65（随等级）魔法伤害。获得 25% 暴击率。
+		}
+
+		CriticalRhythm: {
+			DisplayName: 暴击律动
+			Description: 暴击获得 6% 攻速，持续 6 秒，最多 10 层。获得 25% 暴击率。
+		}
+
+		CelestialBody: {
+			DisplayName: 星界躯体
+			Description: 获得 1500 额外生命值，但造成的伤害降低 10%。
+		}
+
+		CriticalHealing: {
+			DisplayName: 会心治疗
+			Description: 你的治疗可以暴击并额外提高 40% 效果。获得 25% 暴击率。
+		}
+
+		DawnbringersResolve: {
+			DisplayName: 黎明使者的坚决
+			Description: 降至 50% 生命以下时，在 3 秒内回复共 30% 最大生命值（45 秒冷却，阵亡重置）。
 		}
 
 		Firebrand: {
 			DisplayName: 火上浇油
-			Description: 命中叠加灼烧 (0.5%最大生命/秒, 最多20层)
-		}
-
-		SoulSiphon: {
-			DisplayName: 灵魂虹吸
-			Description: 暴击恢复5%伤害值的生命
+			Description: 普攻施加可无限叠加的灼烧，持续 5 秒；每层每秒造成目标 0.4% 最大生命的魔法伤害（5 秒共 2%）。
 		}
 
 		GetExcited: {
 			DisplayName: 罪恶快感
-			Description: 击杀后移速+60%+攻速+15%, 持续4秒
+			Description: 参与击杀后 4 秒内获得 100% 额外移速和 15% 攻速。
+		}
+
+		ItsCritical: {
+			DisplayName: 关键暴击
+			Description: 获得 50% 暴击率。
+		}
+
+		SoulSiphon: {
+			DisplayName: 灵魂虹吸
+			Description: 暴击造成伤害的 12% 治疗你自身。获得 25% 暴击率。
+		}
+
+		ThreadtheNeedle: {
+			DisplayName: 穿针引线
+			Description: 获得 18% 护甲穿透和法术穿透。
+		}
+
+		StatsOnStats: {
+			DisplayName: 属性叠属性！
+			Description: 立刻获得 3 个属性锻造器；之后锻造出黄金阶和棱彩阶的几率提高。
+		}
+
+		TransmutePrismatic: {
+			DisplayName: 质变：棱彩阶
+			Description: 立刻获得 1 个随机棱彩阶强化符文。
+		}
+
+		WarlockJuicebox: {
+			DisplayName: 术士果汁盒
+			Description: 获得 10% 全能吸血，每 100 法术强度额外获得 3%。
+		}
+
+		SpiritualPurification: {
+			DisplayName: 心灵净化
+			Description: 参与击杀时爆炸，对附近敌人造成其当前生命值 15% 的魔法伤害。
 		}
 	}
 
 	Prismatic: {
 		Goliath: {
 			DisplayName: 歌利亚巨人
-			Description: 最大生命+35%, 全伤害+15%, 体型+50%
+			Description: 获得 35% 额外生命值和 15% 适应之力。
 		}
 
 		GiantSlayer: {
 			DisplayName: 巨人杀手
-			Description: 体型-25%, 伤害+15%, 暴击+5%
+			Description: 获得 20% 额外移速；对体型大于你的敌人，根据体型差造成 10%–30% 额外伤害。
 		}
 
 		GlassCannon: {
 			DisplayName: 玻璃大炮
-			Description: 生命上限减半, 额外30%真实伤害
+			Description: 最大生命值减少 30%，但你造成额外 15% 伤害（真实伤害以增伤结算）。
 		}
 
 		DualWield: {
 			DisplayName: 双刀流
-			Description: 攻击额外发射一枚40%伤害的弹体
+			Description: 攻击会额外发射一枚造成 40% 伤害的飞弹；获得 10% 总攻速。
 		}
 
-		Earthwake: {
-			DisplayName: 大地苏醒
-			Description: 突进留下爆炸路径
-		}
-
-		Eureka: {
-			DisplayName: 尤里卡
-			Description: 每100法力获得1%攻速
-		}
-
-		CircleOfDeath: {
-			DisplayName: 死亡之环
-			Description: 50%治疗量对最近敌人造成伤害
-		}
-
-		CantTouchThis: {
-			DisplayName: 神圣干预
-			Description: 每45秒获得1秒无敌
+		DoubleTap: {
+			DisplayName: 双发快射
+			Description: 暴击会追加一次 30% 伤害的攻击；获得 25% 暴击率。
 		}
 
 		Dropkick: {
 			DisplayName: 飞身踢
-			Description: 处决低血量敌人(5-15%HP), 处决回血
+			Description: 攻击会处决生命低于 5%–15% 的敌人（阈值随伤害提高），并回复 50 生命。
+		}
+
+		CircleOfDeath: {
+			DisplayName: 死亡之环
+			Description: 你造成的治疗量的 70% 会作为魔法伤害施加给 1000 范围内最近的敌人。
+		}
+
+		HandOfBaron: {
+			DisplayName: 男爵之手
+			Description: 获得 25% 适应之力。
+		}
+
+		StatsOnStatsOnStats: {
+			DisplayName: 属性叠属性叠属性！
+			Description: 立刻获得 4 个属性锻造器，并提高黄金阶和棱彩阶的锻造概率。
+		}
+
+		TapDancer: {
+			DisplayName: 踢踏舞
+			Description: 攻击会叠加持续 5 秒的移动速度（可无限叠加）；并按总移动速度获得攻击速度。
+		}
+
+		MasterofDuality: {
+			DisplayName: 物法皆修
+			Description: 攻击会提供可叠加的法术强度，持续 5 秒（可无限叠加）。
+		}
+
+		OminousPact: {
+			DisplayName: 不祥契约
+			Description: 基于已损失生命值，最多获得 30% 法术强度、50% 移速和 20% 全能吸血（30% 生命时达到最大）。
 		}
 	}
 
@@ -693,6 +1079,22 @@ MayhemAugments: {
 		Select: 选择
 		Reroll: ↻ 重随
 		Rerolled: ↻ 已重随
+		DevPick: 开发者自选
+		DevTitle: 开发者模式 — 自选增幅器
+		DevHint: 仅列出已实现的增幅器；点击卡片立即装备到对应层级（可重复覆盖）。
+		DevTabSilver: 白银
+		DevTabGold: 黄金
+		DevTabPrismatic: 棱彩
+		DevPrev: 上一页
+		DevNext: 下一页
+		DevPage: 第 {0}/{1} 页
+		DevClose: 关闭
+		DevCardPick: 点击选择
+		DevSelected: 开发者模式：{0} 增幅器已设为 {1}
+		DevDisabled: 请先在 设置 → 符文配置 → 开发者模式 中开启开发者模式。
+		DevShardholder: 当前已选择碎片增幅器，增幅器已被禁用；请先使用 /resetshards 重置后再试。
+		DevInvalid: 未找到对应的已实现增幅器：{0}
+		DevHintChat: 开发者模式已开启：在增幅器选择界面点击【开发者自选】，或输入 /mayhemdev 打开自选面板。
 	}
 }
 
@@ -708,10 +1110,8 @@ StatShards: {
 	}
 
 	Unknown: ???
-	Sil_Melee.DisplayName: 近战伤害碎片
-	Sil_Ranged.DisplayName: 远程伤害碎片
-	Sil_Magic.DisplayName: 魔法伤害碎片
-	Sil_Summon.DisplayName: 召唤伤害碎片
+	Sil_AD.DisplayName: AD 碎片
+	Sil_AP.DisplayName: AP 碎片
 	Sil_Def.DisplayName: 防御力碎片
 	Sil_Life.DisplayName: 最大生命碎片
 	Sil_AS.DisplayName: 攻击速度碎片
@@ -723,10 +1123,8 @@ StatShards: {
 	Sil_Unbreak.DisplayName: 坚不可摧碎片（防御+生命）
 	Sil_Precision.DisplayName: 精准碎片（暴击+攻速）
 	Sil_Vitality.DisplayName: 活力碎片（生命+魔力）
-	Gold_Melee.DisplayName: 近战伤害碎片
-	Gold_Ranged.DisplayName: 远程伤害碎片
-	Gold_Magic.DisplayName: 魔法伤害碎片
-	Gold_Summon.DisplayName: 召唤伤害碎片
+	Gold_AD.DisplayName: AD 碎片
+	Gold_AP.DisplayName: AP 碎片
 	Gold_Def.DisplayName: 防御力碎片
 	Gold_Life.DisplayName: 最大生命碎片
 	Gold_AS.DisplayName: 攻击速度碎片
@@ -739,7 +1137,7 @@ StatShards: {
 	Gold_Precision.DisplayName: 精准碎片（暴击+攻速）
 	Gold_Vitality.DisplayName: 活力碎片（生命+魔力）
 	Gold_Faith.DisplayName: 两个随机碎片
-	Pris_AllDmg.DisplayName: 全伤害加成碎片
+	Pris_AllDmg.DisplayName: AD / AP 加成碎片
 	Pris_ArmPen.DisplayName: 护甲穿透碎片
 	Pris_CritDmg.DisplayName: 暴击伤害碎片
 	Pris_Life.DisplayName: 最大生命碎片
@@ -754,6 +1152,8 @@ MayhemPlayer: {
 		Defense: 防御
 		MaxLife: 最大生命
 		MaxMana: 最大法力
+		AD: AD
+		AP: AP
 		MeleeDmg: 近战伤害
 		RangedDmg: 远程伤害
 		MagicDmg: 魔法伤害
@@ -766,4 +1166,291 @@ MayhemPlayer: {
 	}
 }
 
-// Conditions.MayhemEnabled: Mods.LeagueOfLegendThings.Conditions.MayhemEnabled
+// BEGIN equipment-generated (auto; do not edit by hand)
+Equipment: {
+	DoranBlade: {
+		Flavor: "多兰家族的旧刃，朴素却可靠。"
+	}
+
+	DoranBow: {
+		Flavor: "轻巧的猎弓，适合把握每一次出手的节奏。"
+	}
+
+	DoranHelm: {
+		Passive: "补刀：对生命值低于 50% 的非 Boss 敌人造成的伤害提高 5%。"
+		Flavor: "打磨过的铁盔，让每一次补刀都恰到好处。"
+	}
+
+	DoranRing: {
+		Passive: "回响：击败敌人时回复 8 点法力（每秒至多触发一次）。"
+		Flavor: "戒面上的星屑仍在低语，提醒佩戴者保持专注。"
+	}
+
+	DoranShield: {
+		Passive: "坚守：3 秒未受到伤害后，每秒回复 2% 最大生命。"
+		Flavor: "一面能让人稳住呼吸的旧盾。"
+	}
+
+	PhantomDancer: {
+		Passive: "舞步：暴击命中后，获得 +10% 移动速度与 +6% 攻击速度，持续 2 秒（可刷新，不叠加）。"
+		Flavor: "她起舞时，敌人只看见残影。"
+	}
+
+	MawOfMalmortius: {
+		Passive: "救主灵刃：生命值降至 35% 以下时，获得可吸收 15% 最大生命值伤害的护盾，持续 5 秒（45 秒冷却）。\n护盾可被打破；护盾值受治疗与护盾强度加成；对 Boss 同样生效。"
+		Flavor: "以魔抗铸成的獠牙，在绝境中反咬一口。"
+	}
+
+	RylaisCrystalScepter: {
+		Passive: "霜缚：魔法伤害命中使敌人减速 20%，持续 1.5 秒；对 Boss 减速减半为 10%。\n减速取最高值，不叠加；重复命中刷新持续时间。"
+		Flavor: "寒晶低语，所触之物皆被凝滞。"
+	}
+
+	Morellonomicon: {
+		Passive: "咒印：魔法伤害命中施加 40% 重伤，持续 3 秒（使目标的生命回复降低 40%）。\n对 Boss 改为完全抑制其自然再生；重复命中刷新持续时间，不叠加。"
+		Flavor: "禁忌的咒文，让伤口拒绝愈合。"
+	}
+
+	Thornmail: {
+		Passive: "荆棘：受到直接接触或近战伤害时，向攻击者反弹相当于所受伤害 25% + 8 的物理伤害（单次上限 60；对 Boss 上限 30）。"
+		Flavor: "每一道伤痕，都会原样奉还。"
+	}
+
+	SpiritVisage: {
+		Flavor: "披上它的人，伤口愈合得比旁人更快。"
+	}
+
+	BlackCleaver: {
+		Passive: "切割：物理伤害命中施加 1 层破甲，每层使目标护甲降低 5%，持续 5 秒，至多 6 层（30%）。\n同一目标每 0.25 秒至多叠 1 层；重复命中刷新持续时间，5 秒未命中则清空。\n破甲与其他来源的护甲穿透相加，不叠乘。"
+		Flavor: "每一道裂痕，都让敌人的护甲更薄一分。"
+	}
+
+	BladeOfTheRuinedKing: {
+		Passive: "破败：武器命中额外造成目标当前生命 4% 的物理伤害，每次至多 60 点。\n对 Boss 伤害与上限减半：当前生命 2%，每次至多 30 点。\n此伤害为普通物理伤害，受防御减免，不触发其他装备的命中效果。\n灾厄联动配置：内置冷却 0.5 秒（每 0.5 秒至多触发 1 次）。"
+		Flavor: "剑锋所指，亡者的低语令生命凋零。"
+	}
+
+	LiandrysTorment: {
+		Passive: "折磨：魔法伤害命中点燃目标 3 秒，每秒造成其最大生命 2% 的魔法伤害（每跳上限 60）。\n对 Boss 灼烧减半为每秒 1% 最大生命，每跳上限 40；重复命中只刷新持续时间，不叠加。\n灼烧为普通魔法伤害，受防御减免，不造成真实伤害。"
+		Flavor: "灼烧灵魂的苦痛，远比火焰更持久。"
+	}
+
+	NashorsTooth: {
+		Passive: "尖牙：武器命中额外造成 12 + 15% 法术强度的魔法伤害。\n该伤害为普通魔法伤害，受防御减免；仅武器命中触发，装备特效不触发。"
+		Flavor: "以毒牙淬炼的利刃，让每一次挥击都带上魔法的回响。"
+	}
+
+	IcebornGauntlet: {
+		Passive: "霜域：武器命中时，使目标周围半径 6 格（96 像素）内的敌人减速 30%，持续 2 秒。\n对 Boss 减速减半为 15%；触发冷却 1.5 秒；减速取最高值，不叠加。"
+		Flavor: "寒霜自拳心蔓延，将战场凝成冰原。"
+	}
+
+	SteraksGage: {
+		Passive: "血怒护主：生命值降至 40% 以下时，获得可吸收 20% 最大生命值伤害的护盾，持续 5 秒（60 秒冷却）。\n护盾可被打破；护盾值受治疗与护盾强度加成；对 Boss 同样生效。"
+		Flavor: "越是濒临绝境，护主的战意越炽烈。"
+	}
+
+	RanduinsOmen: {
+		Passive: "坚毅：受到的单次直接/弹幕伤害若其基础伤害超过你最大生命的 15%，该次伤害降低 15%。\n主动 F（冷却 45 秒，受技能急速影响）：使周围 10 格（160 像素）内的敌人减速 35%，持续 2 秒。\n主动对 Boss 同样生效；减速取最高值，不叠加。"
+		Flavor: "凛冬的意志，让最猛烈的冲击也为之冷却。"
+	}
+
+	MortalReminder: {
+		Passive: "死刑宣告：物理伤害命中施加 40% 重伤，持续 3 秒（使目标的生命回复降低 40%）。\n对 Boss 改为完全抑制其自然再生；重复命中刷新持续时间，不叠加。"
+		Flavor: "最后通牒：要么止血，要么伏诛。"
+	}
+
+	InfinityEdge: {
+		Flavor: "当锋芒越过极限，暴击便不再是偶然。"
+	}
+
+	RabadonsDeathcap: {
+		Passive: "魔法巨著：装备提供的法术强度总值提高 30%（×1.30，含本装备的法术强度）。\n提高后的总值计入装备 AP 上限。"
+		Flavor: "戴上它的人，会让整片战场的魔法为之俯首。"
+	}
+
+	ZhonyasHourglass: {
+		Passive: "主动（F）：进入 2.5 秒金身，期间无法行动并免疫一切伤害。\n金身结束后 1.5 秒内受到的伤害降低 30%；冷却 90 秒（受技能急速影响）。\nBoss 战同样有效；死亡或受控时不可使用。"
+		Flavor: "凝固的瞬间里，生死只差一粒沙。"
+	}
+
+	GuardianAngel: {
+		Passive: "重生：受到致命伤害时改为复活，恢复 40% 最大生命，并获得 2 秒无敌。\n冷却 180 秒；每场 Boss 战仅能触发 1 次；离开世界后重置。"
+		Flavor: "羽翼垂落之处，死亡也要退让一步。"
+	}
+
+	VoidStaff: {
+		Flavor: "虚空不问来处，只吞噬挡在面前的一切。"
+	}
+
+	TrinityForce: {
+		Passive: "咒刃：下一次普攻额外造成 60% 武器伤害的物理伤害；触发后进入 1.5 秒冷却。\n仅武器命中可触发；额外伤害为普通物理伤害，受防御减免，不触发其他装备的命中效果。"
+		Flavor: "三种力量环环相扣，挥出完美的一击。"
+	}
+
+	Shadowflame: {
+		Passive: "影焰：对生命值低于 40% 的敌人造成的魔法伤害提高 15%（按命中前目标当前生命比例判定）。\n对 Boss 同样生效，无额外削减。"
+		Flavor: "余烬未熄者，最容易被暗焰吞噬。"
+	}
+
+	FrozenHeart: {
+		Passive: "冰霜光环（12 格）：范围内的敌人移动速度降低 20%，且其攻击造成的伤害降低 12%。\n对 Boss：移动速度降低 10%，攻击造成的伤害降低 6%。\n减速与攻击迟滞均取最高值，不叠加；离开光环 0.5 秒后效果消失。"
+		Flavor: "一颗永不融化的心，让周围的血液也随之凝滞。"
+	}
+
+	ForceOfNature: {
+		Passive: "坚定：受到魔法/元素伤害时获得 1 层（每 0.5 秒至多 1 层）；每层使受到的伤害降低 3%。\n最多 5 层（15%）；8 秒未受到魔法/元素伤害后清空层数，死亡或离开世界后同样清空。"
+		Flavor: "自然从不急于反击，却从不遗忘每一次伤害。"
+	}
+
+	Heartsteel: {
+		Passive: "巨像消耗：对同一目标连续武器命中叠 1 层（每 0.5 秒至多 1 层，最多 3 层）；第 3 层触发并清零层数。\n触发时额外造成 70 + 6% 最大生命的物理伤害，并获得 +6 最大生命（本场累计，上限 +60）。\n切换目标或 3 秒未命中同一目标时清空层数；死亡或离开世界时清空层数与生命加成。"
+		Flavor: "每一次心跳，都让钢铁与血肉一同变得更沉重。"
+	}
+
+	GargoyleStoneplate: {
+		Passive: "主动 F（冷却 60 秒）：获得相当于最大生命 28% 的护盾，持续 4 秒。\n护盾可被打破；重复使用只刷新护盾量与持续时间，不叠加。\n护盾值受治疗与护盾强度加成；Boss 战中正常生效，无额外限制。"
+		Flavor: "石像般沉默，也石像般难以撼动。"
+	}
+
+	Goredrinker: {
+		Passive: "主动 F（冷却 20 秒）：挥砍周围 220 像素内的敌人，造成 100 + 你最大生命 12% 的物理伤害。\n每命中一个敌人回复你最大生命 4% 的生命，单次施放最多回复 12%（命中 3 个即达上限）。\n对 Boss 正常生效；伤害为普通物理伤害，受防御减免，不造成真实伤害。"
+		Flavor: "渴血者的战斧，在敌群中劈开一条生路。"
+	}
+
+	DivineSunderer: {
+		Passive: "咒刃：武器命中敌人时触发（内置冷却 1.5 秒），额外造成目标最大生命 6% 的物理伤害（单次上限 80）。\n触发时回复你最大生命 2% 的生命；对 Boss 伤害改为其最大生命 4%，单次上限 40，仍会回复。\n百分比伤害为普通物理伤害，受防御减免，不造成真实伤害；仅武器命中触发，装备特效不触发。"
+		Flavor: "斩开凡俗之躯，也斩开敌人的生命之本。"
+	}
+
+	DemonicEmbrace: {
+		Passive: "灼烧：你的魔法伤害命中敌人时点燃其 3 秒，每秒造成目标最大生命 1.5% 的魔法伤害（每跳上限 35）。\n重复命中只刷新持续时间，不叠加；对 Boss 灼烧减半为每秒 0.75% 最大生命，每跳上限 25。\n只要场上存在你点燃的敌人，你获得 +8 防御；灼烧为普通魔法伤害，受防御减免，不造成真实伤害。"
+		Flavor: "拥抱恶魔的人，终将让敌人一同燃烧。"
+	}
+
+	NightHarvester: {
+		Passive: "收割：你的武器或弹幕命中敌人时，以目标为中心爆发（半径 140 像素）。\n爆发对范围内敌人造成 90 + 其最大生命 12% 的魔法伤害，并使你移速提高 15%，持续 2 秒。\n对同一目标内置冷却 6 秒；百分比部分单次上限 60，对 Boss 上限降为 30。\n爆发伤害为普通魔法伤害，受防御减免；召唤物与鞭子不触发，爆发不会再次触发命中效果。"
+		Flavor: "夜幕降临之时，收割便已开始。"
+	}
+
+	Everfrost: {
+		Passive: "主动 F（冷却 50 秒）：向鼠标方向喷出寒霜，覆盖前方 520 像素、70° 的锥形范围。\n命中的普通敌人冰冻（无法移动）1.25 秒，解冻后减速 35% 持续 2 秒。\n命中的 Boss 不冰冻，改为减速 35% 持续 2.5 秒，并使其受到的武器与弹幕伤害提高 10% 持续 2.5 秒。"
+		Flavor: "永冻的寒意，让时间在敌人身上停滞。"
+	}
+
+	CrownOfTheShatteredQueen: {
+		Passive: "王冠：受到伤害时触发，当次伤害及随后 1.5 秒内你所受的伤害降低 55%，内置冷却 28 秒。\n减伤对 Boss 与普通敌人一致；冷却期间受到伤害不会触发，脱战不重置冷却。"
+		Flavor: "碎裂的王冠，仍守得住王座上的最后一人。"
+	}
+
+	Galeforce: {
+		Passive: "主动 F（冷却 50 秒）：向鼠标方向冲刺至多 300 像素（到达鼠标位置或遇实心方块即停止），并发射 3 枚追踪飞弹。\n每枚飞弹追踪 900 像素内当前生命最低的敌人（目标不足 3 个时可重复锁定）。\n每枚飞弹造成 60 + 你手持武器伤害 40% 的物理伤害；对 Boss 正常生效，受防御减免，不触发其他装备命中效果。"
+		Flavor: "风起于青萍之末，致命于瞬息之间。"
+	}
+
+	WarmogsArmor: {
+		Passive: "狂徒之心：5 秒未受到伤害后，每秒回复最大生命 2%；生命低于 50% 时，回复速度提高为每秒 4%。\n受到任意伤害会重置 5 秒计时；回复量受治疗与护盾强度加成，Boss 战中只要 5 秒未受伤同样生效。"
+		Flavor: "厚重的铠甲里，跳动着一颗永不疲惫的心。"
+	}
+
+	BlackHoleGauntlet: {
+		Passive: "主动 F（冷却 70 秒）：在鼠标位置（最远 500 像素）生成持续 3 秒的黑洞，半径 180 像素。\n每秒对范围内敌人造成其最大生命 1.5% 的魔法伤害（每跳上限 35，总计上限 420），并减速 35%、向中心牵引。\n对 Boss 不牵引，伤害改为每秒 0.75% 最大生命（每跳上限 30，总计上限 240），仍减速 35%。\n百分比伤害为普通魔法伤害，受防御减免，不造成真实伤害；重复施放会替换旧黑洞。"
+		Flavor: "握紧它，连光也无法逃脱。"
+	}
+
+	AnathemaChains: {
+		Passive: "宿敌：自动标记 2400 像素内的 Boss；没有 Boss 时标记 900 像素内最近的敌人。\n宿敌的直接攻击对你造成的伤害降低 18%，你对其造成的伤害提高 10%。\n目标死亡或离开范围（Boss 2400 / 普通 1600 像素）后自动改标；减伤与增伤对 Boss 正常生效。"
+		Flavor: "被锁链系住的宿敌，逃不出你的清算。"
+	}
+
+	AtmasReckoning: {
+		Passive: "暴击转化：每 2% 总暴击率提供 +1 防御（最多 +20）。\n每 1% 总暴击率提供 +0.5 攻击力（最多 +40）；总暴击率含装备、武器与增益。\n转化所得计入装备防御与攻击力上限。"
+		Flavor: "以暴击为刃，以血肉为盾。"
+	}
+
+	BerserkersGreaves: {
+		Flavor: "踏风而行，愈战愈快。"
+	}
+
+	IonianBootsOfLucidity: {
+		Flavor: "明澈之心，令每一次主动都更快到来。"
+	}
+
+	SorcerersShoes: {
+		Flavor: "每一步都踏在魔法的脉络上。"
+	}
+
+	PlatedSteelcaps: {
+		Passive: "铁板：受到的直接接触与近战伤害降低 8%。"
+		Flavor: "厚重的钢板让每一步都格外踏实。"
+	}
+
+	MercurysTreads: {
+		Flavor: "净化身心，令诅咒与迟滞难以近身。"
+	}
+
+	BootsOfSwiftness: {
+		Flavor: "轻装上阵，步履如风。"
+	}
+
+	Common: {
+		TypeStarter: "入门成品"
+		TypeLegendary: "传说装备"
+		TypeBoots: "靴子"
+		TypePrismatic: "棱彩装备"
+		TypeArenaLegendary: "斗魂传说"
+		UniqueNormal: "唯一：同名装备只生效 1 件"
+		UniqueBoots: "唯一：只能生效 1 双靴子"
+		UniquePrismatic: "唯一：只能生效 1 件棱彩装备"
+		UniqueArenaLegendary: "唯一：同名装备只生效 1 件"
+		StageT0: "T0 · 困难模式前"
+		StageT1: "T1 · 困难模式初期"
+		StageT2: "T2 · 困难模式中后期"
+		StageT3: "T3 · 月亮领主前"
+		StageT4: "T4 · 月亮领主后"
+		StatAd: "+{0} 攻击力"
+		StatAp: "+{0} 法术强度"
+		StatAttackSpeed: "+{0}% 攻击速度"
+		StatAttackSpeedMagic: "+{0}% 攻击速度（法术）"
+		StatCritChance: "+{0}% 暴击率"
+		StatCritDamage: "+{0}% 暴击伤害"
+		StatMaxLife: "+{0} 最大生命"
+		StatDefense: "+{0} 防御"
+		StatMana: "+{0} 最大法力"
+		StatManaRegen: "+{0} 法力回复/秒"
+		StatMoveSpeed: "+{0}% 移动速度"
+		StatVamp: "+{0}% 生命偷取"
+		StatHealShield: "+{0}% 治疗与护盾强度"
+		StatPen: "+{0}% 护甲与法术穿透"
+		StatTenacity: "+{0}% 韧性（减益时长缩短）"
+		StatHaste: "+{0} 技能急速"
+		ProfileCalamity: "灾厄联动配置"
+		ProfileVanilla: "标准配置"
+		ActiveKeyHint: "主动：按 {0} 键触发"
+		FallenBack: "（未检测到灾厄模组，已回退标准配置）"
+		NotInstalled: "未检测到灾厄模组"
+		ArenaPrismName: "斗魂棱彩"
+		ArenaPrismTooltip: "斗魂竞技场的终盘结晶。由月亮领主掉落，也可与夜明锭、四柱碎片一起在远古操纵机合成棱彩装备。"
+		RecipeGroupIronLead: "铁锭 / 铅锭"
+		RecipeGroupMythril: "秘银锭 / 山铜锭"
+		RecipeGroupAnyWood: "任意木材"
+		ConditionVanillaProfile: "标准配置（未启用灾厄联动）"
+		ConditionCalamityProfile: "灾厄联动配置（已启用灾厄模组）"
+		KeybindActive: "装备主动"
+		IgnoredWarning: "唯一性冲突：{0} 未生效（同名装备 / 靴子 / 棱彩各只能生效 1 件）"
+	}
+}
+
+Conditions: {
+	VanillaProfile: "标准配置（未启用灾厄联动）"
+	CalamityProfile: "灾厄联动配置（已启用灾厄模组）"
+}
+
+Keybinds: {
+	EquipmentActive: {
+		$parentVal: "装备主动"
+		DisplayName: "装备主动"
+	}
+}
+// END equipment-generated
+
