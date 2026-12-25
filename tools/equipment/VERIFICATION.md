@@ -148,6 +148,13 @@ INFO（10 条，非缺陷）：
 - **Copilot review 修复（PR #3）**：`MayhemPlayer.PostUpdateEquips` 在 `ApplyHeldWeaponConversion()` 之后、`ApplyOffense(Player)` 之前新增 `Player.GetModPlayer<EquipmentPlayer>().RefreshOffenseFromHeldWeapon()`，按转换后的有效类型（ADAPt→Magic/Summon，EscAPADe→物理）重建武器面板/AD/AP/增伤缓存，再注入对应类别；`EnsureOffenseCache` 同 tick 复用该刷新结果。验证脚本的 ADAPt 断言已要求 `Restore → Convert → RefreshOffenseFromHeldWeapon → ApplyOffense`；复跑 PASS 70 / FAIL 0。
 - **未验证/风险**：`ScaleWeaponDamageModifier` 依赖 tML `StatModifier.ApplyTo` 语义（已有数学仿真）；注入从 `damage.Additive` 减去一次依赖 `AddAd/AddAp` 对相应伤害类别“只加一次”（Melee/Ranged/Throwing/Default 与 Magic/Summon/Hybrid 按继承关系）；若游戏内发现武器伤害/符文增伤偏差或异常，先核对 `GetInjectedDamageBonusForItem` 与 Additive 的对应关系。平衡数值为建议值（K=200），可按实机调参。
 
+## 12. 修复记录：海克斯数值纳入最终 AD/AP（2026-12-25 17:xx，分支 `fix/hex-augment-adap`，依赖 #3/#2）
+
+- **改动**：`EquipmentPlayer` 新增 `HexAd/HexAp`、`CurrentInjectedPhysicalBonus/MagicalBonus`、`ComputeOffenseFromRaw`、`RefreshOffenseAfterAugments`；从伤害类别读取锻造器固定点（`GetPhysicalFlat/GetMagicalFlat`）与增幅器百分比（`GetPhysicalBonus/GetMagicalBonus` 减本 tick AD/AP 注入）；`hex = flat + pct×unitW`，`Final = base(unitW) + gear + hex`；`P=min(rawWeaponPanel, y(FinalAd,FinalAp,x))`，基础增伤只按 base 计算；`ModifyWeaponDamage` 统一走 `ComputeOffenseFromRaw`；`MayhemPlayer.PostUpdateMiscEffects` 末尾刷新；HUD 新增 `TooltipHex` 行、`/equipstats` 输出 `hexAD/hexAP`；README/SCHEMA/DECISIONS/tools README 同步。
+- **覆盖海克斯**：属性锻造器 AD/AP/全伤（`_cachedAD/_cachedAP`、Faith 子碎片）、BluntForce、WitchfulThinking、MasterofDuality、OminousPact、Goliath/HandOfBaron 适应之力、ADAPt/EscAPADe +15% 与转换、固定点转移。
+- **验证**：`verify_equipment.py --skip-build --skip-gen --strict` → **PASS 71 / FAIL 0 / WARN 7 / INFO 11**（新增海克斯字段/提取/公式/刷新时机/HUD 展示断言 + 6 组静态数值仿真：AD+30、BluntForce、组合、Witchful+AP碎片、异类AP、满装备；均吻合）；`dotnet build ... -p:BuildMod=false` → 0 错误 / 3 既有无关警告（用户仍在运行游戏占用 `.tmod`，未打包）。
+- **未验证/风险**：实际游戏中增幅器/碎片通过 `GetTotalDamage` 的继承行为与静态仿真是否逐点一致（尤其 MagicSummonHybrid/SummonMeleeSpeed、ADAPt/EscADAPe 同时改变类型与 Flat/Additive 的边界）；`RefreshOffenseAfterAugments` 通过一次 `GetWeaponDamage` 触发重算，需实机确认无副作用；联机/多人未验证。
+
 ## 9. Lead 收尾补丁记录（12:37，新模型验收后）
 
 - **仅手持封顶**：`EquipmentPlayer.ModifyWeaponDamage` 入口加入 `if (Player == null || !ReferenceEquals(item, Player.HeldItem)) return;`；非手持 `GetWeaponDamage` 查询不再受当前装备封顶影响，缓存写回只在手持时发生。已重跑 `verify_equipment.py --skip-build --skip-gen --strict` → **PASS 70 / FAIL 0 / WARN 7 / INFO 11**（脚本对入口门控/缓存路径检查均通过）；`generate_equipment.py --check --strict` 47/47；`build_tml.ps1` 0 错误 / 3 既有警告；`verify_calamity.py` 13/13。

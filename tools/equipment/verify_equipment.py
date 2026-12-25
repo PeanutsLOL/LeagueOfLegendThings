@@ -3187,22 +3187,96 @@ def audit_core_new(manifest_by_id, all_data, effects):
             ("item null/damage<=0 return", "if (item == null || item.damage <= 0) return;" in mb),
             ("total = damage.ApplyTo(item.damage) 取入参当前面板", "float total = damage.ApplyTo(item.damage);" in mb and "if (total <= 0.0001f) return;" in mb),
             ("按物品伤害类别取回本 tick AD/AP 注入量并还原未注入的原始 W", "float injected = GetInjectedDamageBonusForItem(item);" in mb and "new StatModifier(" in mb and "Math.Max(0f, damage.Additive - injected)" in mb and "float w = raw.ApplyTo(item.damage);" in mb),
-            ("gearAd=GearAd, gearAp=GearAp", "float gearAd = GearAd;" in mb and "float gearAp = GearAp;" in mb),
-            ("按 item 类型：ad=ComputeFinalAd(w,gearAd,magicalWeapon), ap=ComputeFinalAp(w,gearAp,magicalWeapon)", "bool magicalWeapon = AdApHelper.IsMagicalWeapon(item);" in mb and "float ad = EquipmentStatSystem.ComputeFinalAd(w, gearAd, magicalWeapon);" in mb and "float ap = EquipmentStatSystem.ComputeFinalAp(w, gearAp, magicalWeapon);" in mb),
-            ("panel=ComputeFinalWeaponPanel(w,ad,ap,ActiveEquipmentCount)", "float panel = EquipmentStatSystem.ComputeFinalWeaponPanel(w, ad, ap, ActiveEquipmentCount);" in mb),
-            ("AD/AP 增伤：physicalBonus=ComputeDamageBonus(ad), magicalBonus=ComputeDamageBonus(ap)，武器按类型取增伤、target=panel×(1+weaponBonus)", "float physicalBonus = EquipmentStatSystem.ComputeDamageBonus(ad);" in mb and "float magicalBonus = EquipmentStatSystem.ComputeDamageBonus(ap);" in mb and "float weaponBonus = magicalWeapon ? magicalBonus : physicalBonus;" in mb and "float target = panel * (1f + weaponBonus);" in mb),
+            ("按 item 类型：ComputeOffenseFromRaw(w, magicalWeapon) 统一结算（基础+海克斯 AD/AP、面板、增伤、有效面板）", "bool magicalWeapon = AdApHelper.IsMagicalWeapon(item);" in mb and "ComputeOffenseFromRaw(w, magicalWeapon);" in mb),
+            ("target = EffectiveWeaponPanel", "float target = EffectiveWeaponPanel;" in mb),
             ("total 与 target 有差时 ScaleWeaponDamageModifier(ref damage,total,target)（可升可降）", "if (MathF.Abs(target - total) > 0.0001f)" in mb and "ScaleWeaponDamageModifier(ref damage, total, target);" in mb),
-            ("仅手持物品更新缓存（ReferenceEquals(item, Player.HeldItem)）与增伤/有效面板", "ReferenceEquals(item, Player.HeldItem)" in mb and "BaseWeaponPanel = w;" in mb and "FinalWeaponPanel = panel;" in mb and "FinalAd = ad;" in mb and "FinalAp = ap;" in mb and "EffectiveWeaponPanel = target;" in mb),
+            ("仅手持物品更新缓存（ReferenceEquals(item, Player.HeldItem)）", "ReferenceEquals(item, Player.HeldItem)" in mb),
         ]
         for desc, cond in need:
             if not cond:
                 fail("核心/AD-AP 注入与缓存", f"ModifyWeaponDamage 缺少/不符：{desc}")
                 okp = False
         if all(c for _, c in need):
-            ok("核心/AD-AP 注入与缓存", "ModifyWeaponDamage：_skipPanelHook 早退；total=damage.ApplyTo(item.damage)>0；按类别减回本 tick Additive 注入量还原未注入 W；按 GearAd/GearAp 与类型算 ad/ap/panel=min(W,y)；增伤 bonus=stat/(stat+200)、target=panel×(1+武器增伤)；有差时把 StatModifier 缩放到 target（可升可降）；仅对 Player.HeldItem 写回缓存与增伤/有效面板")
+            ok("核心/AD-AP 注入与缓存", "ModifyWeaponDamage：_skipPanelHook 早退；total=damage.ApplyTo(item.damage)>0；按类别减回本 tick Additive 注入量还原未注入 W；调用 ComputeOffenseFromRaw(w, 类型) 统一结算基础+海克斯 AD/AP、P、基础增伤与 EffectiveWeaponPanel；有差时把 StatModifier 缩放到 target（可升可降）；仅对 Player.HeldItem 生效")
     else:
         fail("核心/AD-AP 注入与缓存", "未找到 ModifyWeaponDamage override")
         okp = False
+
+    # ---- 4.7b 海克斯（锻造器 + 增幅器）AD/AP 纳入最终 AD/AP ----
+    hex_ok = True
+    for needle, desc in [
+        ("public float HexAd { get; private set; }", "HexAd 只读缓存"),
+        ("public float HexAp { get; private set; }", "HexAp 只读缓存"),
+        ("public float CurrentInjectedPhysicalBonus =>", "当前 tick 物理注入量只读"),
+        ("public float CurrentInjectedMagicalBonus =>", "当前 tick 魔法注入量只读"),
+        ("public void RefreshOffenseAfterAugments()", "PostUpdateMiscEffects 后刷新缓存入口"),
+    ]:
+        if needle not in up:
+            fail("核心/海克斯-AD-AP", f"EquipmentPlayer 缺少 {desc}: `{needle}`")
+            hex_ok = False
+    hexm = find_method_body(up, r"private void ComputeOffenseFromRaw\(float rawWeaponPanel, bool magicalWeapon\)")
+    if not hexm:
+        fail("核心/海克斯-AD-AP", "未找到 ComputeOffenseFromRaw")
+        hex_ok = False
+    else:
+        hb = hexm[0]
+        hneed = [
+            ("从伤害类别读取固定点：GetPhysicalFlat/GetMagicalFlat", "AdApHelper.GetPhysicalFlat(Player)" in hb and "AdApHelper.GetMagicalFlat(Player)" in hb),
+            ("从伤害类别读取百分比并减本 tick AD/AP 注入：GetPhysicalBonus/GetMagicalBonus − CurrentInjected*", "AdApHelper.GetPhysicalBonus(Player) - injectedPhys" in hb and "AdApHelper.GetMagicalBonus(Player) - injectedMag" in hb and "float injectedPhys = CurrentInjectedPhysicalBonus;" in hb and "float injectedMag = CurrentInjectedMagicalBonus;" in hb),
+            ("剥离本类型海克斯直接加成得到 unitW=(raw−matchingFlat)/(1+matchingPct)", "float matchingFlat = magicalWeapon ? magFlat : physFlat;" in hb and "float matchingPct = magicalWeapon ? magPct : physPct;" in hb and "(rawWeaponPanel - matchingFlat) / (1f + matchingPct)" in hb),
+            ("基础 AD/AP 用 unitW；hex = flat + pct×unitW；Final = base + hex", "float baseAd = EquipmentStatSystem.ComputeFinalAd(unitW, gearAd, magicalWeapon);" in hb and "float baseAp = EquipmentStatSystem.ComputeFinalAp(unitW, gearAp, magicalWeapon);" in hb and "float hexAd = physFlat + physPct * unitW;" in hb and "float hexAp = magFlat + magPct * unitW;" in hb and "float ad = baseAd + hexAd;" in hb and "float ap = baseAp + hexAp;" in hb),
+            ("面板 P 用含海克斯直接加成的 rawWeaponPanel 与 FinalAd/FinalAp 的 y(x)", "float panel = EquipmentStatSystem.ComputeFinalWeaponPanel(rawWeaponPanel, ad, ap, ActiveEquipmentCount);" in hb),
+            ("AD/AP 增伤只按基础 baseAd/baseAp 计算，避免海克斯直接 Additive 二次计数", "float physicalBonus = EquipmentStatSystem.ComputeDamageBonus(baseAd);" in hb and "float magicalBonus = EquipmentStatSystem.ComputeDamageBonus(baseAp);" in hb and "float weaponBonus = magicalWeapon ? magicalBonus : physicalBonus;" in hb and "float effectivePanel = panel * (1f + weaponBonus);" in hb),
+            ("写回缓存含 HexAd/HexAp/EffectiveWeaponPanel", "HexAd = hexAd;" in hb and "HexAp = hexAp;" in hb and "EffectiveWeaponPanel = effectivePanel;" in hb),
+        ]
+        for desc, cond in hneed:
+            if not cond:
+                fail("核心/海克斯-AD-AP", f"ComputeOffenseFromRaw 缺少：{desc}")
+                hex_ok = False
+    refaug = find_method_body(up, r"public void RefreshOffenseAfterAugments\(\)")
+    if not refaug or "_ = Player.GetWeaponDamage(held);" not in refaug[0]:
+        fail("核心/海克斯-AD-AP", "RefreshOffenseAfterAugments 未通过 GetWeaponDamage(held) 触发重算/缓存")
+        hex_ok = False
+    pmisc = find_method_body(cs[p_mayhem], r"public override void PostUpdateMiscEffects\(\)")
+    if not pmisc or "Player.GetModPlayer<EquipmentPlayer>().RefreshOffenseAfterAugments();" not in pmisc[0] or "SilverAugments.ApplyLatePassive(this);" not in pmisc[0] or not (pmisc[0].find("SilverAugments.ApplyLatePassive(this);") < pmisc[0].find("RefreshOffenseAfterAugments();")):
+        fail("核心/海克斯-AD-AP", "MayhemPlayer.PostUpdateMiscEffects 未在 ApplyPassive/ApplyLatePassive 之后调用 RefreshOffenseAfterAugments")
+        hex_ok = False
+    # 静态数值仿真：shard flat / BluntForce / Witchful / 异类属性 / 满装备
+    def hex_model(W, ga, gp, phys_flat, phys_pct, mag_flat, mag_pct, magical, x):
+        raw = W * (1.0 + (mag_pct if magical else phys_pct)) + (mag_flat if magical else phys_flat)
+        mf, mp = (mag_flat, mag_pct) if magical else (phys_flat, phys_pct)
+        unit = max(0.0, (raw - mf) / (1.0 + mp)) if raw > 0 else 0.0
+        bad = (0.6 * ga + (0.0 if magical else 0.4 * unit))
+        bap = (0.6 * gp + (0.4 * unit if magical else 0.0))
+        had = phys_flat + phys_pct * unit
+        hap = mag_flat + mag_pct * unit
+        ad, ap = bad + had, bap + hap
+        t = (min(max(x, 1), 7) - 1) / 6.0
+        y = (ad + ap) * (0.9 + 0.1 * (t ** 0.75))
+        P = min(raw, max(0.0, y))
+        bonus = bad / (bad + 200.0) if not magical else bap / (bap + 200.0)
+        return raw, unit, ad, ap, P, P * (1.0 + bonus)
+    hex_cases = [
+        # W, ga, gp, pf, pp, mf, mp, magical, x, exp(raw, unit, ad, ap, P, effective)
+        ("物理空装+AD碎片30", 100, 0, 0, 30, 0, 0, 0, False, 0, (130, 100, 70, 0, 63, 73.5)),
+        ("物理空装+BluntForce20%", 100, 0, 0, 0, 0.2, 0, 0, False, 0, (120, 100, 60, 0, 54, 63.0)),
+        ("物理空装+BluntForce20%+AD碎片30", 100, 0, 0, 30, 0.2, 0, 0, False, 0, (150, 100, 90, 0, 81, 94.5)),
+        ("法术空装+Witchful20%+AP碎片30", 100, 0, 0, 0, 0, 30, 0.2, True, 0, (150, 100, 0, 90, 81, 94.5)),
+        ("物理空装+异类AP碎片30", 100, 0, 0, 0, 0, 30, 0, False, 0, (100, 100, 40, 30, 63, 73.5)),
+        ("物理6AD+BluntForce+AD碎片30", 100, 340, 0, 30, 0.2, 0, 0, False, 6, (150, 100, 294, 0, 150, 150 * (1 + 244 / 444))),
+    ]
+    for name, W, ga, gp, pf, pp, mf, mp, magical, x, exp in hex_cases:
+        got = hex_model(W, ga, gp, pf, pp, mf, mp, magical, x)
+        if any(abs(a - b) > 0.05 for a, b in zip(got, exp)):
+            fail("核心/海克斯-AD-AP", f"海克斯 AD/AP 数值仿真不符 {name}: got={tuple(round(v, 3) for v in got)} exp={exp}")
+            hex_ok = False
+    dev_hex = "ep.HexAd" in cs[p_dev] and "ep.HexAp" in cs[p_dev]
+    hud_hex = "ep.HexAd" in cs[p_hud] and "ep.HexAp" in cs[p_hud] and "TooltipHex" in cs[p_hud]
+    if not (dev_hex and hud_hex):
+        fail("核心/海克斯-AD-AP", "HUD/equipstats 未展示 HexAd/HexAp")
+        hex_ok = False
+    if hex_ok:
+        ok("核心/海克斯-AD-AP", "锻造器固定点（GetPhysicalFlat/GetMagicalFlat）与增幅器全部 AD/AP/适应之力/AP%/转换（GetPhysicalBonus/GetMagicalBonus − AD/AP 注入）纳入最终 AD/AP：hex=flat+pct×unitW，Final=base(unitW)+hex；HUD/equipstats 展示 HexAd/HexAp；PostUpdateMiscEffects 收尾刷新；6 组静态数值仿真通过（含异类属性、满装备）")
     # 缩放数学：按 TML StatModifier 语义仿真（ApplyTo=(base+Base)*Additive*Multiplicative+Flat；*=只乘 Multiplicative）
     def apply_to(m, base):
         return (base + m["b"]) * m["a"] * m["m"] + m["f"]

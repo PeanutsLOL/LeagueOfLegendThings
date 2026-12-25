@@ -71,6 +71,7 @@ namespace LeagueOfLegendThings.Content.Commands
             Main.NewText(
                 $"[Panel] held={heldName} baseW={F(ep.BaseWeaponPanel)} finalPanel={F(ep.FinalWeaponPanel)} effectivePanel={F(ep.EffectiveWeaponPanel)} (GetWeaponDamage={player.GetWeaponDamage(player.HeldItem)}) | " +
                 $"AD={F(ep.FinalAd)}≈{ad} AP={F(ep.FinalAp)}≈{ap} | gearAD={F(ep.GearAd)} gearAP={F(ep.GearAp)} | " +
+                $"hexAD={F(ep.HexAd)} hexAP={F(ep.HexAp)} | " +
                 $"x={Math.Clamp(pieces, 1, EquipmentStatSystem.PanelCurveMaxPieces)}/{EquipmentStatSystem.PanelCurveMaxPieces} g(t)={F(g)} y(x)={F(curveY)} min(W,y)={F(ep.FinalWeaponPanel)} | " +
                 $"AD/AP bonus: phys +{F(ep.PhysicalDamageBonus * 100)}% magic +{F(ep.MagicalDamageBonus * 100)}% | " +
                 $"physBonus={F(physBonus * 100)}% magicBonus={F(magicBonus * 100)}% runeHeldBonus={F(heldBonus * 100)}%",

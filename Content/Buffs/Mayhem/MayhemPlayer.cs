@@ -322,6 +322,10 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
                 // 依赖其他增幅器属性的转换 / 缩放（ADAPt、escAPADe、Zealot）最后结算
                 SilverAugments.ApplyLatePassive(this);
             }
+
+            // 锻造器固定点与全部增幅器的 AD/AP/适应之力/AP%/转换已写入伤害类别：
+            // 刷新最终 AD/AP 缓存，将海克斯贡献计入 FinalAd/FinalAp（HexAd/HexAp），并让 HUD/命令当前 tick 立即可见。
+            Player.GetModPlayer<EquipmentPlayer>().RefreshOffenseAfterAugments();
         }
 
         public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)

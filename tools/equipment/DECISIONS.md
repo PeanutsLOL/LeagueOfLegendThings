@@ -129,3 +129,30 @@
 | 7 件纯防御 W=100 | AD=40, AP=0 | 物理 +16.7% | 40 | 46.7 |
 
 > 平衡观察：空装/纯防御虽然面板 P 低（0.36W/0.40W），但 AD/AP 增伤提供 +16.7% 后裸装约 0.42W；1 件 IE 后约 0.99W，6 件 AD 约 1.55W（旧模型约 1.6W），法术满装约 1.70W（旧约 1.7W）。若希望提高裸装/纯防御下限，可把 `PanelCurveBaseFactor` 从 0.9 上调（如 1.4–1.8）或把 `DamageBonusHalfPoint` 调小（如 150）；当前保留用户给定曲线系数，仅提出建议。
+
+
+## 2026-12-25 海克斯数值纳入最终 AD/AP（用户确认范围：锻造器 + 增幅器全部）
+
+> 用户反馈：“海克斯给的数值不会体现在 AD/AP 上”。确认口径：**属性锻造器固定 AD/AP（含全伤/信仰子碎片）+ 银/金/棱彩增幅器提供的 AD/AP、适应之力、AP%、ADAPt/EscAPADe 转换全部计入最终 AD/AP**。
+
+### 来源与提取
+
+- **固定点**：`GetPhysicalFlat = max(Melee/Ranged/Throwing/Default 的 Flat − Generic)`、`GetMagicalFlat = max(Magic/Summon 的 Flat − Generic)`。覆盖 `_cachedAD/_cachedAP`（属性锻造器 AD/AP/全伤/ Faith 子碎片）、`ADAPt/EscAPADe` 的固定点转移（`ApplyHeldWeaponConversion`）。
+- **百分比**：`GetPhysicalBonus/GetMagicalBonus` 扣除本 tick 由 `ApplyOffense` 注入的 AD/AP 增伤后，得到增幅器自身 Additive：BluntForce +20%、WitchfulThinking 5–20%、MasterofDuality 每层 1.5–4.5%、OminousPact 最多 30%、Goliath +15%、HandOfBaron +25% 适应之力、ADAPt/EscAPADe 的 +15% 与转换产生的 Additive 等。
+- **折算**：`hexAD = physFlat + physPct × unitW`，`hexAP = magFlat + magPct × unitW`；`unitW` 由当次原始武器面板（已减 AD/AP 增伤注入）剥离**当前武器类型**对应类别的海克斯直接 Additive/Flat 得到：`unitW = (rawWeaponPanel - matchingFlat) / (1 + matchingPct)`。
+- **最终公式**：`baseAD/AP = 类型归属公式(unitW, 装备)`；`FinalAD = baseAD + hexAD`，`FinalAP = baseAP + hexAP`。`P = min(rawWeaponPanel, y(FinalAD, FinalAP, x))`（rawWeaponPanel 含海克斯直接加成，仍符合 `P≤原始面板`）；有效面板 `P×(1+基础 AD/AP 增伤)`。AD/AP 增伤只按 `baseAD/baseAP` 计算，避免海克斯直接 Additive/Flat 再被 `stat/(stat+200)` 二次放大。
+- **刷新时机**：`EquipmentPlayer.ComputeOffenseFromRaw` 在 UpdateEquips / ModifyWeaponDamage 路径统一结算；`MayhemPlayer.PostUpdateMiscEffects` 在全部 `ApplyPassive/ApplyLatePassive` 后调用 `EquipmentPlayer.RefreshOffenseAfterAugments()`（走一次 `GetWeaponDamage` 触发 `ModifyWeaponDamage` 重算），保证 HUD/命令在当前 tick 就能看到海克斯 AD/AP，无需等命中。
+
+### 数值示例（W=100、x=0、无装备，物理/法术空装）
+
+| 海克斯来源 | 原始面板 raw | unitW | FinalAD | FinalAP | P | 有效面板 |
+|---|---|---|---|---|---|---|
+| 属性锻造器 AD +30（物理） | 130 | 100 | 40+30=70 | 0 | 63 | 73.5 |
+| BluntForce +20% AD（物理） | 120 | 100 | 40+20=60 | 0 | 54 | 63.0 |
+| BluntForce +20% + AD 碎片 +30 | 150 | 100 | 40+50=90 | 0 | 81 | 94.5 |
+| WitchfulThinking +20% AP（法术）+ AP 碎片 +30 | 150 | 100 | 0 | 40+50=90 | 81 | 94.5 |
+| 异类：物理武器 + AP 碎片 +30 | 100 | 100 | 40 | 30 | 63 | 73.5 |
+| 满 6 AD（G_AD=340）+ BluntForce + AD 碎片 +30 | 150 | 100 | 244+50=294 | 0 | 150 | 232.4 |
+
+> 结论：固定碎片 / 20% 增幅器按 `+30 AD` / `+20 AD` 名义值完整体现在 FinalAD/FinalAP（不再只通过 0.4×W 的 40% 隐性折算）；异类属性的海克斯也进入对应 AD/AP；获得 AD/AP 的海克斯会同步提高 `y(x)` 与面板。ADAPt/EscAPADe 的转换由 `GetPhysicalFlat/GetMagicalFlat` + `GetPhysicalBonus/GetMagicalBonus` 自动捕获（固定点转移、+15% 与转换 Additive），但两者同时出现在 AD/AP 上属按现有转换语义保留，实机如觉异常可再单独调。
+- **HUD/命令**：悬停新增 `海克斯加成：AD +X / AP +Y`；`/equipstats` 的 `[Panel]` 增加 `hexAD/hexAP`。

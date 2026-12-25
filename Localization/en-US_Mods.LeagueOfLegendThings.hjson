@@ -557,7 +557,8 @@ UI: {
 		TooltipEquip: Equipment provides: Attack Damage +{0:0.#} / Ability Power +{1:0.#}
 		TooltipEquipCalamity: Equipment provides (Calamity): Attack Damage +{0:0.#} / Ability Power +{1:0.#}
 		TooltipPanel: Weapon panel: {0:0.#} → {1:0.#} (capped at min(W, y); x = {2}/{3} pieces), effective panel after AD/AP bonus {4:0.#}
-        TooltipDamage: AD/AP damage bonus: physical +{0:0.#}% / magic +{1:0.#}% (weapon hits, runes and augments; fixed equipment procs excluded)
+        TooltipDamage: Base AD/AP damage bonus: physical +{0:0.#}% / magic +{1:0.#}% (excluding direct hex stat bonuses; applies to weapon hits, runes and augments; fixed equipment procs excluded)
+        TooltipHex: Hex bonuses: Attack Damage +{0:0.#} / Ability Power +{1:0.#} (stat shards + augment AD/AP/adaptive/AP%/conversions)
 	}
 
 	EquipmentHud: {
