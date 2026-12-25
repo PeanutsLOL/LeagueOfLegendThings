@@ -34,7 +34,8 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         public float CapMoveSpeed => 0.20f;                               // 小数
         public float CapVampPct => 12f;                                   // 百分点
         public float CapHealShieldPct => IsCalamity ? 32f : 25f;          // 百分点
-        public float CapPenPct => IsCalamity ? 35f : 30f;                 // 百分点
+        public float CapArmorPenPct => IsCalamity ? 35f : 30f;            // 护甲穿透百分点（独立封顶）
+        public float CapMagicPenPct => IsCalamity ? 35f : 30f;            // 法术穿透百分点（独立封顶）
         public float CapTenacityPct => IsCalamity ? 30f : 25f;            // 百分点
         public float CapHaste => 66.67f;                                  // CDR 封顶 40%
 
@@ -51,7 +52,8 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         public float MultMoveSpeedPct => 1f;
         public float MultVampPct => 1f;
         public float MultHealShieldPct => IsCalamity ? 1.30f : 1f;        // 治疗/护盾 ×1.3
-        public float MultPenPct => 1f;
+        public float MultArmorPenPct => 1f;
+        public float MultMagicPenPct => 1f;
         public float MultTenacityPct => 1f;
         public float MultHaste => 1f;
 

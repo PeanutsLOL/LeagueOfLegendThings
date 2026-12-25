@@ -385,8 +385,9 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
             if (!ModContent.GetInstance<RuneConfig>().EnableAramMayhemRune) return;
             RecordPreHitLife(target);
             if (HasShardholder) return;
-            SilverAugments.ModifyHitNPC(this, target, ref modifiers);
-            GoldAugments.ModifyHitNPC(this, target, ref modifiers);
+            bool magical = item != null && AdApHelper.IsMagicalDamageClass(item.DamageType);
+            SilverAugments.ModifyHitNPC(this, target, ref modifiers, magical);
+            GoldAugments.ModifyHitNPC(this, target, ref modifiers, magical);
             PrismaticAugments.ModifyHitNPC(this, target, ref modifiers);
         }
 
@@ -395,8 +396,9 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
             if (!ModContent.GetInstance<RuneConfig>().EnableAramMayhemRune) return;
             RecordPreHitLife(target);
             if (HasShardholder) return;
-            SilverAugments.ModifyHitNPC(this, target, ref modifiers);
-            GoldAugments.ModifyHitNPC(this, target, ref modifiers);
+            bool magical = proj != null && AdApHelper.IsMagicalDamageClass(proj.DamageType);
+            SilverAugments.ModifyHitNPC(this, target, ref modifiers, magical);
+            GoldAugments.ModifyHitNPC(this, target, ref modifiers, magical);
             PrismaticAugments.ModifyHitNPC(this, target, ref modifiers);
         }
 

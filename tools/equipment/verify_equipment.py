@@ -137,7 +137,8 @@ CAPS = {
     "moveSpeedPct": ("float", 20.0),
     "vampPct": ("float", 12.0),
     "healShieldPct": ("float", 25.0),
-    "penPct": ("float", 30.0),
+    "armorPenPct": ("float", 30.0),
+    "magicPenPct": ("float", 30.0),
     "tenacityPct": ("float", 25.0),
     "haste": ("float", 66.0),
 }
@@ -147,7 +148,8 @@ CS_STAT_TO_LOCAL = {
     "CritChancePct": "critChancePct", "CritDamageBonus": "critDamageBonus",
     "MaxLife": "maxLife", "Defense": "defense", "Mana": "mana", "ManaRegen": "manaRegen",
     "MoveSpeedPct": "moveSpeedPct", "VampPct": "vampPct", "HealShieldPct": "healShieldPct",
-    "PenPct": "penPct", "TenacityPct": "tenacityPct", "Haste": "haste",
+    "ArmorPenPct": "armorPenPct", "MagicPenPct": "magicPenPct",
+    "TenacityPct": "tenacityPct", "Haste": "haste",
 }
 LOCAL_TO_CS_STAT = {v: k for k, v in CS_STAT_TO_LOCAL.items()}
 
@@ -255,7 +257,8 @@ PROFILE_CAPS_EXPECTED = {
     "CapCritChancePct": (75.0, 80.0), "CapCritDamageBonus": (0.40, 0.50),
     "CapMaxLife": (250, 350), "CapDefense": (70, 100), "CapMana": (150, 150),
     "CapManaRegen": (3.0, 3.0), "CapMoveSpeed": (0.20, 0.20), "CapVampPct": (12.0, 12.0),
-    "CapHealShieldPct": (25.0, 32.0), "CapPenPct": (30.0, 35.0), "CapTenacityPct": (25.0, 30.0),
+    "CapHealShieldPct": (25.0, 32.0), "CapArmorPenPct": (30.0, 35.0), "CapMagicPenPct": (30.0, 35.0),
+    "CapTenacityPct": (25.0, 30.0),
     "CapHaste": (66.67, 66.67),
 }
 
@@ -266,7 +269,7 @@ REQUIRED_COMMON_KEYS = [
     "StageT0", "StageT1", "StageT2", "StageT3", "StageT4",
     "StatAd", "StatAp", "StatAttackSpeed", "StatAttackSpeedMagic", "StatCritChance",
     "StatCritDamage", "StatMaxLife", "StatDefense", "StatMana", "StatManaRegen", "StatMoveSpeed",
-    "StatVamp", "StatHealShield", "StatPen", "StatTenacity", "StatHaste",
+    "StatVamp", "StatHealShield", "StatArmorPen", "StatMagicPen", "StatTenacity", "StatHaste",
     "ActiveKeyHint", "ProfileCalamity", "ProfileVanilla",
     "RecipeGroupIronLead", "RecipeGroupMythril", "RecipeGroupAnyWood",
     "ConditionVanillaProfile", "ConditionCalamityProfile", "KeybindActive",
@@ -276,7 +279,8 @@ FORMAT_PLACEHOLDERS = {
     "StatAd": ["{0}"], "StatAp": ["{0}"], "StatAttackSpeed": ["{0}"], "StatAttackSpeedMagic": ["{0}"],
     "StatCritChance": ["{0}"], "StatCritDamage": ["{0}"], "StatMaxLife": ["{0}"], "StatDefense": ["{0}"],
     "StatMana": ["{0}"], "StatManaRegen": ["{0}"], "StatMoveSpeed": ["{0}"], "StatVamp": ["{0}"],
-    "StatHealShield": ["{0}"], "StatPen": ["{0}"], "StatTenacity": ["{0}"], "StatHaste": ["{0}"],
+    "StatHealShield": ["{0}"], "StatArmorPen": ["{0}"], "StatMagicPen": ["{0}"],
+    "StatTenacity": ["{0}"], "StatHaste": ["{0}"],
     "ActiveKeyHint": ["{0}"],
     "IgnoredWarning": ["{0}"],
 }
@@ -3032,7 +3036,8 @@ def audit_core_new(manifest_by_id, all_data, effects):
         ("AttackSpeedMagic", "CapAttackSpeedPct"), ("CritChancePct", "CapCritChancePct"),
         ("CritDamageBonus", "CapCritDamageBonus"), ("MaxLife", "CapMaxLife"), ("Defense", "CapDefense"),
         ("Mana", "CapMana"), ("ManaRegen", "CapManaRegen"), ("MoveSpeed", "CapMoveSpeed"),
-        ("VampPct", "CapVampPct"), ("HealShieldPct", "CapHealShieldPct"), ("PenPct", "CapPenPct"),
+        ("VampPct", "CapVampPct"), ("HealShieldPct", "CapHealShieldPct"),
+        ("ArmorPenPct", "CapArmorPenPct"), ("MagicPenPct", "CapMagicPenPct"),
         ("TenacityPct", "CapTenacityPct"), ("Haste", "CapHaste"),
     ]:
         if not re.search(rf"{prop}\s*=\s*Math\.Min\(([^;]+?)\),\s*$", agg, re.M) or f"profile.{capname}" not in re.search(rf"{prop}\s*=\s*Math\.Min\(([^;]+?)\),\s*$", agg, re.M).group(1):
@@ -3048,7 +3053,7 @@ def audit_core_new(manifest_by_id, all_data, effects):
         fail("核心/属性聚合与上限", "Aggregate 未按直接点数累加 s.Ad / s.Ap")
         agg_ok = False
     if agg_ok:
-        ok("核心/属性聚合与上限", "Aggregate：16 个聚合字段全部 Math.Min 封顶（AD→CapAd 400/450 直接点数；AP→CapAp 700/800 且先 ×apTotalMultiplier 再封顶；攻速/暴击/暴伤/HP/防御/法力/回复/移速/吸血/治疗护盾/穿透/韧性/急速照旧）；无 /100f 误用于 AD/AP")
+        ok("核心/属性聚合与上限", "Aggregate：17 个聚合字段全部 Math.Min 封顶（AD→CapAd 400/450 直接点数；AP→CapAp 700/800 且先 ×apTotalMultiplier 再封顶；护甲穿透→CapArmorPenPct、法术穿透→CapMagicPenPct 各自独立封顶；攻速/暴击/暴伤/HP/防御/法力/回复/移速/吸血/治疗护盾/韧性/急速照旧）；无 /100f 误用于 AD/AP")
     if (re.search(r"Ad = b\.Ad \* profile\.MultAd,", stat) and re.search(r"Ap = b\.Ap \* profile\.MultAp,", stat)
             and re.search(r"if \(def\.CalamityLocal != null\)\s*\n\s*return def\.CalamityLocal;", stat)):
         ok("核心/属性聚合与上限", "EffectiveStats：Calamity 无 CalamityLocal 时 Ad=b.Ad×MultAd(1.10)、Ap=b.Ap×MultAp(1.10)；有覆写时直接返回 CalamityLocal；Vanilla 返回 Local（工具提示按 EffectiveStats 显示实际生效点数）")
@@ -3368,16 +3373,75 @@ def audit_core_new(manifest_by_id, all_data, effects):
         ok("核心/唯一性", "RefreshEquipment：_activeIds 同名去重、Boots&&bootsTaken、Prismatic&&prismaticTaken、其余记入 IgnoredDefs；仅统计目录内装备")
 
     # ---- 4.11 暴击伤害 / 穿透 / 破甲 ----
-    pb = body_of(r"private void ApplyWeaponHitModifiers\(")
+    pbm = find_method_body(up, r"private void ApplyWeaponHitModifiers\([^)]*\)")
+    pb = pbm[0] if pbm else ""
     pb_raw = up
     if "modifiers.CritDamage += Stats.CritDamageBonus;" in pb_raw:
         ok("核心/暴击伤害层", "CritDamage：modifiers.CritDamage += Stats.CritDamageBonus（TML 默认 +1f → 2.00×；+0.15→2.15×）；装备层 critDamageBonus 仅 InfinityEdge=0.15；效果未重复修改 CritDamage/ScalingArmorPenetration")
     else:
         fail("核心/暴击伤害层", "未找到 modifiers.CritDamage += Stats.CritDamageBonus")
-    if "ScalingArmorPenetration.Value" in pb_raw and "EquipmentGlobalNPC.ApplyShredToHit(target, ref modifiers)" in pb_raw and "if (Stats.PenPct > 0f)" in pb_raw:
-        ok("核心/穿透与破甲", "PenPct 经 modifiers.ScalingArmorPenetration 加法注入并 ≤100%；破甲 ApplyShredToHit 同一命中先 PenPct 后加破甲；ShredFraction=min(0.6,层数×perStack)")
-    else:
-        fail("核心/穿透与破甲", "PenPct/破甲注入路径不符")
+    # ---- 4.11b 护甲穿透 / 法术穿透分离 ----
+    sep_ok = True
+    sep_need = [
+        ("ApplyWeaponHitModifiers 按命中类型二选一：magicalHit ? MagicPenPct : ArmorPenPct", "float typePenPct = magicalHit ? Stats.MagicPenPct : Stats.ArmorPenPct;" in pb),
+        ("按所选类型封顶 ≤100% 加法注入 ScalingArmorPenetration", "Math.Min(typePenPct / 100f, Math.Max(0f, 1f - cur))" in pb and "if (typePenPct > 0f)" in pb),
+        ("破甲只对物理命中调用 ApplyShredToHit（if (!magicalHit)）", "if (!magicalHit)" in pb and "EquipmentGlobalNPC.ApplyShredToHit(target, ref modifiers);" in pb),
+        ("ModifyHitNPCWithItem 依据 item.DamageType 传 magicalHit", "bool magicalHit = item != null && AdApHelper.IsMagicalDamageClass(item.DamageType);" in up and "ApplyWeaponHitModifiers(target, ref modifiers, false, magicalHit);" in up),
+        ("ModifyHitNPCWithProj 依据 proj.DamageType 传 magicalHit", "ApplyWeaponHitModifiers(target, ref modifiers, true, AdApHelper.IsMagicalDamageClass(proj.DamageType));" in up),
+        ("AdApHelper.IsMagicalDamageClass 分类 Magic/Summon/MagicSummonHybrid/SummonMeleeSpeed", "public static bool IsMagicalDamageClass(DamageClass type)" in cs[p_helper] and "CountsAsClass(DamageClass.MagicSummonHybrid)" in cs[p_helper] and "CountsAsClass(DamageClass.SummonMeleeSpeed)" in cs[p_helper]),
+    ]
+    for desc, cond in sep_need:
+        if not cond:
+            fail("核心/护甲穿透与法术穿透分离", desc)
+            sep_ok = False
+    silver_t = strip_cs_comments(read_text(ROOT / "Content" / "Buffs" / "Mayhem" / "SilverAugments.cs"))
+    gold_t = strip_cs_comments(read_text(ROOT / "Content" / "Buffs" / "Mayhem" / "GoldAugments.cs"))
+    mayhem_t = cs[p_mayhem]
+    if not ("ModifyHitNPC(MayhemPlayer mp, NPC target, ref NPC.HitModifiers modifiers, bool magicalHit)" in silver_t
+            and 'case "Erosion":' in silver_t and "if (magicalHit) break;" in silver_t
+            and "modifiers.ScalingArmorPenetration += pen;" in silver_t):
+        fail("核心/护甲穿透与法术穿透分离", "SilverAugments.Erosion 未按命中类型只对物理命中加护甲穿透")
+        sep_ok = False
+    if not ("ModifyHitNPC(MayhemPlayer mp, NPC target, ref NPC.HitModifiers modifiers, bool magicalHit)" in gold_t
+            and 'mp.GoldAugment != "ThreadtheNeedle"' in gold_t
+            and "modifiers.ScalingArmorPenetration += 0.18f;" in gold_t):
+        fail("核心/护甲穿透与法术穿透分离", "GoldAugments.ThreadtheNeedle 未保留双 18% 穿透（物理/魔法各自生效）")
+        sep_ok = False
+    if not ("SilverAugments.ModifyHitNPC(this, target, ref modifiers, magical);" in mayhem_t
+            and "GoldAugments.ModifyHitNPC(this, target, ref modifiers, magical);" in mayhem_t
+            and "bool magical = item != null && AdApHelper.IsMagicalDamageClass(item.DamageType);" in mayhem_t
+            and "bool magical = proj != null && AdApHelper.IsMagicalDamageClass(proj.DamageType);" in mayhem_t):
+        fail("核心/护甲穿透与法术穿透分离", "MayhemPlayer 命中钩子未向 Silver/Gold ModifyHitNPC 传递 magical 类型")
+        sep_ok = False
+    # 数据归属：MortalReminder→armorPenPct 15；SorcerersShoes/VoidStaff/Shadowflame→magicPenPct 8/20/8；不再有 penPct
+    pen_expect = {"MortalReminder": ("armorPenPct", 15.0), "SorcerersShoes": ("magicPenPct", 8.0),
+                  "VoidStaff": ("magicPenPct", 20.0), "Shadowflame": ("magicPenPct", 8.0)}
+    pen_seen = {}
+    stale_pen = []
+    for wf in sorted((ROOT / "tools" / "equipment" / "data").glob("w*.json")):
+        wd = json.loads(wf.read_text(encoding="utf-8"))
+        for it in wd.get("items", []):
+            loc_o = it.get("local") or {}
+            if "penPct" in loc_o:
+                stale_pen.append(it.get("id"))
+            for key in ("armorPenPct", "magicPenPct"):
+                if key in loc_o:
+                    pen_seen[it["id"]] = (key, float(loc_o[key]))
+    if stale_pen or pen_seen != pen_expect:
+        fail("核心/护甲穿透与法术穿透分离", f"数据穿透字段归属不符：seen={pen_seen}, stale penPct={stale_pen}, 期望={pen_expect}")
+        sep_ok = False
+    if not ("StatArmorPen" in cs[p_item] and "StatMagicPen" in cs[p_item]
+            and "s.ArmorPenPct" in cs[p_dev] and "s.MagicPenPct" in cs[p_dev]
+            and "CapArmorPenPct" in cs[p_dev] and "CapMagicPenPct" in cs[p_dev]
+            and "ArmorPenPct" in cs[p_stat] and "MagicPenPct" in cs[p_stat]):
+        fail("核心/护甲穿透与法术穿透分离", "物品提示/开发命令/聚合未分别展示或聚合 ArmorPenPct/MagicPenPct")
+        sep_ok = False
+    for tok in ("Stats.PenPct", "CapPenPct", "StatPen", '"penPct"'):
+        if tok in up or tok in cs[p_stat] or tok in cs[p_item] or tok in cs[p_dev]:
+            fail("核心/护甲穿透与法术穿透分离", f"仍残留旧单一穿透标识 {tok}")
+            sep_ok = False
+    if sep_ok:
+        ok("核心/护甲穿透与法术穿透分离", "物理命中只结算 ArmorPenPct + 破甲；魔法/召唤命中只结算 MagicPenPct（不共享同一数值/不叠加）；数据 MortalReminder=armorPen 15、SorcerersShoes=magicPen 8、VoidStaff=magicPen 20、Shadowflame=magicPen 8；Erosion 护甲穿透仅物理；ThreadtheNeedle 同时提供 18% 两类（各自命中生效）；Equipment/Profile/Aggregate/物品提示/DevCommand 均拆分，旧 PenPct/CapPenPct/StatPen 无残留")
     for p in EFFECTS_DIR.rglob("*.cs"):
         c = strip_cs_comments(read_text(p))
         if re.search(r"\.CritDamage\s*\+=", c) or re.search(r"ScalingArmorPenetration\s*\+=", c):

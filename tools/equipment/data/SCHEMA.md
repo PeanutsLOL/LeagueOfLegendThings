@@ -86,7 +86,8 @@
 | `moveSpeedPct` | 百分点（`8` = +8% 移速） | 20 | 加法移速（`Player.moveSpeed += pct/100`） |
 | `vampPct` | 百分点（`4` = 4% 生命偷取） | 12 | 走 LeechPool；仅武器命中触发，装备 proc 不触发 |
 | `healShieldPct` | 百分点（`15` = +15%） | 25 | 治疗与护盾强度（作用于装备/增幅器治疗与护盾，以及吸血池回血） |
-| `penPct` | 百分点（`20` = 20% 护甲/法术穿透） | 30 | 通过 `ScalingArmorPenetration` 注入，不加真实伤害 |
+| `armorPenPct` | 百分点（`15` = 15% 护甲穿透） | 30（Vanilla；Calamity 35） | **护甲穿透**：只在物理命中经 `ScalingArmorPenetration` 加法注入（≤100%），不加真实伤害；与破甲相加 |
+| `magicPenPct` | 百分点（`20` = 20% 法术穿透） | 30（Vanilla；Calamity 35） | **法术穿透**：只在魔法/召唤命中经 `ScalingArmorPenetration` 加法注入（≤100%），不加真实伤害；不与护甲穿透/破甲叠到同一命中 |
 | `tenacityPct` | 百分点（`25` = 25%） | 25 | 减益时长缩短；装备的减速对敌人不因此衰减 |
 | `haste` | 技能急速点 | CDR 封顶 40%（AH≈66.7） | 只作用于装备主动冷却：`CDR = AH/(100+AH)` |
 
@@ -95,6 +96,7 @@
 > - `最终武器面板 = min(W, y(x))`；`y(x) = (AD+AP)×0.9 + Δ×g((x-1)/(N-1))`，`g(t)=t^p`，`p=0.75`，`Δ = 0.10×(AD+AP)`，`N=7`，`x = clamp(有效装备件数, 1, 7)`。等价于 `y = (AD+AP)×(0.9 + 0.1×t^0.75)`，其中 `AD+AP = 0.4×W + 0.6×(装备AD+装备AP)`。空装时 `P=0.36×W`，7 件纯防御装 `P=0.40×W`，AD/AP 装备按曲线把面板拉回 `W` 且不会超过 `W`。
 > - `最终AD/AP` 与 `最终武器面板` 由 `EquipmentStatSystem` 计算、`EquipmentPlayer.ModifyWeaponDamage` 应用；**AD/AP 增伤（恢复伤害类别注入）**：`ApplyOffense` 将 `AD→物理类别`、`AP→魔法/召唤类别` 按递减公式 `bonus = stat/(stat+200)` 注入 Additive（`K=200`）；武器命中、吃 `GetPhysicalBonus/GetMagicalBonus` 的符文/增幅器均生效。基础面板仍 `P=min(W,y)`，有效武器面板为 `P×(1+武器类型增伤)`；装备固定 proc 仍走独立固定值/百分比结算，不吃该增伤。HUD 同时显示 AD/AP、面板变化与两条增伤百分比。
 > - 装备 AD/AP 合计上限：Vanilla AD 400 / AP 700；Calamity AD 450 / AP 800；Calamity 下直接 AD/AP 基础值 ×1.10。Atma 的暴击转 AD（每 1% 暴击 +0.5 AD，最多 +40）计入装备 AD 合计并受上限约束。
+> - **穿甲与法穿分离（2026-12-25 修复）**：`armorPenPct` 与 `magicPenPct` 独立累加、独立上限（Vanilla 各 30 / Calamity 各 35；`MultArmorPenPct/MultMagicPenPct=1`）；物理命中只结算 `ArmorPenPct` + 破甲，魔法/召唤命中只结算 `MagicPenPct`。当前数据：`MortalReminder.armorPenPct=15`；`SorcerersShoes.magicPenPct=8`、`VoidStaff.magicPenPct=20`、`Shadowflame.magicPenPct=8`；不再有单一 `penPct`。`Erosion` 的护甲穿透只在物理命中生效；`ThreadtheNeedle` 同时给 18% 护甲穿透与 18% 法术穿透（分别作用于对应命中）；`EquipmentItem`/`/equipstats` 分开展示两类穿透。
 > - **海克斯 AD/AP（锻造器 + 增幅器全部）**：最终 AD/AP 还包含 `HexAd/HexAp = flat + pct × unitW`：`flat = GetPhysicalFlat/GetMagicalFlat`（属性锻造器 AD/AP/全伤固定点与 ADAPt/EscAPADe 固定点转换）；`pct = GetPhysicalBonus/GetMagicalBonus − 本 tick AD/AP 增伤注入`（BluntForce、WitchfulThinking、MasterofDuality、OminousPact、Goliath、HandOfBaron 适应之力、ADAPt/EscAPADe +15% 及转换结果等）；`unitW` 为剥离本类型海克斯直接 Additive/Flat 后的武器原始面板。`FinalAd/Ap = 类型基础贡献(unitW) + 装备 60% + HexAd/HexAp`；HUD 悬停显示两条增伤与 `HexAd/HexAp`，`/equipstats` 输出 `hexAD/hexAP`。海克斯不会因此被 AD/AP 增伤二次计算（增伤只按基础部分 `baseAd/baseAp`）。
 > - **AD/AP 取值**：采用 `lr.ad` / `lr.ap`（Data Dragon 16.24.1 原始值）作为直接点数；`SteraksGage` 的 16.24.1 快照无基础 AD 词条，沿用其旧版 40 AD 作为 `local.ad: 40`（LR 保持原样，不伪造）。其余属性（攻速/暴击/生命/防御/法力/移速/吸血/治疗护盾/穿透/韧性/急速）仍按 §5.2 折算。
 > - 其他属性折算参考（§5.2）：攻速 `LR×0.30`、暴击率 `×1.0`、暴击伤害 `LR×0.50`（百分点→倍率）、生命 `LR×0.20`、护甲 `×0.35`+魔抗 `×0.25`→防御、法力 `LR×0.25`、移速 `LR×0.25`、吸血 `×0.50`、治疗护盾 `×0.40`、穿透 `×0.50`、韧性 `×0.35`、技能急速 `CDR=AH/(100+AH)`。
@@ -133,7 +135,7 @@
 ## 各波次物品与被动 id 约定
 
 `passive` 一律填装备 `id`（非纯属性装），效果实现者按此 id 注册 `EquipmentEffect` 子类。
-纯属性装（`passive: null`）：DoranBlade、DoranBow、SpiritVisage、SorcerersShoes、BerserkersGreaves、IonianBootsOfLucidity、MercurysTreads、BootsOfSwiftness、VoidStaff（法穿走 `penPct`）、InfinityEdge（暴击伤害是核心 `critDamageBonus` 属性，不另做被动）；WarmogsArmor 可仅靠 `local`+普通回血效果（若做脱战回复则 `passive: "WarmogsArmor"`）。其余需要效果的按下表。
+纯属性装（`passive: null`）：DoranBlade、DoranBow、SpiritVisage、SorcerersShoes、BerserkersGreaves、IonianBootsOfLucidity、MercurysTreads、BootsOfSwiftness、VoidStaff（法穿走 `magicPenPct`）、InfinityEdge（暴击伤害是核心 `critDamageBonus` 属性，不另做被动）；WarmogsArmor 可仅靠 `local`+普通回血效果（若做脱战回复则 `passive: "WarmogsArmor"`）。其余需要效果的按下表。
 
 - **W1（15）**：MawOfMalmortius、RylaisCrystalScepter、Morellonomicon、BerserkersGreaves、IonianBootsOfLucidity、MercurysTreads、BootsOfSwiftness、BlackCleaver、BladeOfTheRuinedKing、LiandrysTorment、NashorsTooth、IcebornGauntlet、SteraksGage、RanduinsOmen、MortalReminder。
 - **W2（10）**：InfinityEdge、RabadonsDeathcap、ZhonyasHourglass、GuardianAngel、VoidStaff、TrinityForce、Shadowflame、FrozenHeart、ForceOfNature、Heartsteel。

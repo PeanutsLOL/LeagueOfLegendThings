@@ -817,7 +817,8 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers)
         {
             if (EquipmentDamage.IsDealingProc) return;
-            ApplyWeaponHitModifiers(target, ref modifiers, false);
+            bool magicalHit = item != null && AdApHelper.IsMagicalDamageClass(item.DamageType);
+            ApplyWeaponHitModifiers(target, ref modifiers, false, magicalHit);
         }
 
         public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
@@ -827,10 +828,10 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             if (proj.ModProjectile is EquipmentProjectile) return;
             if (proj.GetGlobalProjectile<EquipmentGlobalProjectile>().IsEquipmentProc) return;
             if (EquipmentGlobalProjectile.IsAugmentMissile(proj)) return;
-            ApplyWeaponHitModifiers(target, ref modifiers, true);
+            ApplyWeaponHitModifiers(target, ref modifiers, true, AdApHelper.IsMagicalDamageClass(proj.DamageType));
         }
 
-        private void ApplyWeaponHitModifiers(NPC target, ref NPC.HitModifiers modifiers, bool fromProjectile)
+        private void ApplyWeaponHitModifiers(NPC target, ref NPC.HitModifiers modifiers, bool fromProjectile, bool magicalHit)
         {
             if (EquipmentDamage.IsDealingProc) return;
             if (target == null || !target.active || target.friendly || target.lifeMax <= 5) return;
@@ -839,16 +840,21 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             if (Stats.CritDamageBonus > 0f)
                 modifiers.CritDamage += Stats.CritDamageBonus;
 
-            // 护甲/法术穿透（映射为 ScalingArmorPenetration；不加真实伤害）
-            if (Stats.PenPct > 0f)
+            // 护甲穿透 / 法术穿透分开结算：
+            // - 物理命中只吃 ArmorPenPct；魔法/召唤命中只吃 MagicPenPct；
+            // - Terraria 敌人只有统一防御，对应类型穿透都映射为 ScalingArmorPenetration（不加真实伤害）；
+            // - 两类穿透不会同时叠加到同一次命中（AD 装不会给魔法命中加法穿，AP 装不会给物理命中加穿甲）。
+            float typePenPct = magicalHit ? Stats.MagicPenPct : Stats.ArmorPenPct;
+            if (typePenPct > 0f)
             {
                 float cur = modifiers.ScalingArmorPenetration.Value;
-                float add = Math.Min(Stats.PenPct / 100f, Math.Max(0f, 1f - cur));
+                float add = Math.Min(typePenPct / 100f, Math.Max(0f, 1f - cur));
                 if (add > 0f) modifiers.ScalingArmorPenetration += add;
             }
 
-            // 目标身上的破甲层数（Black Cleaver 等）
-            EquipmentGlobalNPC.ApplyShredToHit(target, ref modifiers);
+            // 目标身上的破甲层数（Black Cleaver 等）：护甲削减只折算到物理命中；魔法命中只由法术穿透处理
+            if (!magicalHit)
+                EquipmentGlobalNPC.ApplyShredToHit(target, ref modifiers);
 
             for (int i = 0; i < _effectOrder.Count; i++)
             {

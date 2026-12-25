@@ -156,3 +156,32 @@
 
 > 结论：固定碎片 / 20% 增幅器按 `+30 AD` / `+20 AD` 名义值完整体现在 FinalAD/FinalAP（不再只通过 0.4×W 的 40% 隐性折算）；异类属性的海克斯也进入对应 AD/AP；获得 AD/AP 的海克斯会同步提高 `y(x)` 与面板。ADAPt/EscAPADe 的转换由 `GetPhysicalFlat/GetMagicalFlat` + `GetPhysicalBonus/GetMagicalBonus` 自动捕获（固定点转移、+15% 与转换 Additive），但两者同时出现在 AD/AP 上属按现有转换语义保留，实机如觉异常可再单独调。
 - **HUD/命令**：悬停新增 `海克斯加成：AD +X / AP +Y`；`/equipstats` 的 `[Panel]` 增加 `hexAD/hexAP`。
+
+
+## 2026-12-25 护甲穿透与法术穿透分离（用户反馈“穿甲和法穿共同生效”）
+
+### 问题
+
+此前只有一个 `penPct`/`PenPct`/`CapPenPct` 与单一 `ApplyWeaponHitModifiers` 注入：所有装备（凡性的提醒护甲穿透 + 虚空之杖/影焰/法师之靴法术穿透）的数值先相加，再对**所有**命中统一加到 `ScalingArmorPenetration`——导致物理命中吃到了法术穿透装的法穿、魔法命中吃到了凡性的提醒的穿甲，两类还共享一个 30%/35% 上限。Erosion 的护甲穿透也错误作用于魔法命中。
+
+### 修复
+
+- **数据与上限**：`penPct` 拆为 `armorPenPct` / `magicPenPct`；`EquipmentProfile` 拆为 `CapArmorPenPct`、`CapMagicPenPct`（均 Vanilla 30 / Calamity 35，**各自独立封顶**）、`MultArmorPenPct`/`MultMagicPenPct`=1；`EquipmentDef.EquipStatField`、`EquipmentStats`、`EquipmentStatBlock`、`EffectiveStats/Aggregate`、`EquipmentCatalog.Generated.cs`、`balance_sheet.csv`、本地化、工具提示、`/equipstats` 同步拆分。
+- **数据归属**：
+  - `MortalReminder.armorPenPct = 15`（AD 穿甲装）；
+  - `SorcerersShoes.magicPenPct = 8`、`VoidStaff.magicPenPct = 20`、`Shadowflame.magicPenPct = 8`（AP 法穿装）；
+  - 其余装备无穿透字段；旧 `penPct` 无残留。
+- **命中类型判定**：`AdApHelper.IsMagicalDamageClass(DamageClass)`（Magic/Summon/MagicSummonHybrid/SummonMeleeSpeed → 魔法，其余 → 物理），与 `IsMagicalWeapon`、`W1HitTypes.IsMagical` 一致。`EquipmentPlayer.ModifyHitNPCWithItem` 用 `item.DamageType`、`ModifyHitNPCWithProj` 用 `proj.DamageType` 求 `magicalHit` 并传给 `ApplyWeaponHitModifiers(..., magicalHit)`。
+- **命中注入**：`typePenPct = magicalHit ? Stats.MagicPenPct : Stats.ArmorPenPct`；只把对应一类按 `min(typePen/100, 1-cur)` 加法并入 `ScalingArmorPenetration`（Terraria 敌人统一防御，不加真实伤害；同一命中不会同时叠加两类装备穿透）。
+- **破甲**：`ApplyShredToHit`（Black Cleaver 等）只在 `!magicalHit` 时调用——护甲削减只折算到物理命中；魔法命中不借破甲。Black Cleaver 本身仍只由物理命中叠层（已有 `W1HitTypes.IsPhysical` 守卫）。
+- **增幅器**：`MayhemPlayer` 的 `ModifyHitNPCWithItem/Proj` 计算 `magical` 并传给 `SilverAugments/GoldAugments.ModifyHitNPC(..., bool magicalHit)`：
+  - `SilverAugments.Erosion`：护甲穿透只在 `!magicalHit` 时注入；侵蚀层数仍按任意伤害叠层（描述同步说明“护甲降低只对物理命中生效”）。
+  - `GoldAugments.ThreadtheNeedle`：同时给 18% 护甲穿透与 18% 法术穿透；物理命中只结算护甲穿透、魔法/召唤命中只结算法术穿透（同一命中只有对应一项 18%，不叠成 36%）。
+- **验证断言**：`verify_equipment.py` 更新 schema/字段/本地化/聚合上限/数据归属（4 件穿透装备映射）并新增分离断言：物理/魔法各取对应字段、破甲仅物理、Erosion 仅物理、ThreadtheNeedle 双 18%、旧 `PenPct/CapPenPct/StatPen` 无残留。
+
+### 数值影响
+
+- 全 AD 物伤 build 出凡性的提醒：仍 +15% 护甲穿透（与旧相同，不再额外混入 AP 装的法穿）。
+- 全 AP 法伤 build 出虚空/影焰/法师之靴：分别 +20/+8/+8，合计 36 但各自受 30% cap（实际法穿=30%）；物理命中不再吃到这 30%。
+- 混出 AD 穿甲装 + AP 法穿装：物理命中只吃 15% 护甲穿透，魔法命中只吃 30% 法术穿透（此前两类相加共享 30% 上限并同时作用于任意命中）。
+- 纯固定装备 proc 不经过 `ApplyWeaponHitModifiers`（无暴击/穿透/增伤），维持既有口径。

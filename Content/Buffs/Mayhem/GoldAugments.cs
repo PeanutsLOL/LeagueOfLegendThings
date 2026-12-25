@@ -146,10 +146,11 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
 
         // ============ 命中效果 ============
 
-        public static void ModifyHitNPC(MayhemPlayer mp, NPC target, ref NPC.HitModifiers modifiers)
+        public static void ModifyHitNPC(MayhemPlayer mp, NPC target, ref NPC.HitModifiers modifiers, bool magicalHit)
         {
             if (mp == null || mp.HasShardholder || mp.GoldAugment != "ThreadtheNeedle") return;
-            // Terraria 敌人只有统一防御，统一按 18% 护甲穿透 / 法术穿透结算
+            // 穿针引线同时提供 18% 护甲穿透与 18% 法术穿透：
+            // 物理命中只结算护甲穿透，魔法/召唤命中只结算法术穿透（同一命中不会把两边叠在一起）。
             modifiers.ScalingArmorPenetration += 0.18f;
         }
 
