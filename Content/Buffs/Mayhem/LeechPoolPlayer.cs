@@ -3,6 +3,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using LeagueOfLegendThings.Content.Config;
 using LeagueOfLegendThings.Content.Systems;
+using LeagueOfLegendThings.Content.Systems.Equipment;
 
 namespace LeagueOfLegendThings.Content.Buffs.Mayhem
 {
@@ -98,9 +99,21 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
             if (heal > missing) heal = missing;
             if (heal <= 0) return;
 
+            // 装备提供的治疗与护盾强度（以及 Calamity 治疗缩放）放大吸血池回血
+            int poolCost = heal;
+            EquipmentPlayer equip = Player.GetModPlayer<EquipmentPlayer>();
+            if (equip != null)
+            {
+                float mult = (1f + equip.Stats.HealShieldPct / 100f) * equip.Profile.HealScale;
+                int boosted = (int)System.MathF.Round(heal * mult);
+                if (boosted > missing) boosted = missing;
+                if (boosted > heal) heal = boosted;
+            }
+
             Player.statLife += heal;
-            PoolCurrent -= heal;
+            PoolCurrent -= poolCost;
             Player.HealEffect(heal, false);
+            Player.GetModPlayer<MayhemPlayer>().OnHealedByPlayer(heal);
         }
     }
 
@@ -131,6 +144,11 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
                     if (rs.ConquerorSelected) total += 0.5f;
                     if (rs.LegendBloodlineSelected) total += 4.5f; // 满层 15×0.3%
                 }
+
+                // 装备提供的生命偷取（始终生效；仅武器命中触发）
+                var equip = Player.GetModPlayer<EquipmentPlayer>();
+                if (equip != null)
+                    total += equip.Stats.VampPct;
 
                 return total;
             }

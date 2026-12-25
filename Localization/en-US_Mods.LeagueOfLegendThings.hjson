@@ -320,9 +320,26 @@ Projectiles: {
 	TrueIceBowQueenAsheProjectile.DisplayName: Queen's Ice Arrow
 	TrueIceBowHighNoonAsheProjectile.DisplayName: Sunfire Arrow
 	TrueIceBowCosmicQueenAsheProjectile.DisplayName: Starfall Arrow
+	CriticalMissileProjectile.DisplayName: Critical Missile Projectile
+	TyphoonMissileProjectile.DisplayName: Typhoon Missile Projectile
+	LightemUpMissileProjectile.DisplayName: Lightem Up Missile Projectile
+	LightemUpOrbProjectile.DisplayName: Lightem Up Orb Projectile
+	GaleforceMissileProjectile.DisplayName: Galeforce Missile Projectile
 }
 
 Configs: {
+	// BEGIN equipment-generated (auto; do not edit by hand)
+	EquipmentConfig: {
+		DisplayName: "Equipment System"
+		ProfileMode: {
+			Label: "Calamity Profile Mode"
+			Tooltip: "Auto: use the Calamity recipes/stats when Calamity Mod is enabled; Vanilla: always use the base profile; Calamity: force the Calamity profile (falls back to the base profile with a warning when Calamity is absent)."
+			Auto: "Auto"
+			Vanilla: "Vanilla"
+			Calamity: "Calamity"
+		}
+	}
+	// END equipment-generated
 	RuneConfig: {
 		DisplayName: Rune Config
 
@@ -348,6 +365,60 @@ Configs: {
 
 		LeechPoolBarY: {
 			Label: Leech Pool Bar Y
+			Tooltip: ""
+		}
+
+		StatAnvilUIScale: {
+			Label: Stat Anvil UI Size (%)
+			Tooltip: Adjusts the overall size of the Stat Anvil (stat forge) selection UI, including the header, cards, icons, and text. 100% is the default size; range 60%–130%.
+		}
+
+		ShowAdApHud: {
+			Label: Show AD/AP Panel
+			Tooltip: Shows final AD / AP calculated from the held weapon (40%) and equipment (60%), plus the final weapon panel cap relative to the original panel.
+		}
+
+		AdApHudScale: {
+			Label: AD/AP Panel Size (%)
+			Tooltip: Adjusts the overall size of the bottom-left AD/AP panel. 100% is the default; range 80%–150%.
+		}
+
+		AdApHudLocked: {
+			Label: Lock AD/AP Panel
+			Tooltip: Prevents dragging the AD/AP panel.
+		}
+
+		AdApHudX: {
+			Label: AD/AP Panel X
+			Tooltip: Saved automatically after dragging; -1 uses the default bottom-left position.
+		}
+
+		AdApHudY: {
+			Label: AD/AP Panel Y
+			Tooltip: Saved automatically after dragging; -1 uses the default bottom-left position.
+		}
+
+		DeveloperMode: {
+			Label: Developer Mode (Pick Augments)
+			Tooltip: When enabled, the augment selection screen shows a "Developer Pick" button, and /mayhemdev opens a panel to choose any implemented augment directly for testing. Gold and Prismatic tiers are also treated as unlocked.
+		}
+	}
+
+	EquipmentProfileMode: {
+		Tooltip: ""
+
+		Auto: {
+			Label: Auto
+			Tooltip: ""
+		}
+
+		Vanilla: {
+			Label: Vanilla
+			Tooltip: ""
+		}
+
+		Calamity: {
+			Label: Calamity
 			Tooltip: ""
 		}
 	}
@@ -422,7 +493,7 @@ UI: {
 			Summon_Aery: Summon Aery to help you.
 			Arcane_Comet: An Arcane comet goes around you. Strike while you hit an enemy.
 			Stormraiders_Surge: Three consecutive hits on a target grant a short movement-speed burst.
-			Deathfire_Touch: Magic damage burns the target for 3s. Scales with highest class bonus. Continuous burn after 3s deals +75% damage.
+			Deathfire_Touch: Magic damage burns the target for 3s. Scales with the held weapon's matching damage bonus. Continuous burn after 3s deals +75% damage.
 			Axiom_Arcanist: +4% magic damage.
 			Manaflow_Band: +5 max mana per stack (max 6), hit cooldown 20s.
 			Nimbus_Cloak: After potion: +20% move speed for 2s.
@@ -479,6 +550,31 @@ UI: {
 			'''
 	}
 
+	AdApHud: {
+		TooltipAd: AD = 0.4 × held weapon original panel + 0.6 × equipment Attack Damage
+		TooltipAp: AP = 0.4 × held weapon original panel + 0.6 × equipment Ability Power
+		TooltipDrag: Hold left click to drag; hide, resize, or lock in Settings → Rune Config.
+		TooltipEquip: Equipment provides: Attack Damage +{0:0.#} / Ability Power +{1:0.#}
+		TooltipEquipCalamity: Equipment provides (Calamity): Attack Damage +{0:0.#} / Ability Power +{1:0.#}
+		TooltipPanel: Weapon panel: {0:0.#} → {1:0.#} (capped at original {0:0.#}; x = {2}/{3} pieces)
+	}
+
+	EquipmentHud: {
+		Title: Equipment Actives [{0}]
+		Ready: Ready
+	}
+
+	SelectedAugments: {
+		Button: Augments {0}/3
+		Title: Selected Augments
+		None: Not selected
+		TierSilver: Silver
+		TierGold: Gold
+		TierPrismatic: Prismatic
+		Shardholder: Shardholder is active; augment effects are disabled.
+		Close: ×
+	}
+
 	LeechPool: {
 		Tooltip: Leech Pool: {0}/{1}
 		TooltipRegen: Regen: +{0}/sec
@@ -486,6 +582,201 @@ UI: {
 }
 
 Items: {
+	// BEGIN equipment-generated (auto; do not edit by hand)
+		DoranBlade: {
+			DisplayName: "Doran's Blade"
+		}
+
+		DoranBow: {
+			DisplayName: "Doran's Bow"
+		}
+
+		DoranHelm: {
+			DisplayName: "Doran's Helm"
+		}
+
+		DoranRing: {
+			DisplayName: "Doran's Ring"
+		}
+
+		DoranShield: {
+			DisplayName: "Doran's Shield"
+		}
+
+		PhantomDancer: {
+			DisplayName: "Phantom Dancer"
+		}
+
+		MawOfMalmortius: {
+			DisplayName: "Maw of Malmortius"
+		}
+
+		RylaisCrystalScepter: {
+			DisplayName: "Rylai's Crystal Scepter"
+		}
+
+		Morellonomicon: {
+			DisplayName: "Morellonomicon"
+		}
+
+		Thornmail: {
+			DisplayName: "Thornmail"
+		}
+
+		SpiritVisage: {
+			DisplayName: "Spirit Visage"
+		}
+
+		BlackCleaver: {
+			DisplayName: "Black Cleaver"
+		}
+
+		BladeOfTheRuinedKing: {
+			DisplayName: "Blade of the Ruined King"
+		}
+
+		LiandrysTorment: {
+			DisplayName: "Liandry's Torment"
+		}
+
+		NashorsTooth: {
+			DisplayName: "Nashor's Tooth"
+		}
+
+		IcebornGauntlet: {
+			DisplayName: "Iceborn Gauntlet"
+		}
+
+		SteraksGage: {
+			DisplayName: "Sterak's Gage"
+		}
+
+		RanduinsOmen: {
+			DisplayName: "Randuin's Omen"
+		}
+
+		MortalReminder: {
+			DisplayName: "Mortal Reminder"
+		}
+
+		InfinityEdge: {
+			DisplayName: "Infinity Edge"
+		}
+
+		RabadonsDeathcap: {
+			DisplayName: "Rabadon's Deathcap"
+		}
+
+		ZhonyasHourglass: {
+			DisplayName: "Zhonya's Hourglass"
+		}
+
+		GuardianAngel: {
+			DisplayName: "Guardian Angel"
+		}
+
+		VoidStaff: {
+			DisplayName: "Void Staff"
+		}
+
+		TrinityForce: {
+			DisplayName: "Trinity Force"
+		}
+
+		Shadowflame: {
+			DisplayName: "Shadowflame"
+		}
+
+		FrozenHeart: {
+			DisplayName: "Frozen Heart"
+		}
+
+		ForceOfNature: {
+			DisplayName: "Force of Nature"
+		}
+
+		Heartsteel: {
+			DisplayName: "Heartsteel"
+		}
+
+		GargoyleStoneplate: {
+			DisplayName: "Gargoyle Stoneplate"
+		}
+
+		Goredrinker: {
+			DisplayName: "Goredrinker"
+		}
+
+		DivineSunderer: {
+			DisplayName: "Divine Sunderer"
+		}
+
+		DemonicEmbrace: {
+			DisplayName: "Demonic Embrace"
+		}
+
+		NightHarvester: {
+			DisplayName: "Night Harvester"
+		}
+
+		Everfrost: {
+			DisplayName: "Everfrost"
+		}
+
+		CrownOfTheShatteredQueen: {
+			DisplayName: "Crown of the Shattered Queen"
+		}
+
+		Galeforce: {
+			DisplayName: "Galeforce"
+		}
+
+		WarmogsArmor: {
+			DisplayName: "Warmog's Armor"
+		}
+
+		BlackHoleGauntlet: {
+			DisplayName: "Black Hole Gauntlet"
+		}
+
+		AnathemaChains: {
+			DisplayName: "Anathema's Chains"
+		}
+
+		AtmasReckoning: {
+			DisplayName: "Atma's Reckoning"
+		}
+
+		BerserkersGreaves: {
+			DisplayName: "Berserker's Greaves"
+		}
+
+		IonianBootsOfLucidity: {
+			DisplayName: "Ionian Boots of Lucidity"
+		}
+
+		SorcerersShoes: {
+			DisplayName: "Sorcerer's Shoes"
+		}
+
+		PlatedSteelcaps: {
+			DisplayName: "Plated Steelcaps"
+		}
+
+		MercurysTreads: {
+			DisplayName: "Mercury's Treads"
+		}
+
+		BootsOfSwiftness: {
+			DisplayName: "Boots of Swiftness"
+		}
+
+		ArenaPrism: {
+			DisplayName: "Arena Prism"
+			Tooltip: "The endgame crystal of the Arena. Dropped by the Moon Lord; combined with Luminite Bars and Lunar Fragments at the Ancient Manipulator to craft Prismatic equipment."
+		}
+
+	// END equipment-generated
 	StatBonusAnvilItem: {
 		DisplayName: Stat Bonus Anvil
 		Description: Opens a forge selection UI. Pick one of three random stat shards. Prismatic rolls may contain the Shardholder Value Shard.
@@ -532,167 +823,278 @@ MayhemAugments: {
 	Silver: {
 		BluntForce: {
 			DisplayName: Blunt Force
-			Description: All damage +20%
+			Description: Gain 20% attack damage (physical weapon damage).
+		}
+
+		ForgedByTheMaster: {
+			DisplayName: Forged By The Master
+			Description: Equipment and augment damage is increased by 45%.
 		}
 
 		Deft: {
 			DisplayName: Deft
-			Description: Attack speed +60%
-		}
-
-		BuffBuddies: {
-			DisplayName: Buff Buddies
-			Description: On-hit burn (3s) + mana restore on hit
+			Description: Gain 60% attack speed.
 		}
 
 		Erosion: {
 			DisplayName: Erosion
-			Description: Hits reduce target defense by 1.5% per stack (max 20)
-		}
-
-		Adamant: {
-			DisplayName: Adamant
-			Description: Crits grant stacking defense
-		}
-
-		CrackOpenThatEgg: {
-			DisplayName: Crack Open That Egg
-			Description: Shields explode on expiration dealing 100% shield value as damage
+			Description: Damaging an enemy applies Erosion for 4s: 1.5% armor reduction per stack, up to 20 stacks (30%), applied as armor penetration.
 		}
 
 		DiveBomber: {
 			DisplayName: Dive Bomber
-			Description: Explode on death dealing 20% max HP damage
+			Description: On death, explode to deal 20% of each nearby enemy's maximum health within 500 range.
 		}
 
 		DontBlink: {
 			DisplayName: Don't Blink
-			Description: Deal more damage the faster you are relative to target
+			Description: Deal 1% increased damage per 10 movement speed you have over the target.
 		}
 
 		EscAPADe: {
-			DisplayName: EscAPADe
-			Description: Convert 30% magic damage to additional damage
+			DisplayName: escAPADe
+			Description: Convert bonus ability power into bonus attack damage at 1 AD per 1.66 AP, and gain 15% total attack damage.
 		}
 
-		Flashbang: {
-			DisplayName: Flashbang
-			Description: Dashes create an explosion
-		}
-
-		GuiltyPleasure: {
-			DisplayName: Guilty Pleasure
-			Description: Crits heal 5 HP (1s cooldown)
-		}
-	}
-
-	Gold: {
-		AllForYou: {
-			DisplayName: All For You
-			Description: Healing effects +30%
-		}
-
-		CelestialBody: {
-			DisplayName: Celestial Body
-			Description: Max life +30%, damage -10%
-		}
-
-		Cerberus: {
-			DisplayName: Cerberus
-			Description: Every 3 hits triggers bonus damage + attack speed burst
-		}
-
-		CriticalRhythm: {
-			DisplayName: Critical Rhythm
-			Description: Crits grant 6% attack speed per stack (max 10)
-		}
-
-		DemonsDance: {
-			DisplayName: Demon's Dance
-			Description: Move speed +8%, 3% lifesteal
-		}
-
-		DoubleTap: {
-			DisplayName: Double Tap
-			Description: Crits deal 30% bonus damage
+		ADAPt: {
+			DisplayName: ADAPt
+			Description: Convert bonus attack damage into ability power at 1 AP per 0.6 bonus AD, and gain 15% ability power.
 		}
 
 		EscapePlan: {
 			DisplayName: Escape Plan
-			Description: Below 35% HP: massive shield + speed burst (75s cooldown)
+			Description: Dropping below 35% health grants a shield equal to 65% max health and 150% bonus move speed for 5s (75s cooldown).
+		}
+
+		FirstAidKit: {
+			DisplayName: First-Aid Kit
+			Description: Gain 20% heal power (augment healing increased by 20%).
+		}
+
+		Goredrink: {
+			DisplayName: Goredrink
+			Description: Gain 15% omnivamp.
+		}
+
+		Homeguard: {
+			DisplayName: Homeguard
+			Description: Gain 100% bonus move speed. This bonus is lost for 6s after taking damage.
+		}
+
+		HeavyHitter: {
+			DisplayName: Heavy Hitter
+			Description: Basic attacks deal bonus physical damage equal to 3.5% of your maximum health.
+		}
+
+		LightemUp: {
+			DisplayName: Light 'em Up!
+			Description: Basic attacks build stacks; each stack forms a missile behind you. At 4 stacks, the volley waits 1 second before launching four homing missiles straight toward the cursor (stacking continues for the next volley in the meantime), dealing 44–320 (by level) total magic damage per volley, increased by bonus AD/AP.
+		}
+
+		KillSecured: {
+			DisplayName: Kill Secured
+			Description: Gain 60% bonus move speed while an enemy below 40% health is nearby.
+		}
+
+		LonelyWarrior: {
+			DisplayName: Lonely Warrior
+			Description: For each nearby enemy within 600 range (max 5), gain 15% attack speed and 10 armor.
+		}
+
+		MindtoMatter: {
+			DisplayName: Mind to Matter
+			Description: Increase maximum health by 50% of your maximum mana.
+		}
+
+		Stats: {
+			DisplayName: Stats!
+			Description: Gain 2 Stat Forge Anvils.
+		}
+
+		TransmuteGold: {
+			DisplayName: Transmute: Gold
+			Description: Gain 1 random Gold-tier augment.
+		}
+
+		Typhoon: {
+			DisplayName: Typhoon
+			Description: Basic attacks launch a missile at the hit target, dealing 10–30 (based on level) flat physical damage.
+		}
+
+		Zealot: {
+			DisplayName: Zealot
+			Description: Gain 35% attack speed and 25% critical strike chance; gain an additional 5% attack speed and 5% crit chance per 100 AP.
+		}
+
+		WitchfulThinking: {
+			DisplayName: Witchful Thinking
+			Description: Gain 20–80 ability power based on level (scaled to 5%–20% bonus AP).
+		}
+
+		TankItOrLeaveIt: {
+			DisplayName: Tank It or Leave It
+			Description: Gain 25% crit chance. Your crit chance (up to 50%) gives a chance to reduce incoming damage by 20%.
+		}
+	}
+
+	Gold: {
+		CriticalMissile: {
+			DisplayName: Critical Missile
+			Description: Critical strikes launch a missile dealing 15–65 (based on level) magic damage. Gain 25% crit chance.
+		}
+
+		CriticalRhythm: {
+			DisplayName: Critical Rhythm
+			Description: Critical strikes grant 6% attack speed for 6s, stacking up to 10 times. Gain 25% crit chance.
+		}
+
+		CelestialBody: {
+			DisplayName: Celestial Body
+			Description: Gain 1500 bonus health, but deal 10% less damage.
+		}
+
+		CriticalHealing: {
+			DisplayName: Critical Healing
+			Description: Your healing can critically strike for 40% bonus effectiveness. Gain 25% crit chance.
+		}
+
+		DawnbringersResolve: {
+			DisplayName: Dawnbringer's Resolve
+			Description: Dropping below 50% health heals 30% of max health over 3s (45s cooldown, reset on death).
 		}
 
 		Firebrand: {
 			DisplayName: Firebrand
-			Description: Hits stack a burn (0.5% max HP/s, max 20 stacks)
-		}
-
-		SoulSiphon: {
-			DisplayName: Soul Siphon
-			Description: Crits heal 5% of damage dealt
+			Description: Basic attacks apply an infinitely stacking burn for 5s: each stack deals 0.4% of the target's max health per second as magic damage (2% over 5s).
 		}
 
 		GetExcited: {
 			DisplayName: Get Excited
-			Description: On kill: +60% move speed +15% attack speed for 4s
+			Description: On takedown, gain 100% bonus move speed and 15% attack speed for 4s.
+		}
+
+		ItsCritical: {
+			DisplayName: It's Critical
+			Description: Gain 50% critical strike chance.
+		}
+
+		SoulSiphon: {
+			DisplayName: Soul Siphon
+			Description: Heal for 12% of damage dealt by critical strikes. Gain 25% crit chance.
+		}
+
+		ThreadtheNeedle: {
+			DisplayName: Thread the Needle
+			Description: Gain 18% armor penetration and magic penetration.
+		}
+
+		StatsOnStats: {
+			DisplayName: Stats on Stats
+			Description: Gain 3 Stat Forge Anvils. Future forges have a higher chance to be Gold or Prismatic.
+		}
+
+		TransmutePrismatic: {
+			DisplayName: Transmute: Prismatic
+			Description: Gain 1 random Prismatic-tier augment.
+		}
+
+		WarlockJuicebox: {
+			DisplayName: Warlock Juicebox
+			Description: Gain 10% omnivamp, plus 3% per 100 AP.
+		}
+
+		SpiritualPurification: {
+			DisplayName: Spiritual Purification
+			Description: On takedown, explode to deal 15% of nearby enemies' current health as magic damage.
 		}
 	}
 
 	Prismatic: {
 		Goliath: {
 			DisplayName: Goliath
-			Description: Max life +35%, all damage +15%, size +50%
+			Description: Gain 35% bonus health and 15% adaptive force.
 		}
 
 		GiantSlayer: {
 			DisplayName: Giant Slayer
-			Description: Size -25%, bonus damage +15%, crit +5%
+			Description: Gain 20% bonus move speed. Against larger enemies, deal 10%–30% bonus damage based on their size.
 		}
 
 		GlassCannon: {
 			DisplayName: Glass Cannon
-			Description: Max HP capped at 50%, deal 30% bonus true damage
+			Description: Reduce maximum health by 30%, but deal 15% bonus damage (true damage approximated as bonus damage).
 		}
 
 		DualWield: {
 			DisplayName: Dual Wield
-			Description: Attacks fire an extra bolt dealing 40% damage
+			Description: Basic attacks launch an extra bolt dealing 40% damage; gain 10% total attack speed.
 		}
 
-		Earthwake: {
-			DisplayName: Earthwake
-			Description: Dashes leave an explosive trail
-		}
-
-		Eureka: {
-			DisplayName: Eureka
-			Description: Every 100 mana grants 1% attack speed
-		}
-
-		CircleOfDeath: {
-			DisplayName: Circle of Death
-			Description: 50% of healing dealt as damage to nearest enemy
-		}
-
-		CantTouchThis: {
-			DisplayName: Can't Touch This
-			Description: Every 45s, gain 1s of invulnerability
+		DoubleTap: {
+			DisplayName: Double Tap
+			Description: Critical strikes apply an extra 30% damage hit; gain 25% crit chance.
 		}
 
 		Dropkick: {
 			DisplayName: Dropkick
-			Description: Execute enemies below 5-15% HP, heal on execute
+			Description: Attacks execute enemies below 5%–15% health (threshold scales with damage) and heal you for 50.
+		}
+
+		CircleOfDeath: {
+			DisplayName: Circle of Death
+			Description: 70% of healing you do deals magic damage to the nearest enemy within 1000 range.
+		}
+
+		HandOfBaron: {
+			DisplayName: Hand of Baron
+			Description: Gain 25% adaptive force.
+		}
+
+		StatsOnStatsOnStats: {
+			DisplayName: Stats on Stats on Stats
+			Description: Gain 4 Stat Forge Anvils and increase the chance of Gold or Prismatic forges.
+		}
+
+		TapDancer: {
+			DisplayName: Tap Dancer
+			Description: Attacks grant stacking move speed for 5s (stacks infinitely), and you gain attack speed based on your total move speed.
+		}
+
+		MasterofDuality: {
+			DisplayName: Master of Duality
+			Description: Basic attacks grant stacking ability power for 5s, stacking infinitely.
+		}
+
+		OminousPact: {
+			DisplayName: Ominous Pact
+			Description: Gain up to 30% ability power, 50% move speed and 20% omnivamp based on missing health (maximum at 30% health).
 		}
 	}
 
 	UI: {
-		ChooseTitle: Choose Your Augment
-		SilverLabel: Silver Augment — Pre-Hardmode
-		GoldLabel: Gold Augment — Hardmode
-		PrismaticLabel: Prismatic Augment — All Mech Bosses
-		Select: Select
-		Reroll: ↻ Reroll
-		Rerolled: ↻ Rerolled
+		ChooseTitle: 选择一个增幅器
+		SilverLabel: 白银增幅器 — 困难模式前
+		GoldLabel: 黄金增幅器 — 困难模式
+		PrismaticLabel: 棱彩增幅器 — 击败全部机械Boss
+		Select: 选择
+		Reroll: ↻ 重随
+		Rerolled: ↻ 已重随
+		DevPick: Developer Pick
+		DevTitle: Developer Mode — Pick Augment
+		DevHint: Only implemented augments are listed. Click a card to equip it to its tier immediately (can overwrite).
+		DevTabSilver: Silver
+		DevTabGold: Gold
+		DevTabPrismatic: Prismatic
+		DevPrev: Prev
+		DevNext: Next
+		DevPage: Page {0}/{1}
+		DevClose: Close
+		DevCardPick: Click to pick
+		DevSelected: Developer Mode: {0} augment set to {1}
+		DevDisabled: Enable Developer Mode in Settings → Rune Config first.
+		DevShardholder: Shardholder is active, so augments are disabled. Use /resetshards first.
+		DevInvalid: No matching implemented augment was found: {0}
+		DevHintChat: Developer Mode enabled: click Developer Pick in the augment selection screen, or use /mayhemdev to open the picker.
 	}
 }
 
@@ -708,10 +1110,8 @@ StatShards: {
 	}
 
 	Unknown: ???
-	Sil_Melee.DisplayName: Melee Damage
-	Sil_Ranged.DisplayName: Ranged Damage
-	Sil_Magic.DisplayName: Magic Damage
-	Sil_Summon.DisplayName: Summon Damage
+	Sil_AD.DisplayName: AD
+	Sil_AP.DisplayName: AP
 	Sil_Def.DisplayName: Defense
 	Sil_Life.DisplayName: Max Life
 	Sil_AS.DisplayName: Attack Speed
@@ -723,10 +1123,8 @@ StatShards: {
 	Sil_Unbreak.DisplayName: Unbreakable (Def + HP)
 	Sil_Precision.DisplayName: Precision (Crit + AS)
 	Sil_Vitality.DisplayName: Vitality (HP + Mana)
-	Gold_Melee.DisplayName: Melee Damage
-	Gold_Ranged.DisplayName: Ranged Damage
-	Gold_Magic.DisplayName: Magic Damage
-	Gold_Summon.DisplayName: Summon Damage
+	Gold_AD.DisplayName: AD
+	Gold_AP.DisplayName: AP
 	Gold_Def.DisplayName: Defense
 	Gold_Life.DisplayName: Max Life
 	Gold_AS.DisplayName: Attack Speed
@@ -739,7 +1137,7 @@ StatShards: {
 	Gold_Precision.DisplayName: Precision (Crit + AS)
 	Gold_Vitality.DisplayName: Vitality (HP + Mana)
 	Gold_Faith.DisplayName: Faith
-	Pris_AllDmg.DisplayName: All Damage
+	Pris_AllDmg.DisplayName: AD / AP
 	Pris_ArmPen.DisplayName: Armor Penetration
 	Pris_CritDmg.DisplayName: Crit Damage
 	Pris_Life.DisplayName: Max Life
@@ -754,6 +1152,8 @@ MayhemPlayer: {
 		Defense: Defense
 		MaxLife: Max Life
 		MaxMana: Max Mana
+		AD: AD
+		AP: AP
 		MeleeDmg: Melee Dmg
 		RangedDmg: Ranged Dmg
 		MagicDmg: Magic Dmg
@@ -766,4 +1166,291 @@ MayhemPlayer: {
 	}
 }
 
-Conditions.MayhemEnabled: Mods.LeagueOfLegendThings.Conditions.MayhemEnabled
+// BEGIN equipment-generated (auto; do not edit by hand)
+Equipment: {
+	DoranBlade: {
+		Flavor: "An old blade of the Doran line, plain but dependable."
+	}
+
+	DoranBow: {
+		Flavor: "A nimble hunting bow for those who live on the rhythm of every shot."
+	}
+
+	DoranHelm: {
+		Passive: "Last Hit: deal 5% more damage to non-boss enemies below 50% health."
+		Flavor: "A burnished iron helm that makes every finishing blow count."
+	}
+
+	DoranRing: {
+		Passive: "Echo: killing an enemy restores 8 mana (at most once per second)."
+		Flavor: "Stardust on the band still whispers, urging its wearer to stay focused."
+	}
+
+	DoranShield: {
+		Passive: "Resolve: after 3 seconds without taking damage, regenerate 2% of max health per second."
+		Flavor: "An old shield that steadies the breath of whoever carries it."
+	}
+
+	PhantomDancer: {
+		Passive: "Dance: critting grants +10% move speed and +6% attack speed for 2 seconds (refreshes, does not stack)."
+		Flavor: "When she dances, enemies see only afterimages."
+	}
+
+	MawOfMalmortius: {
+		Passive: "Lifeline: When your health drops below 35%, gain a shield that absorbs 15% of your max health for 5 seconds (45-second cooldown).\nThe shield can be broken and scales with heal/shield power; it works normally against Bosses."
+		Flavor: "Fangs forged from spellward, bared when hope runs thinnest."
+	}
+
+	RylaisCrystalScepter: {
+		Passive: "Rimebind: Magic damage slows enemies by 20% for 1.5 seconds; against Bosses the slow is halved to 10%.\nSlows take the highest value and do not stack; rehits refresh the duration."
+		Flavor: "The crystal whispers, and everything it touches slows to a crawl."
+	}
+
+	Morellonomicon: {
+		Passive: "Hex: Magic damage applies 40% Grievous Wounds for 3 seconds (reduces the target's health regeneration by 40%).\nAgainst Bosses it fully suppresses natural regeneration instead; rehits refresh the duration without stacking."
+		Flavor: "Forbidden verses that teach a wound to refuse its own healing."
+	}
+
+	Thornmail: {
+		Passive: "Thorns: when hit by direct contact or melee damage, reflect physical damage equal to 25% of damage taken + 8 back at the attacker (cap 60 per hit; cap 30 against bosses)."
+		Flavor: "Every wound is returned in kind."
+	}
+
+	SpiritVisage: {
+		Flavor: "Those who wear it mend faster than others."
+	}
+
+	BlackCleaver: {
+		Passive: "Carve: Physical damage applies 1 Carve stack, reducing the target's armor by 5% per stack for 5 seconds, up to 6 stacks (30%).\nA target can gain at most 1 stack every 0.25 seconds; rehits refresh the duration, and stacks clear after 5 seconds without a hit.\nArmor shred adds with other sources of armor penetration and never multiplies."
+		Flavor: "Every cut leaves the enemy's armor a little thinner."
+	}
+
+	BladeOfTheRuinedKing: {
+		Passive: "Ruined: Weapon hits deal bonus physical damage equal to 4% of the target's current health, capped at 60 per hit.\nAgainst Bosses both the damage and the cap are halved: 2% of current health, capped at 30 per hit.\nThis is ordinary physical damage reduced by defense and triggers no other equipment on-hit effects.\nCalamity profile: 0.5s internal cooldown (at most once every 0.5s)."
+		Flavor: "Where the blade points, the whispers of the ruined drain life away."
+	}
+
+	LiandrysTorment: {
+		Passive: "Torment: Magic damage ignites the target for 3 seconds, dealing 2% of its max health per second as magic damage (up to 60 per tick).\nAgainst Bosses the burn is halved to 1% of max health per second, up to 40 per tick; rehits refresh the duration instead of stacking.\nThe burn is ordinary magic damage reduced by defense and never deals true damage."
+		Flavor: "The torment of a burning soul outlasts any flame."
+	}
+
+	NashorsTooth: {
+		Passive: "Icathian Bite: Weapon hits deal 12 + 15% Ability Power as bonus magic damage on-hit.\nThis is ordinary magic damage reduced by defense; only weapon hits trigger it, not equipment procs."
+		Flavor: "A fang-tempered blade that lends every strike an echo of magic."
+	}
+
+	IcebornGauntlet: {
+		Passive: "Frost Field: Weapon hits slow enemies within a 6-tile (96-pixel) radius of the target by 30% for 2 seconds.\nAgainst Bosses the slow is halved to 15%; this effect has a 1.5-second cooldown; slows take the highest value and do not stack."
+		Flavor: "Frost spreads from the knuckles and turns the battlefield to ice."
+	}
+
+	SteraksGage: {
+		Passive: "Bloodguard: When your health drops below 40%, gain a shield that absorbs 20% of your max health for 5 seconds (60-second cooldown).\nThe shield can be broken and scales with heal/shield power; it works normally against Bosses."
+		Flavor: "The closer to defeat, the fiercer the will to stand."
+	}
+
+	RanduinsOmen: {
+		Passive: "Resilience: When a single direct or projectile hit has base damage above 15% of your max health, that hit deals 15% less damage.\nActive F (45-second cooldown, affected by Ability Haste): Slow enemies within 10 tiles (160 pixels) by 35% for 2 seconds.\nThe active works normally against Bosses; slows take the highest value and do not stack."
+		Flavor: "The will of winter cools even the fiercest blow."
+	}
+
+	MortalReminder: {
+		Passive: "Death Sentence: Physical damage applies 40% Grievous Wounds for 3 seconds (reduces the target's health regeneration by 40%).\nAgainst Bosses it fully suppresses natural regeneration instead; rehits refresh the duration without stacking."
+		Flavor: "A final ultimatum: staunch the wound, or be judged."
+	}
+
+	InfinityEdge: {
+		Flavor: "When the edge crosses its limit, a critical strike is no longer chance."
+	}
+
+	RabadonsDeathcap: {
+		Passive: "Magical Opus: Total Ability Power from equipment is increased by 30% (x1.30, including this item's Ability Power).\nThe amplified total counts toward the equipment AP cap."
+		Flavor: "Those who don the cap make all magic on the battlefield bow."
+	}
+
+	ZhonyasHourglass: {
+		Passive: "Active (F): Enter stasis for 2.5 seconds; you cannot act and are immune to all damage.\nFor 1.5 seconds after stasis ends, incoming damage is reduced by 30%; 90-second cooldown (affected by Ability Haste).\nWorks against bosses; cannot be used while dead or controlled."
+		Flavor: "In a frozen moment, life and death hang on a single grain of sand."
+	}
+
+	GuardianAngel: {
+		Passive: "Rebirth: When taking lethal damage, you revive instead, restoring 40% of max health and gaining 2 seconds of invulnerability.\n180-second cooldown; only once per boss fight; resets when leaving the world."
+		Flavor: "Where the wings descend, even death takes a step back."
+	}
+
+	VoidStaff: {
+		Flavor: "The Void asks not where you came from; it simply devours all that stands before it."
+	}
+
+	TrinityForce: {
+		Passive: "Spellblade: Your next basic attack deals bonus physical damage equal to 60% of your weapon damage; this effect has a 1.5-second cooldown after triggering.\nOnly weapon hits trigger it; the bonus damage is ordinary physical damage reduced by defense and triggers no other equipment on-hit effects."
+		Flavor: "Three forces interlock to deliver the perfect strike."
+	}
+
+	Shadowflame: {
+		Passive: "Cinderbloom: Magic damage dealt to enemies below 40% health is increased by 15% (checked against the target's health before the hit).\nAlso applies to bosses with no additional reduction."
+		Flavor: "Those whose embers still smolder are the first to be consumed by shadowflame."
+	}
+
+	FrozenHeart: {
+		Passive: "Frost Aura (12 tiles): Enemies within range have their movement speed reduced by 20% and deal 12% less damage with their attacks.\nAgainst bosses: movement speed is reduced by 10% and attack damage is reduced by 6%.\nBoth the slow and attack chill take the highest value and do not stack; they fade 0.5 seconds after leaving the aura."
+		Flavor: "A heart that never thaws slows the blood of all around it."
+	}
+
+	ForceOfNature: {
+		Passive: "Steadfast: Taking magic or elemental damage grants 1 stack (at most once every 0.5 seconds); each stack reduces damage taken by 3%.\nUp to 5 stacks (15%); stacks are cleared after 8 seconds without taking magic or elemental damage, or on death or when leaving the world."
+		Flavor: "Nature is never quick to strike back, yet never forgets a wound."
+	}
+
+	Heartsteel: {
+		Passive: "Colossal Consumption: Consecutive weapon hits on the same target grant 1 stack (at most once every 0.5 seconds, max 3 stacks); the 3rd stack triggers the effect and resets stacks to 0.\nThe trigger deals bonus physical damage equal to 70 + 6% of your max health and grants +6 max health (accumulates this run, up to +60).\nStacks are cleared when switching targets or after 3 seconds without hitting the same target; death or leaving the world clears both stacks and bonus max health."
+		Flavor: "With every heartbeat, iron and flesh grow heavier together."
+	}
+
+	GargoyleStoneplate: {
+		Passive: "Active F (60s cooldown): gain a shield equal to 28% of your max health for 4s.\nThe shield can be broken; recasting only refreshes its amount and duration, never stacks.\nShield strength scales with heal/shield power; works normally against Bosses with no extra restriction."
+		Flavor: "Silent as stone, and just as hard to move."
+	}
+
+	Goredrinker: {
+		Passive: "Active F (20s cooldown): cleave enemies within 220 pixels for 100 + 12% of your max health as physical damage.\nHeal 4% of your max health per enemy hit, up to 12% per cast (capped at 3 enemies hit).\nWorks normally against Bosses; damage is ordinary physical damage reduced by defense and never true damage."
+		Flavor: "A bloodthirsty axe that carves a way through the crowd."
+	}
+
+	DivineSunderer: {
+		Passive: "Spellblade: weapon hits trigger a 1.5s internal cooldown and deal bonus physical damage equal to 6% of the target's max health (80 cap per hit).\nThe trigger heals you for 2% of your max health; against Bosses the damage is 4% of their max health (40 cap) and the heal still applies.\nPercent-health damage is ordinary physical damage reduced by defense, never true damage; only weapon hits trigger it, not equipment procs."
+		Flavor: "A blade that sunders flesh and the very life beneath it."
+	}
+
+	DemonicEmbrace: {
+		Passive: "Burn: your magic damage ignites enemies for 3s, dealing 1.5% of their max health per second as magic damage (35 cap per tick).\nReapplying refreshes the duration instead of stacking; against Bosses the burn is halved to 0.75% max health per second (25 cap per tick).\nWhile any enemy is burning from you, gain +8 defense; burn is ordinary magic damage reduced by defense, never true damage."
+		Flavor: "Whoever embraces the demon lets the enemy burn alongside them."
+	}
+
+	NightHarvester: {
+		Passive: "Harvest: when your weapon or projectile hits an enemy, it erupts around the target (140-pixel radius).\nThe burst deals 90 + 12% of each enemy's max health as magic damage to enemies inside and grants you +15% move speed for 2s.\n6s internal cooldown per target; the percent portion is capped at 60 per enemy per burst (30 against Bosses).\nBurst damage is ordinary magic damage reduced by defense; minions and whips do not trigger it, and the burst cannot retrigger on-hit effects."
+		Flavor: "When night falls, the harvest begins."
+	}
+
+	Everfrost: {
+		Passive: "Active F (50s cooldown): unleash frost toward the cursor in a 70° cone reaching 520 pixels.\nNon-Boss enemies hit are frozen (unable to move) for 1.25s, then slowed by 35% for 2s after thawing.\nBosses are not frozen; they are slowed by 35% for 2.5s and take 10% more damage from your weapon and projectile hits for 2.5s instead."
+		Flavor: "Everlasting frost makes time stand still for its victims."
+	}
+
+	CrownOfTheShatteredQueen: {
+		Passive: "Safeguard: when you take damage, that hit and all damage you take for the next 1.5s are reduced by 55%. 28s internal cooldown.\nApplies equally to Boss and normal enemy damage; it cannot trigger while on cooldown, and the cooldown does not reset out of combat."
+		Flavor: "A shattered crown still guards the last one on the throne."
+	}
+
+	Galeforce: {
+		Passive: "Active F (50s cooldown): dash up to 300 pixels toward the cursor (stopping at the cursor or at solid tiles) and launch 3 homing missiles.\nEach missile seeks the lowest-health enemy within 900 pixels (multiple missiles may lock the same target).\nEach deals 60 + 40% of your held weapon's damage as physical damage; works normally against Bosses, is reduced by defense, and triggers no other equipment on-hit effects."
+		Flavor: "A gust, a blur, and then nothing."
+	}
+
+	WarmogsArmor: {
+		Passive: "Warmog's Heart: after 5s without taking damage, regenerate 2% of your max health per second; below 50% health this rises to 4% per second.\nTaking any damage resets the 5s timer; regeneration scales with heal/shield power and also works during Boss fights once you avoid damage for 5s."
+		Flavor: "Beneath the heavy plates beats a heart that never tires."
+	}
+
+	BlackHoleGauntlet: {
+		Passive: "Active F (70s cooldown): create a black hole at the cursor (up to 500 pixels away) that lasts 3s with a 180-pixel radius.\nEach second, enemies inside take 1.5% of their max health as magic damage (35 cap per tick, 420 total), are slowed by 35%, and are pulled toward the center.\nBosses are not pulled, take 0.75% max health per second instead (30 cap per tick, 240 total), and are still slowed by 35%.\nPercent-health damage is ordinary magic damage reduced by defense, never true damage; recasting replaces the old black hole."
+		Flavor: "Clench your fist, and even light cannot escape."
+	}
+
+	AnathemaChains: {
+		Passive: "Nemesis: automatically marks the Boss within 2400 pixels; when no Boss is active, marks the nearest enemy within 900 pixels.\nDirect attacks from your marked enemy deal 18% less damage to you, and you deal 10% more damage to it.\nRetargets when it dies or leaves range (2400 pixels for Bosses, 1600 for others); both effects apply normally to Bosses."
+		Flavor: "The nemesis bound by these chains cannot escape your reckoning."
+	}
+
+	AtmasReckoning: {
+		Passive: "Critical conversion: every 2% total crit chance grants +1 defense (max +20).\nEvery 1% total crit chance grants +0.5 Attack Damage (max +40); total crit includes equipment, weapon, and buff crit.\nConverted stats count toward equipment defense and AD caps."
+		Flavor: "Crit as the blade, flesh as the shield."
+	}
+
+	BerserkersGreaves: {
+		Flavor: "Ride the wind, and quicken with every blow."
+	}
+
+	IonianBootsOfLucidity: {
+		Flavor: "A lucid mind brings every active back sooner."
+	}
+
+	SorcerersShoes: {
+		Flavor: "Every step lands on a thread of arcane current."
+	}
+
+	PlatedSteelcaps: {
+		Passive: "Steelplating: incoming direct contact and melee damage is reduced by 8%."
+		Flavor: "Heavy steel plates make every step feel grounded."
+	}
+
+	MercurysTreads: {
+		Flavor: "A purified step leaves curses and hindrances far behind."
+	}
+
+	BootsOfSwiftness: {
+		Flavor: "Lighter than air and quicker than the wind."
+	}
+
+	Common: {
+		TypeStarter: "Starter Item"
+		TypeLegendary: "Legendary Equipment"
+		TypeBoots: "Boots"
+		TypePrismatic: "Prismatic Equipment"
+		TypeArenaLegendary: "Arena Legendary"
+		UniqueNormal: "Unique: only one copy of this equipment takes effect"
+		UniqueBoots: "Unique: only one pair of boots can take effect"
+		UniquePrismatic: "Unique: only one Prismatic item can take effect"
+		UniqueArenaLegendary: "Unique: only one copy of this equipment takes effect"
+		StageT0: "T0 · Pre-Hardmode"
+		StageT1: "T1 · Early Hardmode"
+		StageT2: "T2 · Mid/Late Hardmode"
+		StageT3: "T3 · Pre-Moon Lord"
+		StageT4: "T4 · Post-Moon Lord"
+		StatAd: "+{0} Attack Damage"
+		StatAp: "+{0} Ability Power"
+		StatAttackSpeed: "+{0}% Attack Speed"
+		StatAttackSpeedMagic: "+{0}% Attack Speed (magic)"
+		StatCritChance: "+{0}% Critical Strike Chance"
+		StatCritDamage: "+{0}% Critical Strike Damage"
+		StatMaxLife: "+{0} Max Life"
+		StatDefense: "+{0} Defense"
+		StatMana: "+{0} Max Mana"
+		StatManaRegen: "+{0} Mana Regen/sec"
+		StatMoveSpeed: "+{0}% Movement Speed"
+		StatVamp: "+{0}% Life Steal"
+		StatHealShield: "+{0}% Heal & Shield Power"
+		StatPen: "+{0}% Armor & Magic Penetration"
+		StatTenacity: "+{0}% Tenacity (shorter debuffs)"
+		StatHaste: "+{0} Ability Haste"
+		ProfileCalamity: "Calamity Profile"
+		ProfileVanilla: "Standard Profile"
+		ActiveKeyHint: "Active: press {0}"
+		FallenBack: "(Calamity Mod not found, fell back to the Standard profile)"
+		NotInstalled: "Calamity Mod not installed"
+		ArenaPrismName: "Arena Prism"
+		ArenaPrismTooltip: "The endgame crystal of the Arena. Dropped by the Moon Lord; combined with Luminite Bars and Lunar Fragments at the Ancient Manipulator to craft Prismatic equipment."
+		RecipeGroupIronLead: "Iron / Lead Bars"
+		RecipeGroupMythril: "Mythril / Orichalcum Bars"
+		RecipeGroupAnyWood: "Any Wood"
+		ConditionVanillaProfile: "Standard Profile (Calamity profile disabled)"
+		ConditionCalamityProfile: "Calamity Profile (Calamity Mod enabled)"
+		KeybindActive: "Equipment Active"
+		IgnoredWarning: "Uniqueness conflict: {0} has no effect (only one copy of an item, one pair of boots and one Prismatic item can take effect)."
+	}
+}
+
+Conditions: {
+	VanillaProfile: "Standard Profile (Calamity profile disabled)"
+	CalamityProfile: "Calamity Profile (Calamity Mod enabled)"
+}
+
+Keybinds: {
+	EquipmentActive: {
+		$parentVal: "Equipment Active"
+		DisplayName: "Equipment Active"
+	}
+}
+// END equipment-generated
+

@@ -1,0 +1,1693 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-25",
+  "source": {
+    "provider": "Riot Games Data Dragon",
+    "version": "16.24.1",
+    "baseUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/",
+    "notes": "Original game item icons are downloaded from Riot's Data Dragon CDN. Wiki pages are kept as reference/attribution links. Direct wiki image downloads returned Cloudflare 403 on 2026-12-25, so Data Dragon is used as the stable official original-art source. Current SR items use classic SR item IDs; Arena endgame items use the Arena item IDs. Doran's items follow the 2026 V26.x five-item starter set."
+  },
+  "pixel": {
+    "canvas": 32,
+    "mode": "RGB",
+    "background": "opaque",
+    "palette": 24,
+    "dither": "none",
+    "resample": "box",
+    "border": "#121018",
+    "borderWidth": 1,
+    "note": "Current final icons: Pillow deterministic 32x32 square tiles downscaled from Data Dragon 64px originals (BOX), 24-color MEDIANCUT without dithering, 1px #121018 border, opaque RGB. Restored by user preference after two ComfyUI variants (64x64 RGBA and 32x32 Terraria-style RGBA).",
+    "lastRun": "pixelize_icons.py"
+  },
+  "items": [
+    {
+      "id": "DoranBlade",
+      "en": "Doran's Blade",
+      "zh": "多兰之刃",
+      "stage": "T0",
+      "role": "Starter AD / sustain",
+      "iconId": "1055",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1055.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Doran%27s_Blade",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "7da311dfb6c8ff9e1ff2a6a5c5d125d987934c4497238f5071ee57070e2d97ed",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\DoranBlade.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 10,
+        "hp": 150,
+        "lifesteal": 2.5,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "ep": 35
+    },
+    {
+      "id": "DoranBow",
+      "en": "Doran's Bow",
+      "zh": "多兰之弓",
+      "stage": "T0",
+      "role": "Starter AS / sustain",
+      "iconId": "1086",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1086.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Doran%27s_Bow",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "071650b5f2b12e413ed26dcf81975be486c8c01dffb15cda575eb9511f647b83",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\DoranBow.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 8,
+        "attackSpeed": 15,
+        "lifesteal": 1.5,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "ep": 35
+    },
+    {
+      "id": "DoranHelm",
+      "en": "Doran's Helm",
+      "zh": "多兰之盔",
+      "stage": "T0",
+      "role": "Starter HP / defenses",
+      "iconId": "1120",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1120.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Doran%27s_Helm",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "a2c9e2ba76db245d94600377e9a37ca7a80057b2151ca79c56c2d9cff1537f31",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\DoranHelm.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 150,
+        "armor": 10,
+        "mr": 10,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "ep": 35
+    },
+    {
+      "id": "DoranRing",
+      "en": "Doran's Ring",
+      "zh": "多兰之戒",
+      "stage": "T0",
+      "role": "Starter AP / mana",
+      "iconId": "1056",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1056.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Doran%27s_Ring",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "629e69bc2312e692248c2c7b2179744209815e3232a305133d87a8b454c2331a",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\DoranRing.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 16,
+        "hp": 100,
+        "mana": 120,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "ep": 35
+    },
+    {
+      "id": "DoranShield",
+      "en": "Doran's Shield",
+      "zh": "多兰之盾",
+      "stage": "T0",
+      "role": "Starter HP / regen",
+      "iconId": "1054",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1054.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Doran%27s_Shield",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "5b08872f74337a68819a91b16d482ab5e96150f517c1169737a0c151f903b289",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\DoranShield.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 150,
+        "armor": 10,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "ep": 35
+    },
+    {
+      "id": "PhantomDancer",
+      "en": "Phantom Dancer",
+      "zh": "幻影之舞",
+      "stage": "T1",
+      "role": "Attack speed / crit / move speed",
+      "iconId": "3046",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3046.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Phantom_Dancer",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "00702d14195a1704d7ac3200ebb32263890f72d99c8896503b70c0d553d3bd1e",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\PhantomDancer.png",
+        "reviewed": true
+      },
+      "lr": {
+        "attackSpeed": 40,
+        "critChance": 15,
+        "moveSpeed": 8,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "ep": 100
+    },
+    {
+      "id": "MawOfMalmortius",
+      "en": "Maw of Malmortius",
+      "zh": "玛莫提乌斯之噬",
+      "stage": "T1",
+      "role": "AD / magic resist / low-health shield",
+      "iconId": "3156",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3156.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Maw_of_Malmortius",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "35f93c3ee9712062c28a225b2c703f56e18696064b65cd9449e6de01118d5ebf",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\MawOfMalmortius.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 60,
+        "abilityHaste": 15,
+        "mr": 40,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "RylaisCrystalScepter",
+      "en": "Rylai's Crystal Scepter",
+      "zh": "瑞莱的冰晶节杖",
+      "stage": "T1",
+      "role": "AP / health / slow",
+      "iconId": "3116",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3116.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Rylai%27s_Crystal_Scepter",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "ce25442b7f6a04e17379eabacc3aa7cd51e64e4bf8df4094832da1a819ed9c00",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\RylaisCrystalScepter.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 65,
+        "hp": 400,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "Morellonomicon",
+      "en": "Morellonomicon",
+      "zh": "莫雷洛秘典",
+      "stage": "T1",
+      "role": "AP / mana / grievous wounds",
+      "iconId": "3165",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3165.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Morellonomicon",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "28f638d7d5ecd9a0762c422090a85af4f1b7baaae2e1eb2c2c877acb2341c385",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\Morellonomicon.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 75,
+        "hp": 350,
+        "abilityHaste": 15,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "Thornmail",
+      "en": "Thornmail",
+      "zh": "荆棘之甲",
+      "stage": "T1",
+      "role": "Armor / reflect",
+      "iconId": "3075",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Thornmail",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "f9e1e96ca969ccca77129f83d90abcbdad98cf599b14c7b3ee92d440f8d82ab0",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\Thornmail.png",
+        "reviewed": true
+      },
+      "lr": {
+        "armor": 75,
+        "hp": 350,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "ep": 100
+    },
+    {
+      "id": "SpiritVisage",
+      "en": "Spirit Visage",
+      "zh": "振奋盔甲",
+      "stage": "T1",
+      "role": "HP / magic resist / heal-shield power",
+      "iconId": "3065",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3065.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Spirit_Visage",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "7f5d6e0660f71680d72e1a7615f78202fe2d47ec6dd62efb061e629977d8b22a",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\SpiritVisage.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 400,
+        "mr": 50,
+        "healShieldPower": 15,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "ep": 100
+    },
+    {
+      "id": "BlackCleaver",
+      "en": "Black Cleaver",
+      "zh": "黑色切割者",
+      "stage": "T2",
+      "role": "AD / HP / armor shred",
+      "iconId": "3071",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3071.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Black_Cleaver",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "887318aed1998e7bfb09c11b68c47f57a7cab7672ef376962025e508cc4b95ef",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\BlackCleaver.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 45,
+        "hp": 400,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "BladeOfTheRuinedKing",
+      "en": "Blade of the Ruined King",
+      "zh": "破败王者之刃",
+      "stage": "T2",
+      "role": "AD / attack speed / lifesteal / %HP",
+      "iconId": "3153",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3153.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Blade_of_the_Ruined_King",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "0d4eed9d4c22e27aa19f22d285bed968e77f7c322102eafd910d806a9ccd094a",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\BladeOfTheRuinedKing.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 40,
+        "attackSpeed": 25,
+        "lifesteal": 10,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "LiandrysTorment",
+      "en": "Liandry's Torment",
+      "zh": "兰德里的折磨",
+      "stage": "T2",
+      "role": "AP / mana / burn",
+      "iconId": "6653",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6653.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Liandry%27s_Torment",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "31356cf4933cd1fbc434e3eed97c6235983b244254bcfc22021a22133c87c0b3",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\LiandrysTorment.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 60,
+        "hp": 300,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "NashorsTooth",
+      "en": "Nashor's Tooth",
+      "zh": "纳什之牙",
+      "stage": "T2",
+      "role": "AP / attack speed / on-hit magic",
+      "iconId": "3115",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3115.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Nashor%27s_Tooth",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "3fcd9c71ac1bd3e95d29071d6aeba1bd2c7bfdc69485355954493763269879f6",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\NashorsTooth.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 80,
+        "attackSpeed": 50,
+        "abilityHaste": 15,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "IcebornGauntlet",
+      "en": "Iceborn Gauntlet",
+      "zh": "冰脉护手",
+      "stage": "T2",
+      "role": "Armor / ability haste / slow field",
+      "iconId": "6662",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6662.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Iceborn_Gauntlet",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "b948ef8e352ae81cfdbf2757078d530e8b55df390fea8d684c43e62e47a504e1",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\IcebornGauntlet.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 300,
+        "armor": 50,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "SteraksGage",
+      "en": "Sterak's Gage",
+      "zh": "斯特拉克的挑战护手",
+      "stage": "T2",
+      "role": "HP / AD / shield",
+      "iconId": "3053",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3053.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Sterak%27s_Gage",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "4ffd552726ec6636a3d667c1523a22410a4c7bcd2e77f6afdfb4e264c7eb0b17",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\SteraksGage.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 400,
+        "tenacity": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "RanduinsOmen",
+      "en": "Randuin's Omen",
+      "zh": "兰顿之兆",
+      "stage": "T2",
+      "role": "Armor / HP / crit reduction / slow",
+      "iconId": "3143",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3143.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Randuin%27s_Omen",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "7cc5ede156b81182454b00b2878f600d34caac539b00de566ce194a4b10f54fe",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\RanduinsOmen.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 350,
+        "armor": 75,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "MortalReminder",
+      "en": "Mortal Reminder",
+      "zh": "凡性的提醒",
+      "stage": "T2",
+      "role": "AD / crit / armor pen / grievous",
+      "iconId": "3033",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3033.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Mortal_Reminder",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "e1311a56ab2955a5b080a7d68c4992fd0756f1bfb14a3946977c923e6cc0de50",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\MortalReminder.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 35,
+        "critChance": 25,
+        "armorPen": 30,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "InfinityEdge",
+      "en": "Infinity Edge",
+      "zh": "无尽之刃",
+      "stage": "T3",
+      "role": "AD / crit / crit damage",
+      "iconId": "3031",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3031.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Infinity_Edge",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "6ac771edbaf493a224c44202f40d67949e12531184128947f5811a369d3e9d7f",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\InfinityEdge.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 75,
+        "critChance": 25,
+        "critDamage": 30,
+        "patch": "V16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "RabadonsDeathcap",
+      "en": "Rabadon's Deathcap",
+      "zh": "灭世者的死亡之帽",
+      "stage": "T3",
+      "role": "AP / AP multiplier",
+      "iconId": "3089",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3089.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Rabadon%27s_Deathcap",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "cfdc66b0735a7b568ce63a29b97bf6775fbe3de543e7c9287ac8593cfa4762fc",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\RabadonsDeathcap.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 130,
+        "patch": "V16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "ZhonyasHourglass",
+      "en": "Zhonya's Hourglass",
+      "zh": "中娅沙漏",
+      "stage": "T3",
+      "role": "AP / armor / stasis active",
+      "iconId": "3157",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3157.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Zhonya%27s_Hourglass",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "de87359a9e02686f674ef7636a4ecf721dbd233ea0e2ca7ec0146ae6a0b0e533",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\ZhonyasHourglass.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 105,
+        "armor": 50,
+        "patch": "V16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "GuardianAngel",
+      "en": "Guardian Angel",
+      "zh": "守护天使",
+      "stage": "T3",
+      "role": "AD / armor / revive",
+      "iconId": "3026",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3026.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Guardian_Angel",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "8c07ceec4c9788d68f2af9cfa72d2e8f3b32b426f4e1baa790654d36a3441e85",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\GuardianAngel.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 55,
+        "armor": 45,
+        "patch": "V16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "VoidStaff",
+      "en": "Void Staff",
+      "zh": "虚空之杖",
+      "stage": "T3",
+      "role": "AP / magic penetration",
+      "iconId": "3135",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3135.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Void_Staff",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "171427da7080e2d6d09b9078326d6dcfad55a82b5bf39868765a7fe673abd7dc",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\VoidStaff.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 95,
+        "magicPen": 40,
+        "patch": "V16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "TrinityForce",
+      "en": "Trinity Force",
+      "zh": "三相之力",
+      "stage": "T3",
+      "role": "AD / attack speed / HP / spellblade",
+      "iconId": "3078",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3078.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Trinity_Force",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "9edd576635d5d44cd1c55a74651660160b28e551c2ce33c9a4aa5fd312be77b5",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\TrinityForce.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 36,
+        "attackSpeed": 30,
+        "hp": 333,
+        "abilityHaste": 15,
+        "patch": "V16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "Shadowflame",
+      "en": "Shadowflame",
+      "zh": "影焰",
+      "stage": "T3",
+      "role": "AP / magic pen / execute",
+      "iconId": "4645",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4645.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Shadowflame",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "5bc113dfb7ef143c32b0f69c0bbd704d843f99a720c3a796566337946982e09b",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\Shadowflame.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 110,
+        "magicPen": 15,
+        "patch": "V16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "FrozenHeart",
+      "en": "Frozen Heart",
+      "zh": "冰霜之心",
+      "stage": "T3",
+      "role": "Armor / mana / haste / attack slow",
+      "iconId": "3110",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3110.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Frozen_Heart",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "e6a92952ed3344c44cf2f56f649085a16a070272dcec61c5416779ea7e26a559",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\FrozenHeart.png",
+        "reviewed": true
+      },
+      "lr": {
+        "armor": 75,
+        "mana": 400,
+        "abilityHaste": 20,
+        "patch": "V16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "ForceOfNature",
+      "en": "Force of Nature",
+      "zh": "自然之力",
+      "stage": "T3",
+      "role": "Magic resist / HP / move speed / stacks",
+      "iconId": "4401",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4401.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Force_of_Nature",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "9ba4758a499c53df06f425a2c82e1862afa741bbda70d707fb52bd56f7ad83e2",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\ForceOfNature.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 400,
+        "mr": 55,
+        "moveSpeed": 4,
+        "patch": "V16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "Heartsteel",
+      "en": "Heartsteel",
+      "zh": "心之钢",
+      "stage": "T4",
+      "role": "HP / stacking",
+      "iconId": "3084",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3084.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Heartsteel",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "0481567f22b1384022154952ce48273099fcccb3d905e0c92c7b27eb1f9061ba",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\Heartsteel.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 900,
+        "patch": "V16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "GargoyleStoneplate",
+      "en": "Gargoyle Stoneplate",
+      "zh": "石像鬼石板甲",
+      "stage": "T4-Prismatic",
+      "role": "Tank / active shield",
+      "iconId": "663193",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/663193.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Gargoyle_Stoneplate",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "c9cce4e7ceba37a61af589dbb44e17a20539bd1ce9dde33c1c2bb8334358f1d7",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\GargoyleStoneplate.png",
+        "reviewed": true
+      },
+      "lr": {
+        "armor": 55,
+        "mr": 55,
+        "abilityHaste": 10,
+        "moveSpeed": 8,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 150
+    },
+    {
+      "id": "Goredrinker",
+      "en": "Goredrinker",
+      "zh": "渴血战斧",
+      "stage": "T4-Prismatic",
+      "role": "Fighter / active AoE heal",
+      "iconId": "6630",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6630.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Goredrinker",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "55680f9ec6bacd481bb0c34c70ca599995ba75bf743aa1890472fd1ffd20abd9",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\Goredrinker.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 55,
+        "hp": 400,
+        "abilityHaste": 20,
+        "omnivamp": 8,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 150
+    },
+    {
+      "id": "DivineSunderer",
+      "en": "Divine Sunderer",
+      "zh": "神圣分离者",
+      "stage": "T4-Prismatic",
+      "role": "Fighter / %HP spellblade",
+      "iconId": "6632",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6632.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Divine_Sunderer",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "7b9340608bcdf252f1a2abce48a76fd2d81fb15537c26b1595832d01a9a87e7f",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\DivineSunderer.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 40,
+        "hp": 300,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 150
+    },
+    {
+      "id": "DemonicEmbrace",
+      "en": "Demonic Embrace",
+      "zh": "恶魔之拥",
+      "stage": "T4-Prismatic",
+      "role": "AP bruiser / burn",
+      "iconId": "4637",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4637.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Demonic_Embrace",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "a9ed3d7462d24e10656f7528a61879a5e7aac1bb4b9e946d903177f83bce61de",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\DemonicEmbrace.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 75,
+        "hp": 350,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 150
+    },
+    {
+      "id": "NightHarvester",
+      "en": "Night Harvester",
+      "zh": "暗夜收割者",
+      "stage": "T4-Prismatic",
+      "role": "AP burst / move speed",
+      "iconId": "4636",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4636.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Night_Harvester",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "cbd505f09e7987e53de224b3a1099aaefb7a5282a28496cb2dbb85904206de2c",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\NightHarvester.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 90,
+        "hp": 300,
+        "abilityHaste": 25,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 150
+    },
+    {
+      "id": "Everfrost",
+      "en": "Everfrost",
+      "zh": "永霜",
+      "stage": "T4-Prismatic",
+      "role": "AP control / active",
+      "iconId": "6656",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6656.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Everfrost",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "07207da668f231af895c6f2df7c4819f51fd3bff1fd774fd6b3eac371b7ac76e",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\Everfrost.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 70,
+        "hp": 250,
+        "mana": 600,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 150
+    },
+    {
+      "id": "CrownOfTheShatteredQueen",
+      "en": "Crown of the Shattered Queen",
+      "zh": "破碎王后之冕",
+      "stage": "T4-Prismatic",
+      "role": "AP / safeguard",
+      "iconId": "4644",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4644.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Crown_of_the_Shattered_Queen",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "8df97d19b09933a130a9315084dbd5662b4457fbb437636fea6f114a78333a42",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\CrownOfTheShatteredQueen.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 85,
+        "hp": 250,
+        "mana": 600,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 150
+    },
+    {
+      "id": "Galeforce",
+      "en": "Galeforce",
+      "zh": "狂风之力",
+      "stage": "T4-Prismatic",
+      "role": "AD / active dash + missiles",
+      "iconId": "6671",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6671.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Galeforce",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "8b2afbf8f63b0a65a2952317a92edd8bf50e8245981ee6f495fa11698080c764",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\Galeforce.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ad": 50,
+        "attackSpeed": 15,
+        "critChance": 20,
+        "moveSpeed": 7,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 150
+    },
+    {
+      "id": "WarmogsArmor",
+      "en": "Warmog's Armor",
+      "zh": "狂徒铠甲",
+      "stage": "T4-Prismatic",
+      "role": "Tank / massive HP + regen",
+      "iconId": "773083",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/773083.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Warmog%27s_Armor",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "d22af385256ca534aea3d64d7ada4e09f8a29ea0db9220bd088cb69852260d57",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\WarmogsArmor.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 920,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 150
+    },
+    {
+      "id": "BlackHoleGauntlet",
+      "en": "Black Hole Gauntlet",
+      "zh": "黑洞护手",
+      "stage": "T4-Prismatic",
+      "role": "Tank / active black hole",
+      "iconId": "447122",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447122.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Black_Hole_Gauntlet",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "6cd719d0391e4fafed086488d5fa7e46a2abe2e42207bf36b7d159295e8b8e1b",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\BlackHoleGauntlet.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 900,
+        "abilityHaste": 25,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 150
+    },
+    {
+      "id": "AnathemaChains",
+      "en": "Anathema's Chains",
+      "zh": "厌恨锁链",
+      "stage": "T4-ArenaLegendary",
+      "role": "Boss mark / tank",
+      "iconId": "8001",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/8001.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Anathema%27s_Chains",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "c4416433bacc4a0c865d42e3c976f5fad91ad4a419705a88e991221dd5c7f2f4",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\AnathemaChains.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 650,
+        "abilityHaste": 20,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "AtmasReckoning",
+      "en": "Atma's Reckoning",
+      "zh": "阿塔玛的清算",
+      "stage": "T4-ArenaLegendary",
+      "role": "Crit tank",
+      "iconId": "3039",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3039.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Atma%27s_Reckoning",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "16f07e18fbec802ebc65a0e3a9cfb93a27a95478bb02c0ae5f2775ddef652d94",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\AtmasReckoning.png",
+        "reviewed": true
+      },
+      "lr": {
+        "hp": 700,
+        "critChance": 20,
+        "abilityHaste": 10,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 100
+    },
+    {
+      "id": "BerserkersGreaves",
+      "en": "Berserker's Greaves",
+      "zh": "狂战士胫甲",
+      "stage": "Boots",
+      "role": "Attack speed / move speed",
+      "iconId": "3006",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3006.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Berserker%27s_Greaves",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "f6bd30232e721fe9642a06bc8e20a97004df570c3b5545dc4cb555ba932f3701",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\BerserkersGreaves.png",
+        "reviewed": true
+      },
+      "lr": {
+        "attackSpeed": 30,
+        "moveSpeed": 45,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 60
+    },
+    {
+      "id": "IonianBootsOfLucidity",
+      "en": "Ionian Boots of Lucidity",
+      "zh": "明朗之靴",
+      "stage": "Boots",
+      "role": "Ability haste / move speed",
+      "iconId": "3158",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3158.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Ionian_Boots_of_Lucidity",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "eb729a4ba95049d02477b5b7d4ea7db0b9694731ce49b169ab4792315be776eb",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\IonianBootsOfLucidity.png",
+        "reviewed": true
+      },
+      "lr": {
+        "abilityHaste": 10,
+        "moveSpeed": 45,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 60
+    },
+    {
+      "id": "SorcerersShoes",
+      "en": "Sorcerer's Shoes",
+      "zh": "法师之靴",
+      "stage": "Boots",
+      "role": "AP / magic pen / move speed",
+      "iconId": "3020",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3020.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Sorcerer%27s_Shoes",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "cf0b9f3b9c8546696e1b71bacd0a24d87d00d4cf44d17c06b919e46bf5762ad6",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\SorcerersShoes.png",
+        "reviewed": true
+      },
+      "lr": {
+        "ap": 15,
+        "magicPen": 12,
+        "moveSpeed": 45,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "ep": 60
+    },
+    {
+      "id": "PlatedSteelcaps",
+      "en": "Plated Steelcaps",
+      "zh": "铁板靴",
+      "stage": "Boots",
+      "role": "Armor / attack damage reduction / move speed",
+      "iconId": "3047",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Plated_Steelcaps",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "35c019be71790fa8c602a8d09e08306fd8e140e0dd80f7464b5c3ee812828643",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\PlatedSteelcaps.png",
+        "reviewed": true
+      },
+      "lr": {
+        "armor": 25,
+        "moveSpeed": 45,
+        "patch": "V26.x",
+        "source": "estimate"
+      },
+      "ep": 60
+    },
+    {
+      "id": "MercurysTreads",
+      "en": "Mercury's Treads",
+      "zh": "水银之靴",
+      "stage": "Boots",
+      "role": "Magic resist / tenacity / move speed",
+      "iconId": "3111",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3111.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Mercury%27s_Treads",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "ac254b32c20e447b1376911ed4c7cd193b792ea8869f92f04c55d616dfd0e234",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\MercurysTreads.png",
+        "reviewed": true
+      },
+      "lr": {
+        "mr": 20,
+        "moveSpeed": 45,
+        "tenacity": 30,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 60
+    },
+    {
+      "id": "BootsOfSwiftness",
+      "en": "Boots of Swiftness",
+      "zh": "轻灵之靴",
+      "stage": "Boots",
+      "role": "Move speed / slow resist",
+      "iconId": "3009",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3009.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Boots_of_Swiftness",
+      "iconStatus": "pillow-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "Pillow 32x32 square downscale (BOX, 24-color MEDIANCUT, 1px #121018 border)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGB",
+        "colors": 25,
+        "palette": 24,
+        "border": "#121018",
+        "resample": "box",
+        "dither": "none",
+        "sha256": "880f1888fb34677534acecb73ed71d2cddc5eaf161e06b72cbff2b97d0f8f879",
+        "rawSource": "D:\\Git\\LeagueOfLegendThings\\tools\\equipment\\cache\\raw\\BootsOfSwiftness.png",
+        "reviewed": true
+      },
+      "lr": {
+        "moveSpeed": 55,
+        "tenacity": 25,
+        "patch": "V16.24.1",
+        "source": "Data Dragon 16.24.1"
+      },
+      "ep": 60
+    }
+  ],
+  "archive": {
+    "comfy64": "tools/equipment/legacy_comfy64/ (earlier 64x64 RGBA ComfyUI version; archived)",
+    "comfy32": "tools/equipment/legacy_comfy32/ (earlier 32x32 Terraria-style ComfyUI version; archived)"
+  }
+}

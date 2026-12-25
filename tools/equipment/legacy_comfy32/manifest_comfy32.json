@@ -1,0 +1,1419 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-25",
+  "source": {
+    "provider": "Riot Games Data Dragon",
+    "version": "16.24.1",
+    "baseUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/",
+    "notes": "Original game item icons are downloaded from Riot's Data Dragon CDN. Wiki pages are kept as reference/attribution links. Direct wiki image downloads returned Cloudflare 403 on 2026-12-25, so Data Dragon is used as the stable official original-art source. Current SR items use classic SR item IDs; Arena endgame items use the Arena item IDs. Doran's items follow the 2026 V26.x five-item starter set."
+  },
+  "pixel": {
+    "canvas": 32,
+    "mode": "RGBA",
+    "background": "transparent",
+    "alphaMode": "0/255",
+    "contentMax": 28,
+    "palette": 14,
+    "outline": "#18161E",
+    "outlineWidth": 1,
+    "resample": "nearest",
+    "styleReference": "https://terraria.wiki.gg/wiki/Accessories (vanilla Terraria accessory inventory sprite style; 20 reference sprites in D:/AI/pixelgen/outputs/terraria_style_refs)",
+    "note": "Current final icons are 32x32 RGBA transparent Terraria-style pixel sprites generated with ComfyUI and postprocessed (nearest downscale to 28px content, 14-color content palette, 1px dark outline). The earlier 64x64 ComfyUI version is archived in tools/equipment/legacy_comfy64/; the initial Pillow 32x32 square icons are in tools/equipment/legacy_pillow/."
+  },
+  "items": [
+    {
+      "id": "DoranBlade",
+      "en": "Doran's Blade",
+      "zh": "多兰之刃",
+      "stage": "T0",
+      "role": "Starter AD / sustain",
+      "iconId": "1055",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1055.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Doran%27s_Blade",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\DoranBlade_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_DoranBlade_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "DoranBow",
+      "en": "Doran's Bow",
+      "zh": "多兰之弓",
+      "stage": "T0",
+      "role": "Starter AS / sustain",
+      "iconId": "1086",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1086.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Doran%27s_Bow",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\DoranBow_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_DoranBow_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "DoranHelm",
+      "en": "Doran's Helm",
+      "zh": "多兰之盔",
+      "stage": "T0",
+      "role": "Starter HP / defenses",
+      "iconId": "1120",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1120.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Doran%27s_Helm",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\DoranHelm_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_DoranHelm_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "DoranRing",
+      "en": "Doran's Ring",
+      "zh": "多兰之戒",
+      "stage": "T0",
+      "role": "Starter AP / mana",
+      "iconId": "1056",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1056.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Doran%27s_Ring",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 42,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\DoranRing_s42.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_DoranRing_s42_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "DoranShield",
+      "en": "Doran's Shield",
+      "zh": "多兰之盾",
+      "stage": "T0",
+      "role": "Starter HP / regen",
+      "iconId": "1054",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1054.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Doran%27s_Shield",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 14,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 42,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\DoranShield_s42.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_DoranShield_s42_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "PhantomDancer",
+      "en": "Phantom Dancer",
+      "zh": "幻影之舞",
+      "stage": "T1",
+      "role": "Attack speed / crit / move speed",
+      "iconId": "3046",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3046.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Phantom_Dancer",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\PhantomDancer_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_PhantomDancer_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "MawOfMalmortius",
+      "en": "Maw of Malmortius",
+      "zh": "玛莫提乌斯之噬",
+      "stage": "T1",
+      "role": "AD / magic resist / low-health shield",
+      "iconId": "3156",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3156.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Maw_of_Malmortius",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 14,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\MawOfMalmortius_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_MawOfMalmortius_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "RylaisCrystalScepter",
+      "en": "Rylai's Crystal Scepter",
+      "zh": "瑞莱的冰晶节杖",
+      "stage": "T1",
+      "role": "AP / health / slow",
+      "iconId": "3116",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3116.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Rylai%27s_Crystal_Scepter",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\RylaisCrystalScepter_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_RylaisCrystalScepter_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "Morellonomicon",
+      "en": "Morellonomicon",
+      "zh": "莫雷洛秘典",
+      "stage": "T1",
+      "role": "AP / mana / grievous wounds",
+      "iconId": "3165",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3165.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Morellonomicon",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\Morellonomicon_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_Morellonomicon_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "Thornmail",
+      "en": "Thornmail",
+      "zh": "荆棘之甲",
+      "stage": "T1",
+      "role": "Armor / reflect",
+      "iconId": "3075",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Thornmail",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "comfyPrompt": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE spiked heavy armor chestplate in dark steel and silver, with bright crimson-red cloth accents and sharp silver spikes. Keep the dark steel and crimson-red palette, clearly visible and not brown. Simplify into bold chunky pixel clusters; pure solid white background, no scenery, no square frame. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No excessive glow or bloom, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 1234,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\Thornmail_s1234.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_Thornmail_s1234_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "SpiritVisage",
+      "en": "Spirit Visage",
+      "zh": "振奋盔甲",
+      "stage": "T1",
+      "role": "HP / magic resist / heal-shield power",
+      "iconId": "3065",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3065.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Spirit_Visage",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\SpiritVisage_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_SpiritVisage_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "BlackCleaver",
+      "en": "Black Cleaver",
+      "zh": "黑色切割者",
+      "stage": "T2",
+      "role": "AD / HP / armor shred",
+      "iconId": "3071",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3071.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Black_Cleaver",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "comfyPrompt": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE double-bladed battle axe: one broad dark steel blade and one bright silver-blue blade, a dark red-brown shaft, crimson accents. Keep the asymmetrical double-axe silhouette and bright steel highlights; make it clearly visible and colorful, not a black silhouette. Simplify into bold chunky pixel clusters; pure solid white background, no scenery, no square frame. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No excessive glow or bloom, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 1234,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\BlackCleaver_s1234.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_BlackCleaver_s1234_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "BladeOfTheRuinedKing",
+      "en": "Blade of the Ruined King",
+      "zh": "破败王者之刃",
+      "stage": "T2",
+      "role": "AD / attack speed / lifesteal / %HP",
+      "iconId": "3153",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3153.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Blade_of_the_Ruined_King",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "comfyPrompt": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE spectral sword: a long silver-teal blade with bright cyan-teal edge and runes, a wide silver crossguard, dark navy hilt. Keep the ghostly cyan-green sword silhouette and bright cyan highlights; make it bright and readable, not dark or black. Simplify into bold chunky pixel clusters; pure solid white background, no scenery, no square frame. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No excessive glow or bloom, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 1234,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\BladeOfTheRuinedKing_s1234.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_BladeOfTheRuinedKing_s1234_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "LiandrysTorment",
+      "en": "Liandry's Torment",
+      "zh": "兰德里的折磨",
+      "stage": "T2",
+      "role": "AP / mana / burn",
+      "iconId": "6653",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6653.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Liandry%27s_Torment",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\LiandrysTorment_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_LiandrysTorment_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "NashorsTooth",
+      "en": "Nashor's Tooth",
+      "zh": "纳什之牙",
+      "stage": "T2",
+      "role": "AP / attack speed / on-hit magic",
+      "iconId": "3115",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3115.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Nashor%27s_Tooth",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\NashorsTooth_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_NashorsTooth_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "IcebornGauntlet",
+      "en": "Iceborn Gauntlet",
+      "zh": "冰脉护手",
+      "stage": "T2",
+      "role": "Armor / ability haste / slow field",
+      "iconId": "6662",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6662.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Iceborn_Gauntlet",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\IcebornGauntlet_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_IcebornGauntlet_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "SteraksGage",
+      "en": "Sterak's Gage",
+      "zh": "斯特拉克的挑战护手",
+      "stage": "T2",
+      "role": "HP / AD / shield",
+      "iconId": "3053",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3053.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Sterak%27s_Gage",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "comfyPrompt": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE huge clawed gauntlet in crimson red and dark iron, with bright silver claw tips and fiery orange-red accents. Keep the red clawed gauntlet silhouette and red-gold colors. Simplify into bold chunky pixel clusters; pure solid white background, no scenery, no square frame. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No excessive glow or bloom, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 7,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\SteraksGage_s7.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_SteraksGage_s7_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "RanduinsOmen",
+      "en": "Randuin's Omen",
+      "zh": "兰顿之兆",
+      "stage": "T2",
+      "role": "Armor / HP / crit reduction / slow",
+      "iconId": "3143",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3143.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Randuin%27s_Omen",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 42,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\RanduinsOmen_s42.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_RanduinsOmen_s42_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "MortalReminder",
+      "en": "Mortal Reminder",
+      "zh": "凡性的提醒",
+      "stage": "T2",
+      "role": "AD / crit / armor pen / grievous",
+      "iconId": "3033",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3033.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Mortal_Reminder",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\MortalReminder_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_MortalReminder_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "InfinityEdge",
+      "en": "Infinity Edge",
+      "zh": "无尽之刃",
+      "stage": "T3",
+      "role": "AD / crit / crit damage",
+      "iconId": "3031",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3031.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Infinity_Edge",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 14,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\InfinityEdge_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_InfinityEdge_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "RabadonsDeathcap",
+      "en": "Rabadon's Deathcap",
+      "zh": "灭世者的死亡之帽",
+      "stage": "T3",
+      "role": "AP / AP multiplier",
+      "iconId": "3089",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3089.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Rabadon%27s_Deathcap",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 14,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\RabadonsDeathcap_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_RabadonsDeathcap_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "ZhonyasHourglass",
+      "en": "Zhonya's Hourglass",
+      "zh": "中娅沙漏",
+      "stage": "T3",
+      "role": "AP / armor / stasis active",
+      "iconId": "3157",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3157.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Zhonya%27s_Hourglass",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 42,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\ZhonyasHourglass_s42.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_ZhonyasHourglass_s42_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "GuardianAngel",
+      "en": "Guardian Angel",
+      "zh": "守护天使",
+      "stage": "T3",
+      "role": "AD / armor / revive",
+      "iconId": "3026",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3026.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Guardian_Angel",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\GuardianAngel_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_GuardianAngel_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "VoidStaff",
+      "en": "Void Staff",
+      "zh": "虚空之杖",
+      "stage": "T3",
+      "role": "AP / magic penetration",
+      "iconId": "3135",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3135.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Void_Staff",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\VoidStaff_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_VoidStaff_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "TrinityForce",
+      "en": "Trinity Force",
+      "zh": "三相之力",
+      "stage": "T3",
+      "role": "AD / attack speed / HP / spellblade",
+      "iconId": "3078",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3078.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Trinity_Force",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "comfyPrompt": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE compact emblem made of THREE matching curved silver-blue blades arranged symmetrically in a triangular formation, with a bright golden-yellow triangular frame around them. Keep the reference composition: three blades, golden triangle emblem, silver-blue steel and golden frame; do NOT draw a bow, trident, one single sword, a butterfly, or a bird. Simplify into bold chunky pixel clusters; no background scenery, no square frame, pure solid white background. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No glow, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 14,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 42,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\TrinityForce_s42.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_TrinityForce_s42_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "Shadowflame",
+      "en": "Shadowflame",
+      "zh": "影焰",
+      "stage": "T3",
+      "role": "AP / magic pen / execute",
+      "iconId": "4645",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4645.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Shadowflame",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\Shadowflame_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_Shadowflame_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "FrozenHeart",
+      "en": "Frozen Heart",
+      "zh": "冰霜之心",
+      "stage": "T3",
+      "role": "Armor / mana / haste / attack slow",
+      "iconId": "3110",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3110.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Frozen_Heart",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 14,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\FrozenHeart_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_FrozenHeart_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "ForceOfNature",
+      "en": "Force of Nature",
+      "zh": "自然之力",
+      "stage": "T3",
+      "role": "Magic resist / HP / move speed / stacks",
+      "iconId": "4401",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4401.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Force_of_Nature",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\ForceOfNature_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_ForceOfNature_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "Heartsteel",
+      "en": "Heartsteel",
+      "zh": "心之钢",
+      "stage": "T4",
+      "role": "HP / stacking",
+      "iconId": "3084",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3084.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Heartsteel",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\Heartsteel_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_Heartsteel_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "GargoyleStoneplate",
+      "en": "Gargoyle Stoneplate",
+      "zh": "石像鬼石板甲",
+      "stage": "T4-Prismatic",
+      "role": "Tank / active shield",
+      "iconId": "663193",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/663193.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Gargoyle_Stoneplate",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\GargoyleStoneplate_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_GargoyleStoneplate_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "Goredrinker",
+      "en": "Goredrinker",
+      "zh": "渴血战斧",
+      "stage": "T4-Prismatic",
+      "role": "Fighter / active AoE heal",
+      "iconId": "6630",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6630.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Goredrinker",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "comfyPrompt": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE heavy jagged cleaver-axe: a large rectangular steel-blue blade with bright silver edges, warm orange-red accents and a heavy dark chain wrapped around the handle. Keep the chain-wrapped silhouette and steel/orange colors; make the blade clearly readable, not all black. Simplify into bold chunky pixel clusters; pure solid white background, no scenery, no square frame. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No excessive glow or bloom, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 7,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\Goredrinker_s7.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_Goredrinker_s7_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "DivineSunderer",
+      "en": "Divine Sunderer",
+      "zh": "神圣分离者",
+      "stage": "T4-Prismatic",
+      "role": "Fighter / %HP spellblade",
+      "iconId": "6632",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6632.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Divine_Sunderer",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\DivineSunderer_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_DivineSunderer_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "DemonicEmbrace",
+      "en": "Demonic Embrace",
+      "zh": "恶魔之拥",
+      "stage": "T4-Prismatic",
+      "role": "AP bruiser / burn",
+      "iconId": "4637",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4637.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Demonic_Embrace",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\DemonicEmbrace_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_DemonicEmbrace_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "NightHarvester",
+      "en": "Night Harvester",
+      "zh": "暗夜收割者",
+      "stage": "T4-Prismatic",
+      "role": "AP burst / move speed",
+      "iconId": "4636",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4636.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Night_Harvester",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\NightHarvester_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_NightHarvester_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "Everfrost",
+      "en": "Everfrost",
+      "zh": "永霜",
+      "stage": "T4-Prismatic",
+      "role": "AP control / active",
+      "iconId": "6656",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6656.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Everfrost",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\Everfrost_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_Everfrost_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "CrownOfTheShatteredQueen",
+      "en": "Crown of the Shattered Queen",
+      "zh": "破碎王后之冕",
+      "stage": "T4-Prismatic",
+      "role": "AP / safeguard",
+      "iconId": "4644",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4644.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Crown_of_the_Shattered_Queen",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\CrownOfTheShatteredQueen_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_CrownOfTheShatteredQueen_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "Galeforce",
+      "en": "Galeforce",
+      "zh": "狂风之力",
+      "stage": "T4-Prismatic",
+      "role": "AD / active dash + missiles",
+      "iconId": "6671",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6671.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Galeforce",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "comfyPrompt": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE sleek silver-white curved marksman energy blade with a bright cyan-teal edge, swept-back silver fins and a small dark navy handle. Keep the reference silhouette, silver-white steel and cyan edge; do NOT draw a bird, bird head, feather, or a green plant. Simplify into bold chunky pixel clusters; no background scenery, no square frame, pure solid white background. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No glow, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\Galeforce_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_Galeforce_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "WarmogsArmor",
+      "en": "Warmog's Armor",
+      "zh": "狂徒铠甲",
+      "stage": "T4-Prismatic",
+      "role": "Tank / massive HP + regen",
+      "iconId": "773083",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/773083.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Warmog%27s_Armor",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "comfyPrompt": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE ornate heavy armor chestplate in emerald green and antique gold/bronze, with bright green trim and swirling bronze scrollwork on the chest. Keep the green-gold palette, not plain brown. Simplify into bold chunky pixel clusters; pure solid white background, no scenery, no square frame. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No excessive glow or bloom, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 7,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\WarmogsArmor_s7.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_WarmogsArmor_s7_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "BlackHoleGauntlet",
+      "en": "Black Hole Gauntlet",
+      "zh": "黑洞护手",
+      "stage": "T4-Prismatic",
+      "role": "Tank / active black hole",
+      "iconId": "447122",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/447122.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Black_Hole_Gauntlet",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "comfyPrompt": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE armored gauntlet facing forward, deep violet-purple metal with a bright magenta eye in the palm and silver-blue claw edges, cosmic purple accents. Keep the bright purple and magenta colors, not all black. Simplify into bold chunky pixel clusters; pure solid white background, no scenery, no square frame. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No excessive glow or bloom, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 1234,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\BlackHoleGauntlet_s1234.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_BlackHoleGauntlet_s1234_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "AnathemaChains",
+      "en": "Anathema's Chains",
+      "zh": "厌恨锁链",
+      "stage": "T4-ArenaLegendary",
+      "role": "Boss mark / tank",
+      "iconId": "8001",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/8001.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Anathema%27s_Chains",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 42,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\AnathemaChains_s42.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_AnathemaChains_s42_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "AtmasReckoning",
+      "en": "Atma's Reckoning",
+      "zh": "阿塔玛的清算",
+      "stage": "T4-ArenaLegendary",
+      "role": "Crit tank",
+      "iconId": "3039",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3039.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Atma%27s_Reckoning",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "comfyPrompt": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE spiked battle gauntlet in silver and crimson red, with bright orange-yellow fiery accents and a few dark chains around it. Keep the crimson and silver spiked gauntlet shape and warm fire colors, not a dark blob. Simplify into bold chunky pixel clusters; pure solid white background, no scenery, no square frame. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No excessive glow or bloom, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 7,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\AtmasReckoning_s7.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_AtmasReckoning_s7_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "BerserkersGreaves",
+      "en": "Berserker's Greaves",
+      "zh": "狂战士胫甲",
+      "stage": "Boots",
+      "role": "Attack speed / move speed",
+      "iconId": "3006",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3006.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Berserker%27s_Greaves",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\BerserkersGreaves_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_BerserkersGreaves_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "IonianBootsOfLucidity",
+      "en": "Ionian Boots of Lucidity",
+      "zh": "明朗之靴",
+      "stage": "Boots",
+      "role": "Ability haste / move speed",
+      "iconId": "3158",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3158.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Ionian_Boots_of_Lucidity",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\IonianBootsOfLucidity_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_IonianBootsOfLucidity_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "SorcerersShoes",
+      "en": "Sorcerer's Shoes",
+      "zh": "法师之靴",
+      "stage": "Boots",
+      "role": "AP / magic pen / move speed",
+      "iconId": "3020",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3020.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Sorcerer%27s_Shoes",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\SorcerersShoes_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_SorcerersShoes_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "PlatedSteelcaps",
+      "en": "Plated Steelcaps",
+      "zh": "铁板靴",
+      "stage": "Boots",
+      "role": "Armor / attack damage reduction / move speed",
+      "iconId": "3047",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Plated_Steelcaps",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 42,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\PlatedSteelcaps_s42.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_PlatedSteelcaps_s42_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "MercurysTreads",
+      "en": "Mercury's Treads",
+      "zh": "水银之靴",
+      "stage": "Boots",
+      "role": "Magic resist / tenacity / move speed",
+      "iconId": "3111",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3111.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Mercury%27s_Treads",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 2026,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\MercurysTreads_s2026.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_MercurysTreads_s2026_00001_.png",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "BootsOfSwiftness",
+      "en": "Boots of Swiftness",
+      "zh": "轻灵之靴",
+      "stage": "Boots",
+      "role": "Move speed / slow resist",
+      "iconId": "3009",
+      "iconSource": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3009.png",
+      "wikiPage": "https://wiki.leagueoflegends.com/en-us/Boots_of_Swiftness",
+      "iconStatus": "comfy32-checked",
+      "zhStatus": "reference; verify against CN client",
+      "iconGenerator": "ComfyUI FLUX.2 Klein 4B + pixel-art LoRA (edit; Terraria 32x32 style prompt)",
+      "pixelInfo": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alphaMode": "0/255",
+        "colors": 15,
+        "contentMax": 28,
+        "contentPalette": 14,
+        "outline": "#18161E",
+        "seed": 42,
+        "source": "D:\\AI\\pixelgen\\processed\\equipment_32\\BootsOfSwiftness_s42.png",
+        "generatedFromRaw": "D:\\AI\\pixelgen\\outputs\\equipment_32\\eq32_BootsOfSwiftness_s42_00001_.png",
+        "reviewed": true
+      }
+    }
+  ],
+  "comfy": {
+    "comfyRoot": "D:\\AI\\ComfyUI\\ComfyUI_windows_portable",
+    "api": "http://127.0.0.1:8188",
+    "runner": "D:\\AI\\pixelgen\\scripts\\pixelgen_run.py",
+    "model": "flux-2-klein-4b-fp8.safetensors + qwen_3_4b_fp4_flux2.safetensors + flux2-vae.safetensors",
+    "lora": "pixel-art-lora.safetensors (strength 1.0)",
+    "mode": "edit (reference image) / 512x512 / steps 4 / CFG 1.0 / euler",
+    "styleReference": "Terraria vanilla accessory icons from https://terraria.wiki.gg/wiki/Accessories (20 sprites downloaded for reference; also composed into ComfyUI input eq_terraria_style_ref.png for style-ref experiments)",
+    "seeds": [
+      2026,
+      42,
+      7,
+      1234,
+      2027
+    ],
+    "selectionFile": "comfy_selection.json",
+    "generationDir": "D:\\AI\\pixelgen\\outputs\\equipment_32",
+    "processedDir": "D:\\AI\\pixelgen\\processed\\equipment_32",
+    "promptTemplate": "Terraria vanilla accessory item icon in low-resolution pixel art style, 32x32 sprite. Based on the reference image, draw ONE compact isolated {en} as a small inventory icon on a pure solid white background; no background scenery, no square frame. Keep its iconic colors and recognizable defining feature, but simplify into bold chunky pixel clusters. Thick 1-2 pixel near-black outline, flat cel-shaded colors, minimal inner detail, about 12-16 colors, strong readable silhouette at 32x32, slight top-left light, classic Terraria accessory inventory sprite style like Anklet of the Wind, Hermes Boots, Ankh Shield and Cloud in a Bottle. No glow, no sparkles, no particles, no gradients, no anti-aliasing, no blur, no text, no watermark.",
+    "note": "Base candidates use seeds 2026 and 42 with the generic Terraria 32x32 style prompt. Items with comfyPrompt use item-specific wording; selected seeds are in comfy_selection.json."
+  }
+}

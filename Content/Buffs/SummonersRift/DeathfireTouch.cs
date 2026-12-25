@@ -18,7 +18,7 @@ namespace LeagueOfLegendThings.Content.Buffs.SummonersRift
     {
         private const int BurnDuration = 3 * 60;
         private const float BaseDmgPerSec = 120f;
-        private const float ClassBonusScaling = 0.80f; // 最高职业加成系数
+        private const float ClassBonusScaling = 0.80f; // 手持武器对应加成系数
         private const float EnhanceMultiplier = 1.75f;
         private const int EnhanceThreshold = 3 * 60;
 
@@ -81,7 +81,7 @@ namespace LeagueOfLegendThings.Content.Buffs.SummonersRift
                 // 每秒跳一次伤害（每 60 帧），首帧不跳
                 if (_burnTimer[idx] % 60 == 0 && _burnTimer[idx] < BurnDuration - 1)
                 {
-                    float classBonus = RuneDamageHelper.GetHighestClassBonus(Player);
+                    float classBonus = RuneDamageHelper.GetHeldWeaponBonus(Player);
                     float dmg = BaseDmgPerSec + (BaseDmgPerSec * classBonus * ClassBonusScaling);
 
                     // 连续灼烧 3 秒后强化

@@ -85,7 +85,7 @@ namespace LeagueOfLegendThings.Content.Buffs.SummonersRift
             {
                 int denom = Player.statLifeMax2 + Player.statManaMax2;
                 float scale = denom > 0 ? (accumulatedDamage * 0.45f) * (denom / 700f) : 0f;
-                float classBonus = RuneDamageHelper.GetHighestClassBonus(Player);
+                float classBonus = RuneDamageHelper.GetHeldWeaponBonus(Player);
                 int weaponDmg = RuneDamageHelper.GetHeldWeaponDamage(Player);
                 int bonusDamage = Math.Max(1, (int)MathF.Round((100f + scale) * (1f + classBonus) + weaponDmg));
 

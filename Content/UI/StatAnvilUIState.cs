@@ -1,5 +1,5 @@
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -11,6 +11,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using LeagueOfLegendThings.Content.Buffs.Mayhem;
+using LeagueOfLegendThings.Content.Config;
 
 namespace LeagueOfLegendThings.Content.UI
 {
@@ -25,6 +26,10 @@ namespace LeagueOfLegendThings.Content.UI
         private bool _shardholderWarning;
         private int _warningCard = -1;
         private int _openCooldown; // 打开后短暂禁用点击，防止误触
+        private float _uiScale = 1f;
+        private int _appliedScalePercent = -1;
+        private int _appliedScreenWidth = -1;
+        private int _appliedScreenHeight = -1;
 
         public bool IsVisible { get; private set; }
         public bool SelectionMade { get; set; }
@@ -77,6 +82,15 @@ namespace LeagueOfLegendThings.Content.UI
         {
             base.Update(gameTime);
             if (_openCooldown > 0) _openCooldown--;
+
+            if (!IsVisible) return;
+            // 配置或屏幕尺寸变化时实时重排，使缩放设置即时生效
+            if (GetConfiguredScalePercent() != _appliedScalePercent
+                || Main.screenWidth != _appliedScreenWidth
+                || Main.screenHeight != _appliedScreenHeight)
+            {
+                LayoutAll();
+            }
         }
 
         public void Close()
@@ -88,47 +102,86 @@ namespace LeagueOfLegendThings.Content.UI
             foreach (var c in _cards) c?.Remove();
         }
 
-        // ============ 布局（每次 Open 执行，响应窗口大小变化）============
+        // ============ 布局（打开时及配置/分辨率变化时执行）============
+
+        private static int GetConfiguredScalePercent()
+        {
+            var config = ModContent.GetInstance<RuneConfig>();
+            return Math.Clamp(config.StatAnvilUIScale, RuneConfig.StatAnvilUIScaleMin, RuneConfig.StatAnvilUIScaleMax);
+        }
 
         private void LayoutAll()
         {
             float sw = Main.screenWidth;
             float sh = Main.screenHeight;
+            int scalePercent = GetConfiguredScalePercent();
+            float s = scalePercent / 100f;
+            _uiScale = s;
+            _appliedScalePercent = scalePercent;
+            _appliedScreenWidth = Main.screenWidth;
+            _appliedScreenHeight = Main.screenHeight;
+
+            if (_backdrop != null)
+            {
+                _backdrop.Width.Set(sw, 0f);
+                _backdrop.Height.Set(sh, 0f);
+            }
 
             // --- 标题栏 ---
             if (_header == null)
             {
                 _header = new UIPanel();
-                _header.SetPadding(10);
                 _header.BackgroundColor = new Color(18, 18, 32) * 0.93f;
                 _header.BorderColor = new Color(180, 160, 80);
-
-                _title = new UIText(Language.GetTextValue("Mods.LeagueOfLegendThings.UI.StatAnvil.Title", "Stat Bonus - Choose a Shard"), 1.15f);
-                _title.HAlign = 0.5f; _title.VAlign = 0.3f;
-                _header.Append(_title);
-
-                var tierLabel = new UIText("", 0.8f);
-                tierLabel.HAlign = 0.5f; tierLabel.VAlign = 0.85f;
-                _header.Append(tierLabel);
             }
+            _header.RemoveAllChildren();
+            _header.SetPadding(Math.Max(2, (int)Math.Round(10f * s)));
 
-            _header.Width.Set(480, 0f);
-            _header.Height.Set(56, 0f);
-            _header.Left.Set((sw - 480) / 2f, 0f);
-            _header.Top.Set(18, 0f);
+            _title = new UIText(Language.GetTextValue("Mods.LeagueOfLegendThings.UI.StatAnvil.Title", "Stat Bonus - Choose a Shard"), 1.15f * s);
+            _title.HAlign = 0.5f; _title.VAlign = 0.3f;
+            _header.Append(_title);
 
-            // 更新层级标签
-            var tl = (UIText)_header.Children.ElementAtOrDefault(1);
-            if (tl != null) { tl.TextColor = TierColor(_tier); tl.SetText(TierLabel(_tier)); }
+            var tierLabel = new UIText(TierLabel(_tier), 0.8f * s);
+            tierLabel.HAlign = 0.5f; tierLabel.VAlign = 0.85f;
+            tierLabel.TextColor = TierColor(_tier);
+            _header.Append(tierLabel);
+
+            // --- 整体几何（以 100% 时的布局为基准按 s 缩放）---
+            float headerW = Math.Min(480f * s, Math.Max(1f, sw - 16f));
+            float headerH = 56f * s;
+            float baseGap = Math.Max(0f, sh * 0.14f - (18f + 56f));
+            float gap = baseGap * s;
+            float cardW = sw / 3f * CARD_RATIO * s;   // 列宽的 66% × 缩放
+            float cardH = sh * CARD_RATIO * s;        // 高度也按比例 × 缩放
+
+            // 围绕 100% 时整组 UI 的垂直中心缩放；放大时若超出屏幕，先压缩标题与卡片间距，再压缩卡片高度
+            float baseGroupCenterY = (18f + sh * (0.14f + CARD_RATIO)) / 2f;
+            float groupH = headerH + gap + cardH;
+            float headerTop = baseGroupCenterY - groupH * 0.5f;
+            const float minMargin = 8f;
+            if (headerTop < minMargin) headerTop = minMargin;
+
+            float overflow = headerTop + groupH - (sh - minMargin);
+            if (overflow > 0f)
+            {
+                float trimmedGap = Math.Min(gap, overflow);
+                gap -= trimmedGap;
+                overflow -= trimmedGap;
+            }
+            if (overflow > 0f)
+                cardH = Math.Max(1f, cardH - overflow);
+
+            _header.Width.Set(headerW, 0f);
+            _header.Height.Set(headerH, 0f);
+            _header.Left.Set((sw - headerW) / 2f, 0f);
+            _header.Top.Set(headerTop, 0f);
 
             // --- 三张卡片 ---
-            float colW = sw / 3f;
-            float cardW = colW * CARD_RATIO;       // 列宽的 66%
-            float cardH = sh * CARD_RATIO;  // 高度也按比例
-
-            // 列中心: sw/6, sw/2, 5*sw/6
-            float[] cx = { sw / 6f, sw / 2f, 5f * sw / 6f };
-            float cardTop = sh * 0.14f;
+            // 缩小时整排向屏幕中心收拢；放大时列中心保持三等分，避免卡片移出屏幕
+            float centerX = sw / 2f;
+            float offset = sw / 3f * Math.Min(s, 1f);
+            float[] cx = { centerX - offset, centerX, centerX + offset };
+            float cardTop = headerTop + headerH + gap;
 
             for (int i = 0; i < 3; i++)
             {
@@ -145,6 +198,7 @@ namespace LeagueOfLegendThings.Content.UI
             }
 
             RefreshCards();
+            Recalculate();
         }
 
         private void RefreshCards()
@@ -154,7 +208,7 @@ namespace LeagueOfLegendThings.Content.UI
                 var shard = _options[i];
                 bool isSH = shard.Id == StatShardSystem.SHARDHOLDER_ID;
                 bool warned = isSH && _shardholderWarning;
-                _cards[i]?.SetShard(shard, _tier, isSH, warned);
+                _cards[i]?.SetShard(shard, _tier, isSH, warned, _uiScale);
             }
         }
 
@@ -222,9 +276,11 @@ namespace LeagueOfLegendThings.Content.UI
 
             return suffix switch
             {
+                "AD"          => "LeagueOfLegendThings/Content/Icon/Shard_AD",
+                "AP"          => "LeagueOfLegendThings/Content/Icon/Shard_AP",
                 "Melee"       => "LeagueOfLegendThings/Content/Icon/Shard_AD",
                 "Ranged"      => "LeagueOfLegendThings/Content/Icon/Shard_AD",
-                "Might"       => "LeagueOfLegendThings/Content/Icon/Shard_AP",
+                "Might"       => "LeagueOfLegendThings/Content/Icon/Shard_AD",
                 "Magic"       => "LeagueOfLegendThings/Content/Icon/Shard_AP",
                 "Summon"      => "LeagueOfLegendThings/Content/Icon/Shard_AP",
                 "Def"         => "LeagueOfLegendThings/Content/Icon/Shard_Armor",
@@ -256,13 +312,14 @@ namespace LeagueOfLegendThings.Content.UI
             if (suffix == "Faith")
                 return $"{v * 100f:F0}%";
             // 百分比类
-            if (suffix is "Melee" or "Ranged" or "Magic" or "Summon" or "AllDmg" or "Might"
-                or "AS" or "Crit" or "Move" or "LS" or "Heal" or "CritDmg" or "Life")
+            if (suffix is "AS" or "Crit" or "Move" or "LS" or "Heal" or "CritDmg")
                 return $"{v:P0}";
             // 百分比棱彩
             if (shard.Id.StartsWith("Pris_") && suffix is "Life")
                 return $"{v:P0}";
             // 绝对值类
+            if (suffix is "AD" or "AP" or "AllDmg")
+                return $"{(int)Math.Round(v)}";
             return $"{(int)v}";
         }
 
@@ -286,6 +343,7 @@ namespace LeagueOfLegendThings.Content.UI
             private StatShardSystem.ShardTier _tier;
             private bool _warned;
             private float _hoverScale;
+            private float _uiScale = 1f;
 
             public ShardCard(int index, System.Action<int> onClick, bool isShardholder)
             {
@@ -293,9 +351,10 @@ namespace LeagueOfLegendThings.Content.UI
             }
 
             public void SetShard(StatShardSystem.Shard shard, StatShardSystem.ShardTier tier,
-                bool isSH, bool warned)
+                bool isSH, bool warned, float uiScale)
             {
                 _shard = shard; _tier = tier; _isShardholder = isSH; _warned = warned;
+                _uiScale = uiScale;
                 Build();
             }
 
@@ -305,6 +364,7 @@ namespace LeagueOfLegendThings.Content.UI
 
                 float w = Width.Pixels > 0 ? Width.Pixels : 400;
                 float h = Height.Pixels > 0 ? Height.Pixels : 300;
+                float s = _uiScale;
 
                 // 卡片背景
                 var bg = new UIPanel();
@@ -314,7 +374,7 @@ namespace LeagueOfLegendThings.Content.UI
                 Append(bg);
 
                 // 层级色条 — 足够高度让 UIPanel 9-slice 边框稳定渲染
-                int stripH = (int)(Main.screenHeight * 0.01f); // ~14px @1440p
+                int stripH = Math.Max(6, (int)(Main.screenHeight * 0.01f * s)); // ~14px @1440p, 100%
                 var strip = new UIPanel();
                 strip.Width.Set(w, 0f); strip.Height.Set(stripH, 0f);
                 strip.Left.Set(0, 0f); strip.Top.Set(0, 0f); strip.SetPadding(0);
@@ -326,18 +386,19 @@ namespace LeagueOfLegendThings.Content.UI
                 if (_isShardholder && _warned)
                 {
                     var warnBar = new UIPanel();
-                    warnBar.Width.Set(w - 12, 0f); warnBar.Height.Set(28, 0f);
-                    warnBar.Left.Set(6, 0f); warnBar.Top.Set(10, 0f); warnBar.SetPadding(4);
+                    warnBar.Width.Set(w - 12f * s, 0f); warnBar.Height.Set(28f * s, 0f);
+                    warnBar.Left.Set(6f * s, 0f); warnBar.Top.Set(10f * s, 0f);
+                    warnBar.SetPadding(Math.Max(1, (int)Math.Round(4f * s)));
                     warnBar.BackgroundColor = new Color(120, 25, 25) * 0.85f;
                     warnBar.BorderColor = new Color(255, 80, 80);
-                    var wt = new UIText(Language.GetTextValue("Mods.LeagueOfLegendThings.UI.StatAnvil.ClickAgain"), 0.75f);
+                    var wt = new UIText(Language.GetTextValue("Mods.LeagueOfLegendThings.UI.StatAnvil.ClickAgain"), 0.75f * s);
                     wt.HAlign = 0.5f; wt.VAlign = 0.5f; wt.TextColor = new Color(255, 180, 180);
                     warnBar.Append(wt);
                     bg.Append(warnBar);
                 }
 
                 // 图标区
-                float iconTop = (_isShardholder && _warned) ? 48 : 20;
+                float iconTop = (_isShardholder && _warned) ? 48f * s : 20f * s;
                 float iconSize = w * 0.55f;
                 var iconFrame = new UIPanel();
                 iconFrame.Width.Set(iconSize, 0f); iconFrame.Height.Set(iconSize, 0f);
@@ -360,14 +421,14 @@ namespace LeagueOfLegendThings.Content.UI
                 }
                 else
                 {
-                    var iconLabel = new UIText(_shard?.GetDisplayName() ?? Language.GetTextValue("Mods.LeagueOfLegendThings.StatShards.Unknown"), 0.9f);
+                    var iconLabel = new UIText(_shard?.GetDisplayName() ?? Language.GetTextValue("Mods.LeagueOfLegendThings.StatShards.Unknown"), 0.9f * s);
                     iconLabel.HAlign = 0.5f; iconLabel.VAlign = 0.5f;
                     iconLabel.TextColor = _isShardholder ? Color.Gold : Color.White;
                     iconFrame.Append(iconLabel);
                 }
 
                 // 描述 — HJSON 未加引号时 \n 是字面量，先转为真实换行再拆分
-                float descTop = iconTop + iconSize + 12;
+                float descTop = iconTop + iconSize + 12f * s;
                 string desc;
                 if (_isShardholder)
                     desc = Language.GetTextValue("Mods.LeagueOfLegendThings.UI.StatAnvil.ShardholderDesc", _shard?.StatValue ?? 0f);
@@ -381,37 +442,37 @@ namespace LeagueOfLegendThings.Content.UI
 
                 desc = desc.Replace("\\n", "\n");
                 string[] descLines = desc.Split('\n');
-                float lineHeight = 22f;
+                float lineHeight = 22f * s;
                 Color descColor = _isShardholder ? Color.Gold : new Color(220, 220, 235);
                 for (int li = 0; li < descLines.Length; li++)
                 {
-                    var descLine = new UIText(descLines[li], 0.9f);
+                    var descLine = new UIText(descLines[li], 0.9f * s);
                     descLine.HAlign = 0.5f;
                     descLine.Top.Set(descTop + li * lineHeight, 0f);
-                    descLine.Left.Set(8, 0f);
-                    descLine.Width.Set(w - 16, 0f);
+                    descLine.Left.Set(8f * s, 0f);
+                    descLine.Width.Set(Math.Max(1f, w - 16f * s), 0f);
                     descLine.TextColor = descColor;
                     bg.Append(descLine);
                 }
 
                 // 层标签（使用本地化）
-                var tierBadge = new UIText(TierLabel(_tier), 0.72f);
+                var tierBadge = new UIText(TierLabel(_tier), 0.72f * s);
                 tierBadge.HAlign = 0.5f;
-                tierBadge.Top.Set(h - 22, 0f);
-                tierBadge.Left.Set(10, 0f);
-                tierBadge.Width.Set(w - 20, 0f);
+                tierBadge.Top.Set(h - 22f * s, 0f);
+                tierBadge.Left.Set(10f * s, 0f);
+                tierBadge.Width.Set(Math.Max(1f, w - 20f * s), 0f);
                 tierBadge.TextColor = TierColor(_tier);
                 bg.Append(tierBadge);
 
                 // Shardholder Confirm 按钮
                 if (_isShardholder && _warned)
                 {
-                    float btnW = w * 0.6f, btnH = 30;
+                    float btnW = w * 0.6f, btnH = 30f * s;
                     string confirmText = Language.GetTextValue("Mods.LeagueOfLegendThings.UI.StatAnvil.Confirm", "Confirm");
-                    var btn = new UITextPanel<string>(confirmText, 0.85f);
+                    var btn = new UITextPanel<string>(confirmText, 0.85f * s);
                     btn.Width.Set(btnW, 0f); btn.Height.Set(btnH, 0f);
-                    btn.Left.Set((w - btnW) / 2f, 0f); btn.Top.Set(h - btnH - 36, 0f);
-                    btn.SetPadding(4);
+                    btn.Left.Set((w - btnW) / 2f, 0f); btn.Top.Set(h - btnH - 36f * s, 0f);
+                    btn.SetPadding(Math.Max(1, (int)Math.Round(4f * s)));
                     btn.BackgroundColor = new Color(180, 40, 30);
                     btn.BorderColor = new Color(255, 60, 60);
                     btn.TextColor = Color.White;
@@ -476,8 +537,8 @@ namespace LeagueOfLegendThings.Content.UI
                 string name = shard.GetDisplayName();
                 string suffix = shard.Id.Contains('_') ? shard.Id.Substring(shard.Id.IndexOf('_') + 1) : "";
 
-                string melee  = StatName("MeleeDmg",  "Melee Damage");
-                string ranged = StatName("RangedDmg", "Ranged Damage");
+                string ad     = StatName("AD",        "AD");
+                string ap     = StatName("AP",        "AP");
                 string def    = StatName("Defense",   "Defense");
                 string hp     = StatName("MaxLife",   "Max Life");
                 string crit   = StatName("CritChance","Crit Chance");
@@ -486,7 +547,8 @@ namespace LeagueOfLegendThings.Content.UI
 
                 return suffix switch
                 {
-                    "Might" => $"{name}\n+{v:P0} {melee}\n+{v:P0} {ranged}",
+                    "Might" => $"{name}\n+{v:P0} {ad}",
+                    "AllDmg" => $"{name}\n+{(int)Math.Round(StatShardSystem.NormalizeLegacyAdApValue(v))} {ad}\n+{(int)Math.Round(StatShardSystem.NormalizeLegacyAdApValue(v))} {ap}",
                     "Unbreak" => $"{name}\n+{(int)v} {def}\n+{(int)(v * 2)} {hp}",
                     "Precision" => $"{name}\n+{v:P0} {crit}\n+{v:P0} {atkspd}",
                     "Vitality" => $"{name}\n+{(int)v} {hp}\n+{(int)v} {mana}",

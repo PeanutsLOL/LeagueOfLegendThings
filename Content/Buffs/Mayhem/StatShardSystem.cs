@@ -62,16 +62,17 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
                 float val = StatValue;
 
                 // 百分比类
-                if (StatKey is "MeleeDmg" or "RangedDmg" or "MagicDmg" or "SummonDmg" or "AllDmg"
-                    or "AtkSpeed" or "CritChance" or "CritDmg" or "MoveSpeed" or "LifeSteal" or "HealPower")
+                if (StatKey is "MeleeDmg" or "RangedDmg" or "MagicDmg" or "SummonDmg"
+                        or "AtkSpeed" or "CritChance" or "CritDmg" or "MoveSpeed" or "LifeSteal" or "HealPower")
                     return $"{name}\n+{val:P0}";
 
                 // 双属性百分比类
                 if (StatKey is "Might" or "Precision")
                     return $"{name}\n+{val:P0}";
 
-                // 绝对值类
+                // 绝对值类（AD / AP 为固定武器伤害点数）
                 if (StatKey is "Defense" or "MaxLife" or "MaxMana" or "ArmorPen"
+                    or "AD" or "AP" or "AllDmg"
                     or "Unbreakable" or "Vitality")
                     return $"{name}\n+{val:F0}";
 
@@ -87,6 +88,9 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
         public const string KEY_DEFENSE = "Defense";
         public const string KEY_MAX_LIFE = "MaxLife";
         public const string KEY_MAX_MANA = "MaxMana";
+        public const string KEY_AD = "AD";
+        public const string KEY_AP = "AP";
+        // 旧版按职业区分的伤害属性键，仅用于读取旧存档 / 兼容旧 Faith 子碎片
         public const string KEY_MELEE_DMG = "MeleeDmg";
         public const string KEY_RANGED_DMG = "RangedDmg";
         public const string KEY_MAGIC_DMG = "MagicDmg";
@@ -100,15 +104,28 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
         public const string KEY_HEAL_POWER = "HealPower";
         public const string KEY_ARMOR_PEN = "ArmorPen";
 
+        /// <summary>旧版按职业的 AD/AP 碎片现在统一转成固定 AD/AP 点数。</summary>
+        public static bool IsFlatAdApSuffix(string suffix) =>
+            suffix is "AD" or "AP" or "Melee" or "Ranged" or "Might" or "Magic" or "Summon" or "AllDmg";
+
+        /// <summary>
+        /// AD / AP 类碎片的固定点数：旧存档中的百分比小数（0.03–0.06）迁移为 3–5，
+        /// 并且无论来自 Shardholder 还是 Faith 放大，每片实际贡献都限制为 1–5 的固定整数。
+        /// </summary>
+        public static float NormalizeLegacyAdApValue(float value)
+        {
+            if (value <= 0f) return 0f;
+            if (value < 1f) value *= 100f;
+            return Math.Clamp((float)Math.Round(value), 1f, 5f);
+        }
+
         // ==================== 碎片池 ====================
 
         /// <summary>白银碎片（随机范围值，Base~Max）</summary>
         public static readonly Shard[] SilverShardsPool =
         {
-            new() { Id="Sil_Melee",  DisplayName="Melee Damage",    StatKey=KEY_MELEE_DMG,   BaseValue=0.03f, MaxValue=0.05f, Tier=ShardTier.Silver },
-            new() { Id="Sil_Ranged", DisplayName="Ranged Damage",   StatKey=KEY_RANGED_DMG,  BaseValue=0.03f, MaxValue=0.05f, Tier=ShardTier.Silver },
-            new() { Id="Sil_Magic",  DisplayName="Magic Damage",    StatKey=KEY_MAGIC_DMG,   BaseValue=0.03f, MaxValue=0.05f, Tier=ShardTier.Silver },
-            new() { Id="Sil_Summon", DisplayName="Summon Damage",   StatKey=KEY_SUMMON_DMG,  BaseValue=0.03f, MaxValue=0.05f, Tier=ShardTier.Silver },
+            new() { Id="Sil_AD",     DisplayName="AD",              StatKey=KEY_AD,          BaseValue=1f,    MaxValue=3f,    Tier=ShardTier.Silver },
+            new() { Id="Sil_AP",     DisplayName="AP",              StatKey=KEY_AP,          BaseValue=1f,    MaxValue=3f,    Tier=ShardTier.Silver },
             new() { Id="Sil_Def",    DisplayName="Defense",         StatKey=KEY_DEFENSE,     BaseValue=2f,    MaxValue=4f,    Tier=ShardTier.Silver },
             new() { Id="Sil_Life",   DisplayName="Max Life",        StatKey=KEY_MAX_LIFE,    BaseValue=10f,   MaxValue=20f,   Tier=ShardTier.Silver },
             new() { Id="Sil_AS",     DisplayName="Attack Speed",    StatKey=KEY_ATK_SPEED,   BaseValue=0.01f, MaxValue=0.02f, Tier=ShardTier.Silver },
@@ -116,7 +133,6 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
             new() { Id="Sil_Move",   DisplayName="Move Speed",      StatKey=KEY_MOVE_SPEED,  BaseValue=0.03f, MaxValue=0.05f, Tier=ShardTier.Silver },
             new() { Id="Sil_LS",     DisplayName="Life Steal",      StatKey=KEY_LIFE_STEAL,  BaseValue=0.005f,MaxValue=0.010f,Tier=ShardTier.Silver },
             new() { Id="Sil_Mana",   DisplayName="Max Mana",        StatKey=KEY_MAX_MANA,    BaseValue=10f,   MaxValue=20f,   Tier=ShardTier.Silver },
-            new() { Id="Sil_Might",     DisplayName="Might",           StatKey="Might",          BaseValue=0.02f, MaxValue=0.03f, Tier=ShardTier.Silver, IsDualStat=true },
             new() { Id="Sil_Unbreak",   DisplayName="Unbreakable",     StatKey="Unbreakable",    BaseValue=2f,    MaxValue=3f,    Tier=ShardTier.Silver, IsDualStat=true },
             new() { Id="Sil_Precision", DisplayName="Precision",       StatKey="Precision",      BaseValue=0.015f,MaxValue=0.02f, Tier=ShardTier.Silver, IsDualStat=true },
             new() { Id="Sil_Vitality",  DisplayName="Vitality",        StatKey="Vitality",       BaseValue=6f,    MaxValue=12f,   Tier=ShardTier.Silver, IsDualStat=true },
@@ -125,10 +141,8 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
         /// <summary>黄金碎片（固定值，约为白银的 2 倍）</summary>
         public static readonly Shard[] GoldShardsPool =
         {
-            new() { Id="Gold_Melee",  DisplayName="Melee Damage",    StatKey=KEY_MELEE_DMG,   BaseValue=0.06f, MaxValue=0.06f, Tier=ShardTier.Gold },
-            new() { Id="Gold_Ranged", DisplayName="Ranged Damage",   StatKey=KEY_RANGED_DMG,  BaseValue=0.06f, MaxValue=0.06f, Tier=ShardTier.Gold },
-            new() { Id="Gold_Magic",  DisplayName="Magic Damage",    StatKey=KEY_MAGIC_DMG,   BaseValue=0.06f, MaxValue=0.06f, Tier=ShardTier.Gold },
-            new() { Id="Gold_Summon", DisplayName="Summon Damage",   StatKey=KEY_SUMMON_DMG,  BaseValue=0.06f, MaxValue=0.06f, Tier=ShardTier.Gold },
+            new() { Id="Gold_AD",     DisplayName="AD",              StatKey=KEY_AD,          BaseValue=5f,    MaxValue=5f,    Tier=ShardTier.Gold },
+            new() { Id="Gold_AP",     DisplayName="AP",              StatKey=KEY_AP,          BaseValue=5f,    MaxValue=5f,    Tier=ShardTier.Gold },
             new() { Id="Gold_Def",    DisplayName="Defense",         StatKey=KEY_DEFENSE,     BaseValue=5f,    MaxValue=5f,    Tier=ShardTier.Gold },
             new() { Id="Gold_Life",   DisplayName="Max Life",        StatKey=KEY_MAX_LIFE,    BaseValue=25f,   MaxValue=25f,   Tier=ShardTier.Gold },
             new() { Id="Gold_AS",     DisplayName="Attack Speed",    StatKey=KEY_ATK_SPEED,   BaseValue=0.03f, MaxValue=0.03f, Tier=ShardTier.Gold },
@@ -136,7 +150,6 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
             new() { Id="Gold_Move",   DisplayName="Move Speed",      StatKey=KEY_MOVE_SPEED,  BaseValue=0.06f, MaxValue=0.06f, Tier=ShardTier.Gold },
             new() { Id="Gold_LS",     DisplayName="Life Steal",      StatKey=KEY_LIFE_STEAL,  BaseValue=0.015f,MaxValue=0.015f,Tier=ShardTier.Gold },
             new() { Id="Gold_Mana",   DisplayName="Max Mana",        StatKey=KEY_MAX_MANA,    BaseValue=25f,   MaxValue=25f,   Tier=ShardTier.Gold },
-            new() { Id="Gold_Might",     DisplayName="Might",           StatKey="Might",          BaseValue=0.03f, MaxValue=0.03f, Tier=ShardTier.Gold, IsDualStat=true },
             new() { Id="Gold_Unbreak",   DisplayName="Unbreakable",     StatKey="Unbreakable",    BaseValue=3f,    MaxValue=3f,    Tier=ShardTier.Gold, IsDualStat=true },
             new() { Id="Gold_Precision", DisplayName="Precision",       StatKey="Precision",      BaseValue=0.025f,MaxValue=0.025f,Tier=ShardTier.Gold, IsDualStat=true },
             new() { Id="Gold_Vitality",  DisplayName="Vitality",        StatKey="Vitality",       BaseValue=15f,   MaxValue=15f,   Tier=ShardTier.Gold, IsDualStat=true },
@@ -146,7 +159,7 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
         /// <summary>棱彩碎片（强力固定值）</summary>
         public static readonly Shard[] PrismaticShardsPool =
         {
-            new() { Id="Pris_AllDmg",  DisplayName="All Damage",     StatKey=KEY_ALL_DMG,     BaseValue=0.05f, MaxValue=0.05f, Tier=ShardTier.Prismatic },
+            new() { Id="Pris_AllDmg",  DisplayName="AD / AP",        StatKey=KEY_ALL_DMG,     BaseValue=5f,    MaxValue=5f,    Tier=ShardTier.Prismatic, IsDualStat=true },
             new() { Id="Pris_ArmPen",  DisplayName="Armor Pen.",     StatKey=KEY_ARMOR_PEN,   BaseValue=5f,    MaxValue=5f,    Tier=ShardTier.Prismatic },
             new() { Id="Pris_CritDmg", DisplayName="Crit Damage",    StatKey=KEY_CRIT_DMG,    BaseValue=0.10f, MaxValue=0.10f, Tier=ShardTier.Prismatic },
             new() { Id="Pris_Life",    DisplayName="Max Life",       StatKey=KEY_MAX_LIFE,    BaseValue=0.08f, MaxValue=0.08f, Tier=ShardTier.Prismatic },
@@ -185,13 +198,17 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
 
         private static readonly Random _rand = new();
 
-        /// <summary>随机选择层级（黄金随总碎片数变多）</summary>
-        public static ShardTier RollTier(int totalShardsTaken)
+        /// <summary>
+        /// 随机选择层级（黄金随总碎片数变多）。
+        /// boosted = 属性叠属性 / 属性叠属性叠属性增幅器生效时，提高黄金与棱彩阶概率。
+        /// </summary>
+        public static ShardTier RollTier(int totalShardsTaken, bool boosted = false)
         {
             float r = (float)Main.rand.NextDouble();
             float goldWeight = 0.33f + totalShardsTaken * 0.03f; // 黄金概率随总碎片数增加
-            if (goldWeight > 0.55f) goldWeight = 0.55f;
-            float prismWeight = 0.10f;
+            float goldCap = boosted ? 0.72f : 0.55f;
+            if (goldWeight > goldCap) goldWeight = goldCap;
+            float prismWeight = boosted ? 0.22f : 0.10f;
 
             if (r < prismWeight) return ShardTier.Prismatic;
             if (r < prismWeight + goldWeight) return ShardTier.Gold;
@@ -244,6 +261,10 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
                     shard.StatValue = shard.BaseValue;
                 }
 
+                // AD / AP 固定点数：白银 +1~3 取整数（黄金 +5、棱彩 +5 为固定值）
+                if (shard.StatKey is KEY_AD or KEY_AP or KEY_ALL_DMG)
+                    shard.StatValue = Math.Clamp((float)Math.Round(shard.StatValue), 1f, 5f);
+
                 result.Add(shard);
             }
 
@@ -287,6 +308,8 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
             float val = template.MaxValue > template.BaseValue
                 ? template.BaseValue + (float)Main.rand.NextDouble() * (template.MaxValue - template.BaseValue)
                 : template.BaseValue;
+            if (template.StatKey is KEY_AD or KEY_AP or KEY_ALL_DMG)
+                val = Math.Clamp((float)Math.Round(val), 1f, 5f);
 
             return new Shard
             {
@@ -309,13 +332,16 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
 
             // 判断是否为百分比类属性
             string suffix = shard.Id.Contains('_') ? shard.Id.Substring(shard.Id.IndexOf('_') + 1) : "";
-            bool isPercent = suffix is "Melee" or "Ranged" or "Magic" or "Summon" or "AllDmg" or "Might"
-                or "AS" or "Crit" or "Move" or "LS" or "CritDmg" or "Precision";
+            // AD / AP 及旧版按职业区分的 AD/AP 子碎片现在是固定点数
+            bool isFlatAdAp = IsFlatAdApSuffix(suffix);
+            bool isPercent = !isFlatAdAp && (suffix is "AS" or "Crit" or "Move" or "LS" or "CritDmg" or "Precision");
 
-            if (isPercent)
+            if (isFlatAdAp)
+                return $"+{NormalizeLegacyAdApValue(v):F0} {name}";
+            else if (isPercent)
                 return $"+{v:P0} {name}";
             else
-                return $"+{(int)v} {name}";
+                return $"+{(int)Math.Round(v)} {name}";
         }
 
         // ==================== 属性计算 ====================
@@ -337,8 +363,20 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
                 switch (shard.StatKey)
                 {
                     case "Might":
-                        AddStat(stats, KEY_MELEE_DMG, val);
-                        AddStat(stats, KEY_RANGED_DMG, val);
+                        AddStat(stats, KEY_AD, NormalizeLegacyAdApValue(val));
+                        break;
+                    case "AllDmg":
+                        float flatAll = NormalizeLegacyAdApValue(val);
+                        AddStat(stats, KEY_AD, flatAll);
+                        AddStat(stats, KEY_AP, flatAll);
+                        break;
+                    case "MeleeDmg":
+                    case "RangedDmg":
+                        AddStat(stats, KEY_AD, NormalizeLegacyAdApValue(val));
+                        break;
+                    case "MagicDmg":
+                    case "SummonDmg":
+                        AddStat(stats, KEY_AP, NormalizeLegacyAdApValue(val));
                         break;
                     case "Unbreakable":
                         AddStat(stats, KEY_DEFENSE, val);
@@ -357,7 +395,10 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
                         // 具体属性在 MayhemPlayer.RecalcCachedStats 中通过子碎片数据计算
                         break;
                     default:
-                        AddStat(stats, shard.StatKey, val);
+                        if (shard.StatKey is KEY_AD or KEY_AP)
+                            AddStat(stats, shard.StatKey, NormalizeLegacyAdApValue(val));
+                        else
+                            AddStat(stats, shard.StatKey, val);
                         break;
                 }
             }

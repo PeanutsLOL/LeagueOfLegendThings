@@ -1,0 +1,235 @@
+{
+  "items": {
+    "PhantomDancer": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "EssenceofSunlight", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofHavoc", "count": 6 },
+      { "mod": "CalamityMod", "item": "EssenceofEleum", "count": 4 }
+    ],
+    "MawOfMalmortius": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "EssenceofEleum", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofHavoc", "count": 8 }
+    ],
+    "RylaisCrystalScepter": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "EssenceofEleum", "count": 10 },
+      { "mod": "CalamityMod", "item": "EssenceofSunlight", "count": 6 }
+    ],
+    "Morellonomicon": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "EssenceofSunlight", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofHavoc", "count": 8 }
+    ],
+    "Thornmail": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "EssenceofEleum", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofHavoc", "count": 8 }
+    ],
+    "SpiritVisage": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "EssenceofEleum", "count": 10 },
+      { "mod": "CalamityMod", "item": "EssenceofSunlight", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofHavoc", "count": 4 }
+    ],
+    "BlackCleaver": [
+      { "mod": "CalamityMod", "item": "PerennialBar", "count": 14 },
+      { "mod": "CalamityMod", "item": "ScoriaBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "PlagueCellCanister", "count": 8 }
+    ],
+    "BladeOfTheRuinedKing": [
+      { "mod": "CalamityMod", "item": "PerennialBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 8 },
+      { "mod": "CalamityMod", "item": "ScoriaBar", "count": 8 }
+    ],
+    "LiandrysTorment": [
+      { "mod": "CalamityMod", "item": "PerennialBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "ScoriaBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 8 },
+      { "mod": "CalamityMod", "item": "PlagueCellCanister", "count": 6 }
+    ],
+    "NashorsTooth": [
+      { "mod": "CalamityMod", "item": "PerennialBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 10 },
+      { "mod": "CalamityMod", "item": "PlagueCellCanister", "count": 6 }
+    ],
+    "IcebornGauntlet": [
+      { "mod": "CalamityMod", "item": "PerennialBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "ScoriaBar", "count": 8 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 8 },
+      { "mod": "CalamityMod", "item": "PlagueCellCanister", "count": 6 }
+    ],
+    "SteraksGage": [
+      { "mod": "CalamityMod", "item": "PerennialBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "ScoriaBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "PlagueCellCanister", "count": 8 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 4 }
+    ],
+    "RanduinsOmen": [
+      { "mod": "CalamityMod", "item": "PerennialBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "ScoriaBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 8 },
+      { "mod": "CalamityMod", "item": "PlagueCellCanister", "count": 8 }
+    ],
+    "MortalReminder": [
+      { "mod": "CalamityMod", "item": "PerennialBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "PlagueCellCanister", "count": 10 },
+      { "mod": "CalamityMod", "item": "ScoriaBar", "count": 8 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 6 }
+    ],
+    "InfinityEdge": [
+      { "mod": "CalamityMod", "item": "AstralBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 10 },
+      { "mod": "CalamityMod", "item": "MeldBlob", "count": 6 }
+    ],
+    "RabadonsDeathcap": [
+      { "mod": "CalamityMod", "item": "AstralBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "MeldBlob", "count": 10 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 6 }
+    ],
+    "ZhonyasHourglass": [
+      { "mod": "CalamityMod", "item": "AstralBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "MeldBlob", "count": 8 },
+      { "mod": "CalamityMod", "item": "LifeAlloy", "count": 8 }
+    ],
+    "GuardianAngel": [
+      { "mod": "CalamityMod", "item": "AstralBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 8 },
+      { "mod": "CalamityMod", "item": "LifeAlloy", "count": 8 },
+      { "mod": "CalamityMod", "item": "MeldBlob", "count": 4 }
+    ],
+    "VoidStaff": [
+      { "mod": "CalamityMod", "item": "AstralBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "MeldBlob", "count": 10 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 4 }
+    ],
+    "TrinityForce": [
+      { "mod": "CalamityMod", "item": "AstralBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "LifeAlloy", "count": 8 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 8 },
+      { "mod": "CalamityMod", "item": "MeldBlob", "count": 4 }
+    ],
+    "Shadowflame": [
+      { "mod": "CalamityMod", "item": "AstralBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "MeldBlob", "count": 10 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 8 }
+    ],
+    "FrozenHeart": [
+      { "mod": "CalamityMod", "item": "AstralBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "LifeAlloy", "count": 10 },
+      { "mod": "CalamityMod", "item": "MeldBlob", "count": 6 }
+    ],
+    "ForceOfNature": [
+      { "mod": "CalamityMod", "item": "AstralBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "LifeAlloy", "count": 10 },
+      { "mod": "CalamityMod", "item": "SolarVeil", "count": 6 },
+      { "mod": "CalamityMod", "item": "MeldBlob", "count": 4 }
+    ],
+    "Heartsteel": [
+      { "mod": "CalamityMod", "item": "Bloodstone", "count": 12 },
+      { "mod": "CalamityMod", "item": "AuricBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 8 }
+    ],
+    "GargoyleStoneplate": [
+      { "mod": "CalamityMod", "item": "AuricBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "Bloodstone", "count": 10 },
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 8 },
+      { "item": "ArenaPrism", "count": 1 }
+    ],
+    "Goredrinker": [
+      { "mod": "CalamityMod", "item": "Bloodstone", "count": 12 },
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "AscendantSpiritEssence", "count": 6 },
+      { "item": "ArenaPrism", "count": 1 }
+    ],
+    "DivineSunderer": [
+      { "mod": "CalamityMod", "item": "AuricBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "AscendantSpiritEssence", "count": 8 },
+      { "item": "ArenaPrism", "count": 1 }
+    ],
+    "DemonicEmbrace": [
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "Bloodstone", "count": 8 },
+      { "mod": "CalamityMod", "item": "ExoPrism", "count": 6 },
+      { "item": "ArenaPrism", "count": 1 }
+    ],
+    "NightHarvester": [
+      { "mod": "CalamityMod", "item": "ExoPrism", "count": 10 },
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "AscendantSpiritEssence", "count": 6 },
+      { "item": "ArenaPrism", "count": 1 }
+    ],
+    "Everfrost": [
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "ExoPrism", "count": 8 },
+      { "mod": "CalamityMod", "item": "AscendantSpiritEssence", "count": 8 },
+      { "item": "ArenaPrism", "count": 1 }
+    ],
+    "CrownOfTheShatteredQueen": [
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "AscendantSpiritEssence", "count": 8 },
+      { "mod": "CalamityMod", "item": "ShadowspecBar", "count": 6 },
+      { "item": "ArenaPrism", "count": 1 }
+    ],
+    "Galeforce": [
+      { "mod": "CalamityMod", "item": "AuricBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "ExoPrism", "count": 8 },
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 8 },
+      { "item": "ArenaPrism", "count": 1 }
+    ],
+    "WarmogsArmor": [
+      { "mod": "CalamityMod", "item": "Bloodstone", "count": 12 },
+      { "mod": "CalamityMod", "item": "AuricBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "AscendantSpiritEssence", "count": 8 },
+      { "item": "ArenaPrism", "count": 1 }
+    ],
+    "BlackHoleGauntlet": [
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "AscendantSpiritEssence", "count": 8 },
+      { "mod": "CalamityMod", "item": "ShadowspecBar", "count": 6 },
+      { "item": "ArenaPrism", "count": 1 }
+    ],
+    "AnathemaChains": [
+      { "mod": "CalamityMod", "item": "Bloodstone", "count": 12 },
+      { "mod": "CalamityMod", "item": "AuricBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "AscendantSpiritEssence", "count": 8 }
+    ],
+    "AtmasReckoning": [
+      { "mod": "CalamityMod", "item": "AuricBar", "count": 12 },
+      { "mod": "CalamityMod", "item": "Bloodstone", "count": 10 },
+      { "mod": "CalamityMod", "item": "CosmiliteBar", "count": 8 },
+      { "mod": "CalamityMod", "item": "ExoPrism", "count": 6 }
+    ],
+    "BerserkersGreaves": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofHavoc", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofSunlight", "count": 6 }
+    ],
+    "IonianBootsOfLucidity": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofSunlight", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofEleum", "count": 6 }
+    ],
+    "SorcerersShoes": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofSunlight", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofHavoc", "count": 6 }
+    ],
+    "PlatedSteelcaps": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 10 },
+      { "mod": "CalamityMod", "item": "EssenceofEleum", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofHavoc", "count": 6 }
+    ],
+    "MercurysTreads": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofEleum", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofSunlight", "count": 6 }
+    ],
+    "BootsOfSwiftness": [
+      { "mod": "CalamityMod", "item": "CryonicBar", "count": 8 },
+      { "mod": "CalamityMod", "item": "EssenceofSunlight", "count": 10 },
+      { "mod": "CalamityMod", "item": "EssenceofEleum", "count": 4 }
+    ]
+  }
+}

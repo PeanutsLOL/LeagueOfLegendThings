@@ -15,6 +15,19 @@ namespace LeagueOfLegendThings.Content.UI
         private UserInterface _interface;
         internal MayhemAugmentUIState MayhemUI;
 
+        /// <summary>供命令 / 开发者模式调用：打开自选增幅器面板。</summary>
+        public void OpenDeveloperPicker(string initialTier = null)
+        {
+            if (MayhemUI == null) return;
+            MayhemUI.OpenDeveloperPicker(initialTier);
+        }
+
+        /// <summary>关闭当前增幅器相关的所有面板（选择界面 / 开发者自选面板）。</summary>
+        public void CloseAugmentUI()
+        {
+            MayhemUI?.Close();
+        }
+
         public override void Load()
         {
             if (!Main.dedServ)

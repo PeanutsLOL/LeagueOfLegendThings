@@ -1,0 +1,99 @@
+# 装备系统 · 已拍板决策记录
+
+> 对应 `EQUIPMENT_SYSTEM_PLAN.md` §0.1 / §13.2。2026-12-25 由用户确认，全部采用计划推荐方案；实施中新增的本地化适配也记录在此。
+
+## 用户确认事项（A–H / §13.2）
+
+| 编号 | 决策 | 结论 |
+|---|---|---|
+| A | 装备载体 | **v1 饰品**（`Item.accessory = true`）；数据层与载体解耦，W4 再评估专用 6+1 面板 |
+| B | 显示方式 | **显示本地折算值**（如 `+18.8% 攻击力`），不显示 LR 原值；LR 仅留在 `manifest.json` / `tools/equipment` 审计 |
+| C | 首发规模/节奏 | 按 **W0 → W1 → W2 → W3** 逐波推进；本仓库最终覆盖全部 47 件 |
+| D | AD/AP 改造权限 | **允许**加装备层 caps、ADAPt/EscAPADe 转换（0.80 系数）；**不改写现有增幅器/符文公式**；必要时只加统一软上限（目前未启用全局软上限，先观察） |
+| E | 斗魂棱彩 | **接受** Moon Lord 掉落 2–4 个/次的新终盘材料；棱彩装备**最多 1 件**；Arena 专属传说**不消耗**棱彩 |
+| F | 主动装备 | **W3 实装**；默认键位 **F**（`KeybindLoader` 可改键）；死亡/受控不可用；HUD 显示冷却 |
+| G | 灾厄联动开关 | **Auto + 可覆盖**：`Auto`（检测到 CalamityMod 自动切灾厄）/ `Vanilla` / `Calamity`（未安装回退基础并告警一次） |
+| H | 灾厄配方/数值范围 | T0 多兰 5 件保持基础配方；T1–T4 使用灾厄进度材料；T4 仍消耗斗魂棱彩；灾厄数值用独立 caps/倍率（不整套乘倍数）；只做数值+配方软联动，不修改灾厄本身 |
+
+## 实施中确定的技术口径（计划允许的“简化方向”/本地适配）
+
+### 数值层
+- **护甲/魔抗统一折算为防御**（§5.6 v1 方案）；法穿/护甲穿透统一映射为 `ScalingArmorPenetration`；无真实伤害、无独立魔抗减伤管线。
+- **暴击伤害倍率**：使用 tModLoader 1.4.4 `NPC.HitModifiers.CritDamage`（真实暴击倍率层），无需退化方案；装备层总上限 +0.40（Vanilla）/ +0.50（Calamity）。**Infinity Edge** 的暴击伤害就是纯属性 `critDamageBonus 0.15`（不另设“暴击终结”额外伤害），`passive = null`。
+- **灭世者的死亡之帽**：核心新增 `EquipmentEffect.ApTotalMultiplier`（默认 1.0，Rabadon 1.30）；`EquipmentStatSystem.Aggregate` 先对所有装备 AP 求和再乘 1.30，最后受装备 AP 上限封顶（Vanilla 70% / Calamity 80%）。因此 HUD、ADAPt、EscAPADe 自动一致；物品自身属性行仍显示 `+20.8% 法术强度`。
+- **Atma's Reckoning**：按总暴击率（含装备/武器/增益）转化 +防御（每 2% +1，最多 +20）与 +AD%（每 1% +0.15%，最多 +12%），转化值在 `UpdateEquips` 内按当前剩余装备层上限截断后注入，不绕过 caps。
+- **Heartsteel**：`local +180`（Calamity 缩放为 216）+ 被动每层 +6、上限 +60（Calamity 上限 ×1.35=81）；合计 ≤ 对应 profile 的生命上限；死亡/离开世界/换世界清空（不跨世界持久化），不写存档。
+- **Rabadon/Heartsteel 之外的固定值 proc**：Calamity 下统一 ×`ProcScale`(1.4)；护盾 ×`ShieldScale`(1.3)；治疗额外 ×`HealScale`(1.2) 且所有治疗都吃 `healShieldPct`（上限 25% / Calamity 32%）。
+
+### 被动适配（Terraria 无对应原版机制时）
+- **Randuin's Omen**（敌人不会暴击）：坚毅 = 单次直接/弹幕伤害的**基础伤害**（`npc.damage` / `proj.damage`）超过最大生命 15% 时，该次伤害 ×0.85；主动 = 10 格内减速 35% 2 秒（Boss 全额），CD 45s。
+- **Frozen Heart**（敌人攻速无通用管线）：12 格光环使敌人移速 -20% 且**其攻击造成的伤害 -12%**（`EquipmentGlobalNPC.ApplySlow` + `ApplyChill`；Boss 移速 -10%、伤害 -6%）。
+- **重伤**：非 Boss 生命回复降低 40%，Boss 完全抑制自然再生（`EquipmentGlobalNPC.ApplyGrievous`）；重复命中刷新不叠加。
+- **Everfrost**：非 Boss 用 `ApplyFreeze` 定身 1.25s，随后 35% 减速 2s；Boss 改 35% 减速 2.5s + 易伤 10% 2.5s。
+- **技能急速**：只作用于装备主动（`CDR = AH/(100+AH)`，封顶 40%）；不改增幅器/符文冷却。
+- **韧性**：作用于 `EquipmentPlayer` 白名单内的负面减益时长（按 `tenacityPct` 累积加速计时）；不影响装备对敌人的减速。Boots of Swiftness 的“缓速抗性”由通用 `tenacityPct` 表达（同时缩短其他白名单减益）。
+- **吸血**：装备 `vampPct` 走现有 `LeechPoolCollector`/`LeechPoolPlayer` 池；只由武器命中触发（装备 proc、增幅器飞弹、召唤物命中不触发）；`healShieldPct` 放大吸血池回血（消耗池量不变）。
+- **DoT/百分比伤害**：`Liandry`（2%/s，Boss 1%，每跳 60/40）、`Demonic Embrace`（1.5%/s，Boss 0.75%，每跳 35/25）、`Black Hole`（1.5%/s，Boss 0.75%，每跳 35/30，总计 420/240）、`Divine Sunderer`（6% 最大生命，Boss 4%，上限 80/40）、`BotRK`（当前生命 4%，上限 60，Boss 2%/30）、`Night Harvester`（90 + 12% 最大生命，Boss 百分比上限 30）。全部走 `EquipmentDamage` 普通伤害结算（受防御），Calamity 下再由核心的相对上限（每次 ≤0.75% 最大生命，Boss ×0.65）拦截。
+- **护盾**（Maw 15% / 5s / 45s；Sterak 20% / 5s / 60s；Gargoyle 28% / 4s / 60s）：吸收量在 `OnHurt`（扣血前）补回生命的方式实现；多个护盾共享同一剩余伤害，不会对同一次伤害重复吸收；可被打破；吃 `healShieldPct` 与 Calamity `ShieldScale`。
+- **Guardian Angel**：`PreKill` 触发一次复活（40% 最大生命 + 2s 无敌），180s CD，每场 Boss 战至多一次；离开世界/新 Boss 战重置；死亡清除状态。
+- **Zhonya**：2.5s 金身（免疫 + 禁止行动，`Player.SetCCed()`/`noItems` + 控制轴清零；`Player.CCed` 在 tModLoader 1.4.4.9 为只读属性），结束后 1.5s 减伤 30%，90s CD（受急速）。
+- **Crown**：触发受击当次及随后 1.5s 受伤 -55%，28s CD。
+- **Force of Nature**：受魔法/元素伤害叠 1 层（0.5s ICD，最多 5 层，每层 -3% 全伤害，8s 未触发清空）。
+- **Trinity Force**：武器命中额外 60% 本次伤害的物理伤害，1.5s CD；`Galeforce` 导弹伤害 = 60 + 40% 手持武器伤害；`NightHarvester` 命中爆发半径 140；`Goredrinker` 220 半径、100 + 12% 自身最大生命物理、每命中回复 4% 最大生命（单次最多 12%）。
+- **Boss 判定**：`target.boss` 或核心 `EquipmentDamage.IsBoss` 列出的多段 Boss 部件（Moon Lord 部位/世界吞噬者/毁灭者/双子/Plantera/Golem 等）。
+
+### 载体/交互
+- 只统计非社交饰品栏（`Player.armor[3..9]`）；同名先装备者生效；第二双靴子/第二件棱彩不生效（`IgnoredDefs` 可经 `/equipstats` 查看）。
+- 工具提示：类型+阶段、本地属性行（按当前 profile 缩放后的本地值；不显示 LR）、被动/主动说明、唯一性行、Calamity 激活时的“灾厄联动配置”行、风味文本。
+- 主动：同一按键按饰品栏顺序触发**第一件冷却就绪**的主动装备；HUD 在左下角显示主动图标/剩余秒数/就绪状态；冷却与可用性由核心统一处理。
+- 开发者命令（`RuneConfig.DeveloperMode` 开启后）：`/equipstats`、`/equipgive <Id|all> [count]`。
+- HUD：AD/AP 面板悬停提示追加“装备加成：AD +X% / AP +Y%”（Calamity 时带标记），数值为当前手持武器**实际吃到**的装备贡献（ADAPt/EscAPADe 转换后）。
+
+### 灾厄 profile
+- 软检测：`ModLoader.HasMod("CalamityMod")`；材料 `ModContent.TryFind<ModItem>("CalamityMod", ...)`；无编译期引用、无 `modReferences`。
+- 配方：基础配方永远注册；检测到 Calamity 且该件有灾厄材料表时，同时注册灾厄配方，通过运行时 `Condition` 二选一（`Conditions.VanillaProfile` / `Conditions.CalamityProfile`）。灾厄材料缺失 → 告警并只保留基础配方。
+- 数值：`EquipmentProfile` 独立倍率/caps：HP×1.2、防御×1.15、治疗护盾×1.3、ProcScale 1.4、ShieldScale 1.3、StackCapScale 1.35、CooldownScale 0.9；caps 见 §6.9.3。
+- 详见 `tools/equipment/CALAMITY_PROFILE.md`。
+
+## 审计后补充口径（2026-12-25 独立验收修复）
+
+- **效果层附加属性计入 caps**：`EquipmentPlayer` 新增 `ReserveDefenseRoom / ReserveMoveSpeedRoom / ReserveAttackSpeedRoom / ReserveAdPctRoom`，每帧在效果 `UpdateEquips` 前重置；以下附加属性在“剩余装备层上限”内生效，不再突破 caps：
+  - Phantom Dancer 暴击后的 +10% 移速 / +6% 攻速；
+  - Night Harvester 触发后的 +15% 移速；
+  - Demonic Embrace 的 +8 防御（与 Atma 共享剩余防御上限）；
+  - Atma's Reckoning 转化 AD%（并走 ADAPt 的 0.80 转换；HUD 的装备加成含 Atma 转化部分）。
+  - 说明：触发型 buff 若已达装备层上限则只生效剩余额度（工具提示仍写名义值）；原版/增幅器等非装备层移速攻速不在此 caps 内（计划 §5.2 只约束装备层）。
+- **Atma's Reckoning 转化 AD 与 ADAPt**：按上一帧 `MayhemPlayer.ConvertedTypeTarget` 判定；ADAPt 生效时以 0.80 并入 Magic/Summon，其余情况并入物理类；武器切换的首帧可能存在 1 帧滞后。
+- **Trinity Force 咒刃**：改为按 `player.GetWeaponDamage(held) × 60%` 计算（“60% 武器伤害”字面），不再用已暴击/已减防的本次命中伤害；持有非伤害物品时回退为 `damageDone × 60%`。
+- **BotRK 与 Calamity**：Calamity profile 下加 0.5s 内置冷却（按玩家全局），避免高频命中让相对上限被动膨胀；Vanilla 仍为每次武器命中触发（上限 60 / Boss 2%·30）。`w1.json` 工具提示已补充“灾厄联动配置：内置冷却 0.5 秒”。
+- **Heartsteel 热切换**：`UpdateEquips` 每帧把已累计 `BonusLife` clamp 到当前 profile 的 `round(60 × StackCapScale)`；Calamity → Vanilla 热切不会保留 61–81 的越界生命。
+- **Black Hole 与 Calamity**：Calamity 下不叠加固定总上限 420/240，仅用相对上限（每跳 ≤0.75% 最大生命，Boss ×0.65）；Vanilla 保持 420/240 总上限。
+- **T0 多兰在 Calamity 下**：配方保持基础（铁/铅、木材、红玉等）；数值仍按 Calamity 倍率缩放（HP×1.2、防御×1.15，如 DoranBlade 30→36 HP）；`calamity_local.json` 可逐件覆写，但当前无需。
+- **Calamity caps 额外放宽（有意保留）**：HealShield cap 25→32、Pen 30→35、Tenacity 25→30，并额外 `HealScale=1.2`（另 `ShieldScale=1.3`、`MultHealShieldPct=1.3`），对应 §6.9.3 的“治疗/护盾 ×1.25–1.4”范围；当前装备最高 Pen 20 / Tenacity 20 / HealShield 15→19.5，放宽 caps 暂不会触顶，但整体治疗/护盾倍率约 1.35–1.55×，作为 Calamity 终盘强度预留并在 `CALAMITY_PROFILE.md` 记录。
+- **重伤/韧性**：重伤在 `GlobalNPC.UpdateLifeRegen` 中处理（Boss 本次自然再生置 0、非 Boss 本次 lifeRegen ×(1−pct)；引擎每 tick 重建 lifeRegen，不残留）；Terraria 原版 NPC 较少使用正 lifeRegen，故“抑制再生”主要对确有自然回复的敌人生效。玩家韧性按 `x/(1−x)` 每 tick 额外扣减，使总减益时长缩短比例 = `tenacityPct`（25% → 缩短 25%）。
+- **多人（未验证）**：装备 proc 伤害/DoT/护盾的权威性与同步未实现独立网络包，依赖 tModLoader 默认 `SimpleStrikeNPC` 与 ModPlayer 行为；`Profile` 依赖 tModLoader ServerSide 配置同步（已由静态/反编译核对，见 `CALAMITY_PROFILE.md` §9）。多人实机未验收，列在 `VERIFICATION.md` UNVERIFIED-RUNTIME。
+
+## 2026-12-25 用户改版：直接 AD/AP + 40/60 加权 + 归一化武器面板曲线
+
+> 本节取代前文与 `EQUIPMENT_SYSTEM_PLAN.md` 中“装备按百分比注入武器伤害（adPct/apPct）”的旧 AD/AP 模型；其余属性（生命/防御/攻速/暴击/暴伤/穿透/吸血/治疗护盾/移速/急速等）与配方/唯一性/灾厄联动不变。
+
+### 用户给定
+
+- “AD AP 的计算改为手持武器的 40% 加装备的 60%”：`最终AD = 0.4×手持武器面板 + 0.6×装备AD数值`（AP 同理）。
+- `最终武器面板 = min(原始武器面板, y(x))`；`原始武器面板 W` = 未穿装备时的武器基础面板。
+- `y(x) = (AD+AP)×0.9 + Δ×((x-1)/(N-1))^p`，`g(t)=t^p`，`p=0.75`；作为归一化幂公式，`x/N/Δ` 与具体平衡数值由实施者自定。
+- “将所有装备调回直接显示 AD 与 AP 加成”：装备本地属性改为直接 AD/AP 点数并直接显示（不再显示 `% 攻击力/% 法术强度`）。
+
+### 实施口径（具体平衡数值）
+
+- **直接 AD/AP 数据**：`local.ad` / `local.ap` 取代 `adPct` / `apPct`，数值取各装备 LoL LR 原始 AD/AP（Data Dragon 16.24.1）。`SteraksGage` 的 16.24.1 LR 无基础 AD，沿用其旧版设计值 `ad: 40`（`lr` 不伪造，仅 `local.ad=40`）。`AtmasReckoning` 无基础 AD/AP，其被动按新模型改为直接 AD。工具提示显示当前 profile 实际生效值：`+60 攻击力` / `+80 法术强度`（Calamity 下 ×1.10）。
+- **AD / AP 公式**：`AD = 0.4×W + 0.6×G_AD`，`AP = 0.4×W + 0.6×G_AP`；`W` = 未穿装备的原始武器面板（由 `ModifyWeaponDamage` 钩子在应用封顶前的 `StatModifier` 计算），`G_AD`/`G_AP` = 装备直接 AD/AP 合计（含 Rabadon 的 AP 总值 ×1.30；Calamity ×1.10）。**AD 与 AP 都从武器的 40% 起算**（对应用户“AP 同理”与 y 中的 `AD+AP`），因此空装时 `AD+AP = 0.8×W`，不再区分“物理武器只有 AD、法术武器只有 AP”。HUD 同时显示二者。
+- **归一化幂曲线**：
+  - `N = 7`（3..9 共 7 个有效饰品栏），`x = clamp(有效装备件数, 1, 7)`（0 件按 1 处理；0 件与 1 件在件数项上同为 `t=0`，1 件另有 AD/AP 装备数值）。
+  - `t = (x-1)/(N-1) ∈ [0,1]`，`g(t) = t^0.75`（前快后慢）。
+  - `Δ = 0.10×(AD+AP)`，即 `y = (AD+AP)×(0.9 + 0.1×g(t))`：从 1 件的 90% 归一化增长到 7 件的 100%。
+  - `最终武器面板 P = min(W, y)`，工程实现在 `EquipmentStatSystem.ComputeFinalWeaponPanel` + `EquipmentPlayer.ModifyWeaponDamage`（把本次 `StatModifier` 从 W 缩放到 P；`GetWeaponDamage` 及所有依赖它的装备效果/符文/普攻统一看到 P）。
+  - 平衡示例：`W=100` 空装 `AD=AP=40`、`AD+AP=80` → `P=72`；1 件 +60 AD 装备（`x=1`）→ `AD=76, AP=40`，`AD+AP=116` → `y=104.4` → `P=min(100,104.4)=100`；1 件无尽之刃（+75 AD，`x=1`）→ `AD=85, AP=40`、`y=112.5`、`P=100`；7 件纯防御装（`G=0`，`g=1`）→ `y=80`；`W=300` 时 1 件无尽 → `AD=165, AP=120`、`y=256.5` → `P=256.5`；2 件 AD（+130，`x=2`）→ `y=294.5`；3 件 AD（+185，`x=3`）→ `y=331.3` → `P=300` 封顶。面板永不超过无装备基础面板 W。
+- **装备层上限**：`CapAd` Vanilla 400 / Calamity 450；`CapAp` Vanilla 700 / Calamity 800；`Aggregate` 对直接 AD/AP 合计封顶（Rabadon ×1.30 在 AP 封顶前生效）；`MultAd/MultAp` Calamity ×1.10。`AtmasReckoning` 每 1% 总暴击 +0.5 AD（最多 +40），经 `ReserveAdRoom` 计入装备 AD 合计与 CapAd，不再经由物理伤害类注入。
+- **移除旧注入**：删除 `EquipmentStatSystem.ApplyOffense` 与 `GetEffectiveOffenseForHud`，`MayhemPlayer.PostUpdateEquips` 不再注入装备百分比；`ADAPt/EscAPADe` 的手持武器类型转换、固定点数转换与其它系统保持原样（不再叠加装备百分比转换）。`NashorsToothEffect` 改用新 `GetAp`（直接 AP）计算 15% 法术强度加成。
+- **HUD / 开发命令**：左下角 HUD 显示 `AD`/`AP`（四舍五入整数）；悬停显示 `AD = 0.4×W + 0.6×装备AD`、`AP = 0.4×W + 0.6×装备AP`、装备直接 AD/AP 贡献、`武器面板 W→P（上限 W；x 件数）`。`/equipstats` 打印直接 AD/AP、W、P、`x/N`、`g(t)`、`y(x)` 与装备合计，便于实机核对。
