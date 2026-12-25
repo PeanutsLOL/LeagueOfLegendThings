@@ -8,8 +8,8 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
 {
     /// <summary>
     /// 装备属性聚合 + AD/AP 与武器面板计算（2026-12-25 直接 AD/AP 改版）：
-    /// - <see cref="Aggregate"/>：按 profile 缩放、求和、封顶（AD/AP 为直接点数）；
-    /// - AD / AP：<c>0.4 × 手持武器原始面板 + 0.6 × 对应装备 AD/AP</c>（两者均由武器 40% 起算）；
+    /// - <see cref="Aggregate"/>：按 profile 缩放、求和、封顶（AD/AP 为直接点数；护甲穿透/法术穿透分别求和封顶）；
+    /// - AD / AP：武器 40% 只计入武器对应伤害类型（物理→AD、魔法/召唤→AP），装备 60% 计入各自 AD/AP；
     /// - 最终武器面板：<c>min(W, y(x))</c>，其中
     ///   <c>y(x) = (AD+AP)·0.9 + Δ·g((x-1)/(N-1))</c>，<c>g(t)=t^p</c>，<c>p=0.75</c>，<c>Δ=0.10·(AD+AP)</c>，<c>N=7</c>，<c>x=有效装备件数</c>；
     ///   即 y 是 (AD+AP) 从 90% 到 100% 的归一化幂曲线，再由原始武器面板 W 封顶。
@@ -67,7 +67,8 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
                 MoveSpeedPct = b.MoveSpeedPct * profile.MultMoveSpeedPct,
                 VampPct = b.VampPct * profile.MultVampPct,
                 HealShieldPct = b.HealShieldPct * profile.MultHealShieldPct,
-                PenPct = b.PenPct * profile.MultPenPct,
+                ArmorPenPct = b.ArmorPenPct * profile.MultArmorPenPct,
+                MagicPenPct = b.MagicPenPct * profile.MultMagicPenPct,
                 TenacityPct = b.TenacityPct * profile.MultTenacityPct,
                 Haste = b.Haste * profile.MultHaste,
             };
@@ -79,7 +80,7 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             profile ??= EquipmentProfile.Vanilla;
             float ad = 0f, ap = 0f, asPhys = 0f, asMag = 0f, crit = 0f, critDmg = 0f;
             int hp = 0, def = 0, mana = 0;
-            float regen = 0f, move = 0f, vamp = 0f, heal = 0f, pen = 0f, ten = 0f, haste = 0f;
+            float regen = 0f, move = 0f, vamp = 0f, heal = 0f, armorPen = 0f, magicPen = 0f, ten = 0f, haste = 0f;
             float apTotalMultiplier = 1f;
 
             if (activeDefs != null)
@@ -112,7 +113,8 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
                     move += s.MoveSpeedPct;
                     vamp += s.VampPct;
                     heal += s.HealShieldPct;
-                    pen += s.PenPct;
+                    armorPen += s.ArmorPenPct;
+                    magicPen += s.MagicPenPct;
                     ten += s.TenacityPct;
                     haste += s.Haste;
 
@@ -141,7 +143,8 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
                 MoveSpeed = Math.Min(move / 100f, profile.CapMoveSpeed),
                 VampPct = Math.Min(vamp, profile.CapVampPct),
                 HealShieldPct = Math.Min(heal, profile.CapHealShieldPct),
-                PenPct = Math.Min(pen, profile.CapPenPct),
+                ArmorPenPct = Math.Min(armorPen, profile.CapArmorPenPct),
+                MagicPenPct = Math.Min(magicPen, profile.CapMagicPenPct),
                 TenacityPct = Math.Min(ten, profile.CapTenacityPct),
                 Haste = Math.Min(haste, profile.CapHaste),
             };

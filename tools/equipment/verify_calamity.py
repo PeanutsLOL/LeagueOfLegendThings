@@ -68,7 +68,7 @@ POST_ML_MATERIALS = {
 
 ALLOWED_LOCAL_KEYS = {
     "ad", "ap", "attackSpeedPct", "attackSpeedTarget", "critChancePct", "critDamageBonus", "maxLife",
-    "defense", "mana", "manaRegen", "moveSpeedPct", "vampPct", "healShieldPct", "penPct", "tenacityPct", "haste",
+    "defense", "mana", "manaRegen", "moveSpeedPct", "vampPct", "healShieldPct", "armorPenPct", "magicPenPct", "tenacityPct", "haste",
 }
 
 STATION_BY_MANIFEST_STAGE = {

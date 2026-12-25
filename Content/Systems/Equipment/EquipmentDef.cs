@@ -49,9 +49,10 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         MoveSpeedPct = 9,
         VampPct = 10,
         HealShieldPct = 11,
-        PenPct = 12,
-        TenacityPct = 13,
-        Haste = 14,
+        ArmorPenPct = 12,
+        MagicPenPct = 13,
+        TenacityPct = 14,
+        Haste = 15,
     }
 
     /// <summary>
@@ -74,7 +75,8 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         public float MoveSpeedPct;     // 百分点（8 => +0.08 moveSpeed）
         public float VampPct;          // 百分点
         public float HealShieldPct;    // 百分点
-        public float PenPct;           // 百分点
+        public float ArmorPenPct;      // 护甲穿透百分点（只作用于物理伤害）
+        public float MagicPenPct;      // 法术穿透百分点（只作用于魔法/召唤伤害）
         public float TenacityPct;      // 百分点
         public float Haste;            // 技能急速点
     }
@@ -175,7 +177,8 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         public float MoveSpeed;          // 小数：0.08
         public float VampPct;            // 百分点
         public float HealShieldPct;      // 百分点
-        public float PenPct;             // 百分点
+        public float ArmorPenPct;        // 护甲穿透百分点（物理命中生效）
+        public float MagicPenPct;        // 法术穿透百分点（魔法/召唤命中生效）
         public float TenacityPct;        // 百分点
         public float Haste;              // 点
         public float HasteCdr => Haste <= 0f ? 0f : Math.Min(0.40f, Haste / (100f + Haste));
@@ -184,6 +187,6 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             Ad == 0f && Ap == 0f && AttackSpeedPhysical == 0f && AttackSpeedMagic == 0f
             && CritChancePct == 0f && CritDamageBonus == 0f && MaxLife == 0 && Defense == 0 && Mana == 0
             && ManaRegen == 0f && MoveSpeed == 0f && VampPct == 0f && HealShieldPct == 0f
-            && PenPct == 0f && TenacityPct == 0f && Haste == 0f;
+            && ArmorPenPct == 0f && MagicPenPct == 0f && TenacityPct == 0f && Haste == 0f;
     }
 }

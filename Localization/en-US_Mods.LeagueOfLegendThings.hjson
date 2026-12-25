@@ -840,7 +840,7 @@ MayhemAugments: {
 
 		Erosion: {
 			DisplayName: Erosion
-			Description: Damaging an enemy applies Erosion for 4s: 1.5% armor reduction per stack, up to 20 stacks (30%), applied as armor penetration.
+			Description: Damaging an enemy applies Erosion for 4s: 1.5% armor reduction per stack, up to 20 stacks (30%), applied as armor penetration. Armor reduction only benefits physical hits; magic/summon hits use magic penetration only.
 		}
 
 		DiveBomber: {
@@ -987,7 +987,7 @@ MayhemAugments: {
 
 		ThreadtheNeedle: {
 			DisplayName: Thread the Needle
-			Description: Gain 18% armor penetration and magic penetration.
+			Description: Gain 18% armor penetration and 18% magic penetration (physical hits use armor penetration; magic/summon hits use magic penetration).
 		}
 
 		StatsOnStats: {
@@ -1423,7 +1423,8 @@ Equipment: {
 		StatMoveSpeed: "+{0}% Movement Speed"
 		StatVamp: "+{0}% Life Steal"
 		StatHealShield: "+{0}% Heal & Shield Power"
-		StatPen: "+{0}% Armor & Magic Penetration"
+		StatArmorPen: "+{0}% Armor Penetration"
+		StatMagicPen: "+{0}% Magic Penetration"
 		StatTenacity: "+{0}% Tenacity (shorter debuffs)"
 		StatHaste: "+{0} Ability Haste"
 		ProfileCalamity: "Calamity Profile"

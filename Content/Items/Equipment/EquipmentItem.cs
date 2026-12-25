@@ -171,7 +171,10 @@ namespace LeagueOfLegendThings.Content.Items.Equipment
             AddStatLine(tooltips, ref statIndex, "StatMoveSpeed", stats.MoveSpeedPct);
             AddStatLine(tooltips, ref statIndex, "StatVamp", stats.VampPct);
             AddStatLine(tooltips, ref statIndex, "StatHealShield", stats.HealShieldPct);
-            AddStatLine(tooltips, ref statIndex, "StatPen", stats.PenPct);
+            if (stats.ArmorPenPct > 0f)
+                AddStatLine(tooltips, ref statIndex, "StatArmorPen", stats.ArmorPenPct);
+            if (stats.MagicPenPct > 0f)
+                AddStatLine(tooltips, ref statIndex, "StatMagicPen", stats.MagicPenPct);
             if (stats.Haste > 0f)
                 AddStatLine(tooltips, ref statIndex, "StatHaste", stats.Haste);
             AddStatLine(tooltips, ref statIndex, "StatTenacity", stats.TenacityPct);

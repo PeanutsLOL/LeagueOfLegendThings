@@ -57,7 +57,8 @@ namespace LeagueOfLegendThings.Content.Commands
                 $"CritDmg +{F(s.CritDamageBonus)}/{F(profile.CapCritDamageBonus)} HP {s.MaxLife}/{profile.CapMaxLife} Def {s.Defense}/{profile.CapDefense} " +
                 $"Mana {s.Mana}/{profile.CapMana} Regen {F(s.ManaRegen)}/{F(profile.CapManaRegen)} Move {F(s.MoveSpeed * 100)}/{F(profile.CapMoveSpeed * 100)}% " +
                 $"Vamp {F(s.VampPct)}/{F(profile.CapVampPct)}% HealShield {F(s.HealShieldPct)}/{F(profile.CapHealShieldPct)}% " +
-                $"Pen {F(s.PenPct)}/{F(profile.CapPenPct)}% Tenacity {F(s.TenacityPct)}/{F(profile.CapTenacityPct)}% Haste {F(s.Haste)} (CDR {F(s.HasteCdr * 100)}%)",
+                $"ArmorPen {F(s.ArmorPenPct)}/{F(profile.CapArmorPenPct)}% MagicPen {F(s.MagicPenPct)}/{F(profile.CapMagicPenPct)}% " +
+                $"Tenacity {F(s.TenacityPct)}/{F(profile.CapTenacityPct)}% Haste {F(s.Haste)} (CDR {F(s.HasteCdr * 100)}%)",
                 190, 235, 200);
 
             AdApHelper.GetCurrentAdAp(player, out int ad, out int ap);

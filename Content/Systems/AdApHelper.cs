@@ -18,10 +18,20 @@ namespace LeagueOfLegendThings.Content.Systems
         public static bool IsMagicalWeapon(Item item)
         {
             if (item == null || item.IsAir || item.damage <= 0) return false;
-            return item.CountsAsClass(DamageClass.Magic)
-                || item.CountsAsClass(DamageClass.Summon)
-                || item.CountsAsClass(DamageClass.MagicSummonHybrid)
-                || item.CountsAsClass(DamageClass.SummonMeleeSpeed);
+            return IsMagicalDamageClass(item.DamageType);
+        }
+
+        /// <summary>
+        /// 伤害类别是否属于魔法 / 召唤系（对应法术穿透与 AP）；其余（Melee/Ranged/Throwing/Default 等）视为物理（对应护甲穿透与 AD）。
+        /// 与 <see cref="IsMagicalWeapon"/>、W1HitTypes.IsMagical 分类保持一致。
+        /// </summary>
+        public static bool IsMagicalDamageClass(DamageClass type)
+        {
+            if (type == null) return false;
+            return type.CountsAsClass(DamageClass.Magic)
+                || type.CountsAsClass(DamageClass.Summon)
+                || type.CountsAsClass(DamageClass.MagicSummonHybrid)
+                || type.CountsAsClass(DamageClass.SummonMeleeSpeed);
         }
 
         /// <summary>

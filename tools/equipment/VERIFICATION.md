@@ -155,6 +155,12 @@ INFO（10 条，非缺陷）：
 - **验证**：`verify_equipment.py --skip-build --skip-gen --strict` → **PASS 71 / FAIL 0 / WARN 7 / INFO 11**（新增海克斯字段/提取/公式/刷新时机/HUD 展示断言 + 6 组静态数值仿真：AD+30、BluntForce、组合、Witchful+AP碎片、异类AP、满装备；均吻合）；`dotnet build ... -p:BuildMod=false` → 0 错误 / 3 既有无关警告（用户仍在运行游戏占用 `.tmod`，未打包）。
 - **未验证/风险**：实际游戏中增幅器/碎片通过 `GetTotalDamage` 的继承行为与静态仿真是否逐点一致（尤其 MagicSummonHybrid/SummonMeleeSpeed、ADAPt/EscADAPe 同时改变类型与 Flat/Additive 的边界）；`RefreshOffenseAfterAugments` 通过一次 `GetWeaponDamage` 触发重算，需实机确认无副作用；联机/多人未验证。
 
+## 13. 修复记录：护甲穿透与法术穿透分离（2026-12-25 17:xx，分支 `fix/separate-penetration`）
+
+- **改动**：数据 `penPct` → `armorPenPct`/`magicPenPct`（MortalReminder=15 护甲；SorcerersShoes=8、VoidStaff=20、Shadowflame=8 法术）；`EquipmentDef/Profile/StatSystem/Catalog/balance_sheet/本地化/EquipmentItem/EquipmentDevCommand` 拆分两字段、两 caps（Vanilla 30/Calamity 35 各自独立）与展示；`AdApHelper.IsMagicalDamageClass`；`EquipmentPlayer` 按 item/proj DamageType 传 `magicalHit`，`ApplyWeaponHitModifiers` 只加对应类型穿透、破甲仅物理；`MayhemPlayer` 把 `magical` 传给 Silver/Gold `ModifyHitNPC`（Erosion 护甲穿透仅物理；ThreadtheNeedle 双 18% 各自命中）；生成器/SCHEMA/README/DECISIONS/本地化（Erosion/ThreadtheNeedle 描述）同步；`verify_calamity.py` 字段清单更新。
+- **验证**：`verify_equipment.py --skip-build --skip-gen --strict` → **PASS 71 / FAIL 0 / WARN 7 / INFO 11**（新增护甲/法术穿透分离断言：命中二选一、破甲仅物理、Erosion 仅物理、ThreadtheNeedle 双 18%、数据 4 件归属、旧 PenPct/CapPenPct/StatPen 无残留；更新 schema/本地化/聚合断言）；`verify_calamity.py` → **PASS 13/13**；`dotnet build ... -p:BuildMod=false` → 0 错误 / 3 既有无关警告；`generate_equipment.py` 47/47 校验通过并生成最新 Catalog/balance_sheet/本地化。
+- **未验证/风险**：用户仍在运行游戏占用 `.tmod`，未打包/进游戏；实际物理/魔法命中穿透与非暴击/暴击/破甲/ThreadtheNeedle/Erosion 的实机数值需冒烟或实机确认（尤其 tModLoader `ScalingArmorPenetration` 对魔法伤害的防御结算是否与物理一致——按引擎统一防御实现，静态/逻辑层已按对应类型注入）。多人同步未验证。
+
 ## 9. Lead 收尾补丁记录（12:37，新模型验收后）
 
 - **仅手持封顶**：`EquipmentPlayer.ModifyWeaponDamage` 入口加入 `if (Player == null || !ReferenceEquals(item, Player.HeldItem)) return;`；非手持 `GetWeaponDamage` 查询不再受当前装备封顶影响，缓存写回只在手持时发生。已重跑 `verify_equipment.py --skip-build --skip-gen --strict` → **PASS 70 / FAIL 0 / WARN 7 / INFO 11**（脚本对入口门控/缓存路径检查均通过）；`generate_equipment.py --check --strict` 47/47；`build_tml.ps1` 0 错误 / 3 既有警告；`verify_calamity.py` 13/13。

@@ -807,7 +807,7 @@
       "local": {
         "ad": 35,
         "critChancePct": 20,
-        "penPct": 15
+        "armorPenPct": 15
       },
       "passive": "MortalReminder",
       "tooltip": {

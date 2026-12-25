@@ -559,7 +559,7 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
                 Tags = new[] { "AD", "Crit", "Penetration", "Grievous" },
                 Passive = "MortalReminder",
                 HasFlavor = true,
-                Local = new EquipmentStats { Ad = 35f, CritChancePct = 20f, PenPct = 15f },
+                Local = new EquipmentStats { Ad = 35f, CritChancePct = 20f, ArmorPenPct = 15f },
                 CalamityLocal = null,
                 Recipe = new EquipmentRecipe
                 {
@@ -722,7 +722,7 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
                 Tags = new[] { "AP", "Penetration" },
                 Passive = null,
                 HasFlavor = true,
-                Local = new EquipmentStats { Ap = 95f, PenPct = 20f },
+                Local = new EquipmentStats { Ap = 95f, MagicPenPct = 20f },
                 CalamityLocal = null,
                 Recipe = new EquipmentRecipe
                 {
@@ -787,7 +787,7 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
                 Tags = new[] { "AP", "Penetration", "Execute" },
                 Passive = "Shadowflame",
                 HasFlavor = true,
-                Local = new EquipmentStats { Ap = 110f, PenPct = 8f },
+                Local = new EquipmentStats { Ap = 110f, MagicPenPct = 8f },
                 CalamityLocal = null,
                 Recipe = new EquipmentRecipe
                 {
@@ -1385,7 +1385,7 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
                 Tags = new[] { "AP", "Penetration", "Boots" },
                 Passive = null,
                 HasFlavor = true,
-                Local = new EquipmentStats { Ap = 15f, MoveSpeedPct = 8f, PenPct = 8f },
+                Local = new EquipmentStats { Ap = 15f, MoveSpeedPct = 8f, MagicPenPct = 8f },
                 CalamityLocal = null,
                 Recipe = new EquipmentRecipe
                 {
