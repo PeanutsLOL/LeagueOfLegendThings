@@ -134,6 +134,12 @@ INFO（10 条，非缺陷）：
 旧模型（`local.adPct/apPct` 百分比注入武器伤害 + ADAPt/EscAPADe 0.8 转换 + `ApplyOffense` + 旧 HUD/Atma 0.15% AD/12%/Rabadon +20.8%/70% 等）在 11:13 快照通过静态验收 PASS 102/FAIL 0/WARN 5/INFO 7（`generate --check --strict` 47/47、`build_tml.ps1` 0 错 3 警、38/38 数值断言；无头服务器无灾厄/灾厄 2.2.4 冒烟 47 件/37 效果/47+42 配方 0 跳过），期间发现并修复 Grievous 衰减/不恢复、韧性 x/(1+x)、FrozenHeart Boss 6%、NameKey、冲突聊天提示、Atma 转化丢失/防御预留、效果层 caps 绕过（Reserve*Room）、Trinity 伤害基数、Zhonya 文案/冷却、配方回退、BOTRK 灾厄 0.5s ICD、balance_sheet `calamity_recipe`、Boots 移速、roles、`ApplyWeaponHitModifiers` 入口守卫、Heartsteel/BlackHole 灾厄上限等。**上述旧 AD/AP 数值口径/断言已被 12:04 用户直接 AD/AP 改版取代，不应再作为当前验收依据**；保留的唯一性/暴击/穿透/韧性/重伤/吸血/防递归/隔离/配方与配置回退/硬依赖/图标/配方/本地化等契约已在新模型中回归通过（§3）。旧验收的多人/范围/重伤口径等运行期风险仍在 §6。
 
 
+## 10. 修复记录：武器 40% 按伤害类型归属（2026-12-25 17:xx，分支 `fix/adap-weapon-type`）
+
+- **改动**：`EquipmentStatSystem.ComputeFinalAd/Ap` 增加 `bool magicalWeapon`：物理武器只把 `0.4×W` 计入 AD（`AP=0.6×G_AP`）；魔法/召唤武器只把 `0.4×W` 计入 AP（`AD=0.6×G_AD`）；异类装备属性仍计入对应 AD/AP；`AD+AP = 0.4W + 0.6(G_AD+G_AP)` 不变，因此 `y(x)`/`P=min(W,y)` 仅通过总和无变化（但空装/纯防御面板降至 `0.36W`/`0.40W`）。`EquipmentPlayer` 在 `RefreshOffenseFromHeldWeapon`（`AdApHelper.IsMagicalWeapon(held)`）与 `ModifyWeaponDamage`（`IsMagicalWeapon(item)`）按当前有效类型传入；HUD 悬停双语说明与 `SCHEMA.md`/`DECISIONS.md`/README 已更新。
+- **验证**：`verify_equipment.py --skip-build --skip-gen --strict` → **PASS 70 / FAIL 0 / WARN 7 / INFO 11**（脚本公式/示例/不变量/缓存断言已更新为类型归属：15 组示例 + 随机不变量、异类装备、按类型 split）；`dotnet build -p:BuildMod=false` 编译 0 错误 / 3 既有警告（用户当时运行游戏占用 `.tmod`，未重新打包/冒烟）。
+- **平衡提示**：见 DECISIONS 示例；空装/7 件纯防御面板为此前双属性同加版本的 36%/40%（原来 72%/80%）；如需维持旧裸装手感，可调 `PanelCurveBaseFactor`（0.9→更高）或装备权重，待用户确认。
+
 ## 9. Lead 收尾补丁记录（12:37，新模型验收后）
 
 - **仅手持封顶**：`EquipmentPlayer.ModifyWeaponDamage` 入口加入 `if (Player == null || !ReferenceEquals(item, Player.HeldItem)) return;`；非手持 `GetWeaponDamage` 查询不再受当前装备封顶影响，缓存写回只在手持时发生。已重跑 `verify_equipment.py --skip-build --skip-gen --strict` → **PASS 70 / FAIL 0 / WARN 7 / INFO 11**（脚本对入口门控/缓存路径检查均通过）；`generate_equipment.py --check --strict` 47/47；`build_tml.ps1` 0 错误 / 3 既有警告；`verify_calamity.py` 13/13。

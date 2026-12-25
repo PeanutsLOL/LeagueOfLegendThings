@@ -138,18 +138,23 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             };
         }
 
-        /// <summary>最终 AD = 0.4 × 手持武器原始面板 W + 0.6 × 装备 AD 合计。</summary>
-        public static float ComputeFinalAd(float weaponBasePanel, float gearAd)
+        /// <summary>
+        /// 最终 AD：只有物理武器把 0.4 × 武器原始面板计入 AD；魔法 / 召唤武器只计 0.6 × 装备 AD。
+        /// </summary>
+        public static float ComputeFinalAd(float weaponBasePanel, float gearAd, bool magicalWeapon)
         {
-            return WeaponAdApWeight * Math.Max(0f, weaponBasePanel)
-                + EquipmentAdApWeight * Math.Max(0f, gearAd);
+            float weaponShare = magicalWeapon ? 0f : WeaponAdApWeight * Math.Max(0f, weaponBasePanel);
+            return weaponShare + EquipmentAdApWeight * Math.Max(0f, gearAd);
         }
 
-        /// <summary>最终 AP = 0.4 × 手持武器原始面板 W + 0.6 × 装备 AP 合计（含 Rabadon 乘区）。</summary>
-        public static float ComputeFinalAp(float weaponBasePanel, float gearAp)
+        /// <summary>
+        /// 最终 AP：只有魔法 / 召唤武器把 0.4 × 武器原始面板计入 AP；物理武器只计 0.6 × 装备 AP。
+        /// 装备 AP 合计已含 Rabadon 乘区。
+        /// </summary>
+        public static float ComputeFinalAp(float weaponBasePanel, float gearAp, bool magicalWeapon)
         {
-            return WeaponAdApWeight * Math.Max(0f, weaponBasePanel)
-                + EquipmentAdApWeight * Math.Max(0f, gearAp);
+            float weaponShare = magicalWeapon ? WeaponAdApWeight * Math.Max(0f, weaponBasePanel) : 0f;
+            return weaponShare + EquipmentAdApWeight * Math.Max(0f, gearAp);
         }
 
         /// <summary>x 归一化：x = 有效装备件数（0/1 件均视为 1），N = 7，返回 (x-1)/(N-1) ∈ [0,1]。</summary>
