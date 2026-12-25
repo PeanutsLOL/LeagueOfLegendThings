@@ -54,6 +54,10 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
         public float MagicalDamageBonus { get; private set; }
         /// <summary>基础封顶面板 P=min(W,y(x)) 叠加 AD/AP 增伤后的有效武器面板：P×(1+武器对应类型增伤)。</summary>
         public float EffectiveWeaponPanel { get; private set; }
+        /// <summary>海克斯来源（属性锻造器固定点数 + 增幅器 Additive/适应之力/AP% 等）计入最终 AD 的点数。</summary>
+        public float HexAd { get; private set; }
+        /// <summary>海克斯来源（属性锻造器固定点数 + 增幅器 Additive/适应之力/AP% 等）计入最终 AP 的点数。</summary>
+        public float HexAp { get; private set; }
         /// <summary>当前装备提供的直接 AD 合计（含 Atma 等效果层转化，受 CapAd 封顶）。</summary>
         public float GearAd => (Stats?.Ad ?? 0f) + _effectAdBonus;
         /// <summary>当前装备提供的直接 AP 合计（含 Rabadon 乘区，受 CapAp 封顶）。</summary>
@@ -289,6 +293,29 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             RefreshOffenseFromHeldWeapon();
         }
 
+        /// <summary>
+        /// 增幅器/锻造器在 PostUpdateMiscEffects 施加完 AD/AP 相关 Additive/Flat 后刷新缓存（供 HUD/命令当 tick 看到海克斯 AD/AP）。
+        /// 走一次当前手持武器 GetWeaponDamage（会触发 ModifyWeaponDamage 的重算与缓存写回），不修改其它系统。
+        /// </summary>
+        public void RefreshOffenseAfterAugments()
+        {
+            if (Player == null) return;
+            Item held = Player.HeldItem;
+            if (held == null || held.IsAir || held.damage <= 0)
+            {
+                ClearOffenseCache();
+                return;
+            }
+            try
+            {
+                _ = Player.GetWeaponDamage(held);
+            }
+            catch
+            {
+                RefreshOffenseFromHeldWeapon();
+            }
+        }
+
         private void ClearOffenseCache()
         {
             BaseWeaponPanel = 0f;
@@ -298,28 +325,73 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             PhysicalDamageBonus = 0f;
             MagicalDamageBonus = 0f;
             EffectiveWeaponPanel = 0f;
+            HexAd = 0f;
+            HexAp = 0f;
             _offenseCacheTick = uint.MaxValue;
+        }
+
+        /// <summary>
+        /// 由原始武器面板（含海克斯直接 Additive/Flat，不含本 tick 的 AD/AP 增伤注入）结算最终 AD/AP/面板：
+        /// - 海克斯（锻造器固定点数 + 增幅器 %AD/AP/适应之力/AP%/ADAPt/EscAPADe 等）从伤害类别读取
+        ///   `GetPhysicalFlat/MagicalFlat` 与 `GetPhysicalBonus/MagicalBonus - AD/AP 增伤注入`；
+        /// - 海克斯百分点折算：`hex = flat + pct × unitW`，其中 `unitW` 为剥离本类型海克斯直接加成后的武器原始面板；
+        /// - 最终 AD/AP = 武器类型基础贡献(由 unitW) + 装备 60% + hexAD/AP；
+        /// - `P = min(含海克斯直接加成的武器面板, y(FinalAd, FinalAp, x))`；AD/AP 增伤比例只按基础部分计算，
+        ///   避免海克斯直接 Additive 与 AD/AP 增伤重复计数。
+        /// </summary>
+        private void ComputeOffenseFromRaw(float rawWeaponPanel, bool magicalWeapon)
+        {
+            if (rawWeaponPanel < 0f) rawWeaponPanel = 0f;
+            float injectedPhys = CurrentInjectedPhysicalBonus;
+            float injectedMag = CurrentInjectedMagicalBonus;
+            float physFlat = Math.Max(0f, AdApHelper.GetPhysicalFlat(Player));
+            float magFlat = Math.Max(0f, AdApHelper.GetMagicalFlat(Player));
+            float physPct = Math.Max(0f, AdApHelper.GetPhysicalBonus(Player) - injectedPhys);
+            float magPct = Math.Max(0f, AdApHelper.GetMagicalBonus(Player) - injectedMag);
+            float matchingFlat = magicalWeapon ? magFlat : physFlat;
+            float matchingPct = magicalWeapon ? magPct : physPct;
+            float unitW = rawWeaponPanel > 0f
+                ? Math.Max(0f, (rawWeaponPanel - matchingFlat) / (1f + matchingPct))
+                : 0f;
+
+            float gearAd = GearAd;
+            float gearAp = GearAp;
+            float baseAd = EquipmentStatSystem.ComputeFinalAd(unitW, gearAd, magicalWeapon);
+            float baseAp = EquipmentStatSystem.ComputeFinalAp(unitW, gearAp, magicalWeapon);
+            float hexAd = physFlat + physPct * unitW;
+            float hexAp = magFlat + magPct * unitW;
+            float ad = baseAd + hexAd;
+            float ap = baseAp + hexAp;
+            float panel = EquipmentStatSystem.ComputeFinalWeaponPanel(rawWeaponPanel, ad, ap, ActiveEquipmentCount);
+            float physicalBonus = EquipmentStatSystem.ComputeDamageBonus(baseAd);
+            float magicalBonus = EquipmentStatSystem.ComputeDamageBonus(baseAp);
+            float weaponBonus = magicalWeapon ? magicalBonus : physicalBonus;
+            float effectivePanel = panel * (1f + weaponBonus);
+
+            BaseWeaponPanel = rawWeaponPanel;
+            FinalAd = ad;
+            FinalAp = ap;
+            FinalWeaponPanel = panel;
+            PhysicalDamageBonus = physicalBonus;
+            MagicalDamageBonus = magicalBonus;
+            EffectiveWeaponPanel = effectivePanel;
+            HexAd = hexAd;
+            HexAp = hexAp;
+            _offenseCacheTick = Main.GameUpdateCount;
         }
 
         private void CacheOffense(float basePanel, bool magicalWeapon, bool updatePanelCache)
         {
-            float gearAd = GearAd;
-            float gearAp = GearAp;
-            float ad = EquipmentStatSystem.ComputeFinalAd(basePanel, gearAd, magicalWeapon);
-            float ap = EquipmentStatSystem.ComputeFinalAp(basePanel, gearAp, magicalWeapon);
             if (updatePanelCache)
             {
-                BaseWeaponPanel = basePanel;
-                FinalAd = ad;
-                FinalAp = ap;
-                FinalWeaponPanel = EquipmentStatSystem.ComputeFinalWeaponPanel(basePanel, ad, ap, ActiveEquipmentCount);
-                PhysicalDamageBonus = EquipmentStatSystem.ComputeDamageBonus(ad);
-                MagicalDamageBonus = EquipmentStatSystem.ComputeDamageBonus(ap);
-                float weaponBonus = magicalWeapon ? MagicalDamageBonus : PhysicalDamageBonus;
-                EffectiveWeaponPanel = FinalWeaponPanel * (1f + weaponBonus);
-                _offenseCacheTick = Main.GameUpdateCount;
+                ComputeOffenseFromRaw(basePanel, magicalWeapon);
             }
         }
+
+        /// <summary>本 tick 由 AD/AP 增伤注入的物理/魔法 Additive（未注入时为 0）。</summary>
+        public float CurrentInjectedPhysicalBonus => _injectionTick == Main.GameUpdateCount ? _injectedPhysicalBonus : 0f;
+        /// <summary>本 tick 由 AD/AP 增伤注入的魔法 Additive（未注入时为 0）。</summary>
+        public float CurrentInjectedMagicalBonus => _injectionTick == Main.GameUpdateCount ? _injectedMagicalBonus : 0f;
 
         /// <summary>由 <see cref="EquipmentStatSystem.ApplyOffense"/> 在 PostUpdateEquips 记录本 tick 对伤害类别的增伤注入量。</summary>
         internal void RecordDamageInjection(float physicalBonus, float magicalBonus, uint tick)
@@ -379,29 +451,12 @@ namespace LeagueOfLegendThings.Content.Systems.Equipment
             if (w <= 0.0001f)
             {
                 w = total;
-                injected = 0f;
             }
-            float gearAd = GearAd;
-            float gearAp = GearAp;
-            float ad = EquipmentStatSystem.ComputeFinalAd(w, gearAd, magicalWeapon);
-            float ap = EquipmentStatSystem.ComputeFinalAp(w, gearAp, magicalWeapon);
-            float panel = EquipmentStatSystem.ComputeFinalWeaponPanel(w, ad, ap, ActiveEquipmentCount);
-            float physicalBonus = EquipmentStatSystem.ComputeDamageBonus(ad);
-            float magicalBonus = EquipmentStatSystem.ComputeDamageBonus(ap);
-            float weaponBonus = magicalWeapon ? magicalBonus : physicalBonus;
-            float target = panel * (1f + weaponBonus);
+            ComputeOffenseFromRaw(w, magicalWeapon);
+            float target = EffectiveWeaponPanel;
 
             if (MathF.Abs(target - total) > 0.0001f)
                 ScaleWeaponDamageModifier(ref damage, total, target);
-
-            BaseWeaponPanel = w;
-            FinalWeaponPanel = panel;
-            FinalAd = ad;
-            FinalAp = ap;
-            PhysicalDamageBonus = physicalBonus;
-            MagicalDamageBonus = magicalBonus;
-            EffectiveWeaponPanel = target;
-            _offenseCacheTick = Main.GameUpdateCount;
         }
 
         /// <summary>

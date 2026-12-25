@@ -235,6 +235,13 @@ namespace LeagueOfLegendThings.Content.UI
                     ep.PhysicalDamageBonus * 100f,
                     ep.MagicalDamageBonus * 100f);
                 lines.Add((bonusLine, new Color(214, 168, 150), scale));
+                if (ep.HexAd > 0.0001f || ep.HexAp > 0.0001f)
+                {
+                    string hexLine = Language.GetTextValue(
+                        "Mods.LeagueOfLegendThings.UI.AdApHud.TooltipHex",
+                        ep.HexAd, ep.HexAp);
+                    lines.Add((hexLine, new Color(206, 178, 232), scale));
+                }
             }
             lines.Add((line3, new Color(155, 158, 170), scale * 0.9f));
 
