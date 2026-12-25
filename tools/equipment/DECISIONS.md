@@ -97,3 +97,35 @@
 - **装备层上限**：`CapAd` Vanilla 400 / Calamity 450；`CapAp` Vanilla 700 / Calamity 800；`Aggregate` 对直接 AD/AP 合计封顶（Rabadon ×1.30 在 AP 封顶前生效）；`MultAd/MultAp` Calamity ×1.10。`AtmasReckoning` 每 1% 总暴击 +0.5 AD（最多 +40），经 `ReserveAdRoom` 计入装备 AD 合计与 CapAd，不再经由物理伤害类注入。
 - **移除旧注入**：删除 `EquipmentStatSystem.ApplyOffense` 与 `GetEffectiveOffenseForHud`，`MayhemPlayer.PostUpdateEquips` 不再注入装备百分比；`ADAPt/EscAPADe` 的手持武器类型转换、固定点数转换与其它系统保持原样（不再叠加装备百分比转换）。`NashorsToothEffect` 改用新 `GetAp`（直接 AP）计算 15% 法术强度加成。
 - **HUD / 开发命令**：左下角 HUD 显示 `AD`/`AP`（四舍五入整数；按当前武器类型分别由武器 40% + 装备 60% 得出，异类装备仍计入）；悬停显示 `AD = 0.4×物理武器面板 + 0.6×装备AD`（法术/召唤武器只计装备 AD）、`AP = 0.4×法术/召唤武器面板 + 0.6×装备AP`（物理武器只计装备 AP）、装备直接 AD/AP 贡献与 `武器面板 W→P（x 件数）`。`/equipstats` 打印直接 AD/AP、W、P、`x/N`、`g(t)`、`y(x)` 与装备合计，便于实机核对。
+
+
+## 2026-12-25 AD/AP 增伤恢复：伤害类别 Additive 注入（用户确认口径）
+
+> 用户反馈：“目前 AD/AP 的增伤未生效，只有吃 AD/AP 的装备才生效，这并非我想要的”；在确认选项中选定 **“恢复伤害类别注入”**：把 AD/AP 换算回伤害类别 Additive，让武器与吃 `GetPhysicalBonus/GetMagicalBonus` 的符文/增幅器生效，**装备固定 proc 仍不吃**。并授权提出更平衡的换算算法。
+
+### 实现
+
+- **递减换算公式**：`DamageBonusHalfPoint = 200f`；`ComputeDamageBonus(stat) = stat / (stat + 200)`（stat≤0 → 0）。
+  - `AD → 物理类增伤`（`AdApHelper.AddAd`，Melee/Ranged/Throwing/Default）；`AP → 魔法/召唤类增伤`（`AdApHelper.AddAp`，Magic/Summon，Hybrid 继承抵消）；均以 Additive 百分比加到伤害类别。
+  - 为什么用递减 `x/(x+K)` 而非直接 `x%` 或旧线性百分比：AD/AP 现在是直接点数（空装 40、满装物理 244 / 法术 460+），若直接当百分比使用会达到 +244%/+460% 的乘数爆炸；`x/(x+K)` 单调、凹性递减、天然封顶 100%，K=200 时：
+    - AD=40（空装 W=100 物理）→ **+16.7%**；AD=85（1×IE）→ **+29.8%**；AD=118（2×AD）→ **+37.1%**；AD=244（6×AD）→ **+55.0%**；AD=324（6×AD W=300）→ **+61.8%**。
+    - AP=40（空装法术 W=100）→ **+16.7%**；AP=460（6×AP+死亡之帽封顶）→ **+69.7%**；AP=540（W=300）→ **+73.0%**。
+    - 与旧装备层上限（+60% 物理 / +70% 法术）量级基本一致，但不再线性爆炸，也不会在高 AD/AP 时突然失效。
+- **面板与增伤的关系**：`P = min(W, y(x))` 仍是基础面板封顶值（不把增伤塞进 W 以免循环/重复封顶）；有效武器面板 `Effective = P × (1 + weaponBonus)`，武器按当前有效类型取 `PhysicalDamageBonus` 或 `MagicalDamageBonus`（ADAPt/EscAPADe 转换后自动取对应类型）。`ModifyWeaponDamage` 先把入参 `StatModifier` 的 `Additive` 减去本 tick 注入量还原未注入 W，再算出 `P`、增伤与 `target=P×(1+bonus)`，把最终 `StatModifier` 精确缩放到 target（可升可降；`ScaleWeaponDamageModifier` 支持 Flat 边界）。
+- **注入时机与单次注入**：`MayhemPlayer.PostUpdateEquips` 末尾在 `RestoreConvertedItemType → ApplyHeldWeaponConversion` 之后调用 `EquipmentStatSystem.ApplyOffense(Player)`；记录注入 tick/数值（`EquipmentPlayer.RecordDamageInjection`），下一次 `UpdateEquips` 前引擎已重置伤害类别，避免重复滚动。`RefreshOffenseFromHeldWeapon` 在注入前以 `_skipPanelHook` 读原始 W；`EnsureOffenseCache` 同一 tick 复用缓存，避免注入后重算 W 造成循环。
+- **生效范围**：武器命中（`GetWeaponDamage`/`ModifyWeaponDamage`）；`RuneDamageHelper.GetHeldWeaponBonus` 读取的 Additive 含注入增伤（符文生效）；读 `GetPhysicalBonus/GetMagicalBonus` 的增幅器（LightemUp、Zealot、WarlockJuicebox 等）也看到注入增伤；`GetWeaponDamage` 的装备效果（Trinity/Galeforce 等）同样按有效面板提升。**装备 proc（`EquipmentDamage.Deal/DealPercentHp` 的固定值/%生命）不经过伤害类别，仍不吃 AD/AP 增伤**（用户确认口径，后续如需可另开 PR）。
+- **HUD/命令**：悬停新增 `AD/AP damage bonus: 物理 +X% / 法术 +Y%` 与增伤后有效面板；`/equipstats` 的 `[Panel]` 增加 `effectivePanel` 与 `AD/AP bonus`。
+
+### 数值样例（对齐 §2026-12-25 类型归属版本）
+
+| 场景 | AD/AP | 增伤 | P=min(W,y) | 有效面板（实际武器命中） |
+|---|---|---|---|---|
+| 物理空装 W=100 | AD=40, AP=0 | 物理 +16.7% | 36 | 42.0 |
+| 物理 1×IE W=100 | AD=85, AP=0 | 物理 +29.8% | 76.5 | 99.3 |
+| 物理 2×AD W=100 | AD=118, AP=0 | 物理 +37.1% | 100 | 137.1 |
+| 物理 6×AD W=100 | AD=244, AP=0 | 物理 +55.0% | 100 | 155.0 |
+| 物理 6×AD W=300 | AD=324, AP=0 | 物理 +61.8% | 300 | 485.5 |
+| 法术 6×AP W=100 | AP=460 | 法术 +69.7% | 100 | 169.7 |
+| 7 件纯防御 W=100 | AD=40, AP=0 | 物理 +16.7% | 40 | 46.7 |
+
+> 平衡观察：空装/纯防御虽然面板 P 低（0.36W/0.40W），但 AD/AP 增伤提供 +16.7% 后裸装约 0.42W；1 件 IE 后约 0.99W，6 件 AD 约 1.55W（旧模型约 1.6W），法术满装约 1.70W（旧约 1.7W）。若希望提高裸装/纯防御下限，可把 `PanelCurveBaseFactor` 从 0.9 上调（如 1.4–1.8）或把 `DamageBonusHalfPoint` 调小（如 150）；当前保留用户给定曲线系数，仅提出建议。

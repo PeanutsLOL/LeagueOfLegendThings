@@ -3056,7 +3056,7 @@ def audit_core_new(manifest_by_id, all_data, effects):
         fail("核心/属性聚合与上限", "EffectiveStats 未按 MultAd/MultAp 缩放直接 AD/AP 或缺少 CalamityLocal 覆写分支")
 
     # ---- 4.5 旧模型移除检查（C# 代码/数据/生成物/本地化/生成器） ----
-    old_tokens = ["ApplyOffense", "GetEffectiveOffenseForHud", "ConvertedAdFactor", "ConvertedApFactor",
+    old_tokens = ["GetEffectiveOffenseForHud", "ConvertedAdFactor", "ConvertedApFactor",
                   "AdPct", "ApPct", "adPct", "apPct", "StatAdPct", "StatApPct", "EffectAdPctBonus",
                   "CapAdPct", "CapApPct", "ReserveAdPctRoom"]
     leftovers = []
@@ -3079,11 +3079,13 @@ def audit_core_new(manifest_by_id, all_data, effects):
     if leftovers:
         fail("核心/旧模型移除", "仍残留旧 adPct/apPct 模型引用（代码/数据/生成物/本地化/生成器）: " + ", ".join(leftovers[:12]))
     else:
-        ok("核心/旧模型移除", "旧 adPct/apPct 模型已彻底移除：Content C#（去注释后）无 ApplyOffense/GetEffectiveOffenseForHud/ConvertedAdFactor/ConvertedApFactor/AdPct/ApPct/StatAdPct/StatApPct/EffectAdPctBonus/CapAdPct/CapApPct；数据/灾厄配方/manifest/balance_sheet/Catalog/双语 hjson/生成器均无 adPct/apPct 残留（仅 docs 历史说明保留）")
+        ok("核心/旧模型移除", "旧 adPct/apPct 模型已彻底移除：Content C#（去注释后）无 GetEffectiveOffenseForHud/ConvertedAdFactor/ConvertedApFactor/AdPct/ApPct/StatAdPct/StatApPct/EffectAdPctBonus/CapAdPct/CapApPct；数据/灾厄配方/manifest/balance_sheet/Catalog/双语 hjson/生成器均无 adPct/apPct 残留（仅 docs 历史说明保留）；ApplyOffense 现为 AD/AP→伤害类别 Additive 增伤注入（stat/(stat+200)）")
 
-    # ---- 4.6 不再向伤害类别注入装备 Additive；ADAPt/EscAPADe 转换保持 ----
+    # ---- 4.6 AD/AP 增伤恢复：仅 EquipmentStatSystem.ApplyOffense 向伤害类别注入 Additive；ADAPt/EscAPADe 转换保持 ----
     inj = []
     for p in list(EQUIP_DIR.rglob("*.cs")) + list(ITEMS_DIR.rglob("*.cs")):
+        if p.name == "EquipmentStatSystem.cs":
+            continue
         c = strip_cs_comments(read_text(p))
         for pat in (r"AdApHelper\.AddAd\(", r"AdApHelper\.AddAp\(", r"AdApHelper\.AddFlatAd\(", r"AdApHelper\.AddFlatAp\(",
                     r"GetDamage\([^)]*\)\s*\+=", r"\.Flat\s*\+="):
@@ -3092,16 +3094,31 @@ def audit_core_new(manifest_by_id, all_data, effects):
     if inj:
         fail("核心/不再注入伤害类别", "Equipment 目录仍向伤害类别 Additive/Flat 注入或修改 GetDamage(): " + "; ".join(inj[:8]))
     else:
-        ok("核心/不再注入伤害类别", "Equipment 目录（核心/效果/物品）无 AdApHelper.AddAd/AddAp/AddFlat* 调用、无 GetDamage().Additive/Flat 写入：装备 AD/AP 只经 GearAd/GearAp → 最终 AD/AP 与 ModifyWeaponDamage 面板缩放生效")
+        stat_c = strip_cs_comments(read_text(p_stat))
+        apply_body = find_method_body(stat_c, r"public static void ApplyOffense\(Player player\)")
+        apply_ok = (apply_body is not None
+                    and "float physicalBonus = Math.Max(0f, ep.PhysicalDamageBonus);" in apply_body[0]
+                    and "float magicalBonus = Math.Max(0f, ep.MagicalDamageBonus);" in apply_body[0]
+                    and "AdApHelper.AddAd(player, physicalBonus);" in apply_body[0]
+                    and "AdApHelper.AddAp(player, magicalBonus);" in apply_body[0]
+                    and "ep.RecordDamageInjection(physicalBonus, magicalBonus, Main.GameUpdateCount);" in apply_body[0])
+        check(apply_ok, "核心/不再注入伤害类别",
+              "Equipment 目录仅 EquipmentStatSystem.ApplyOffense 调用 AddAd(physicalBonus)/AddAp(magicalBonus) 并记录注入 tick；其余核心/效果/物品无 AddAd/AddAp/AddFlat/GetDamage 写入",
+              "ApplyOffense 未按 AD→物理、AP→魔法注入并记录注入 tick")
     pue = find_method_body(cs[p_mayhem], r"public override void PostUpdateEquips\(\)")
-    if pue and "ApplyOffense" not in pue[0] and "EquipmentStatSystem" not in pue[0] and "RestoreConvertedItemType()" in pue[0] and "ApplyHeldWeaponConversion()" in pue[0] and "EnableAramMayhemRune" in pue[0]:
-        ok("核心/ADAPt-EscAPADe", "MayhemPlayer.PostUpdateEquips：已移除 ApplyOffense/装备百分比注入；仍 RestoreConvertedItemType → (EnableAramMayhemRune && !HasShardholder && SilverAugment) ApplyHeldWeaponConversion；ADAPt/EscAPADe 类型转换与固定点数转移保持不变")
+    if pue and "RestoreConvertedItemType();" in pue[0] and "ApplyHeldWeaponConversion();" in pue[0] and "EquipmentStatSystem.ApplyOffense(Player);" in pue[0]:
+        i_rest = pue[0].find("RestoreConvertedItemType();")
+        i_conv = pue[0].find("ApplyHeldWeaponConversion();")
+        i_app = pue[0].find("EquipmentStatSystem.ApplyOffense(Player);")
+        check(0 <= i_rest < i_conv < i_app, "核心/ADAPt-EscAPADe",
+              "MayhemPlayer.PostUpdateEquips：RestoreConvertedItemType → (EnableAramMayhemRune && !HasShardholder && SilverAugment) ApplyHeldWeaponConversion → EquipmentStatSystem.ApplyOffense(Player)（类型转换之后注入 AD/AP 增伤）",
+              "PostUpdateEquips 调用顺序应为 Restore → Convert → ApplyOffense")
     else:
-        fail("核心/ADAPt-EscAPADe", "MayhemPlayer.PostUpdateEquips 未按新模型（无 ApplyOffense，仅保留类型转换/固定点数转移）")
-    # RuneDamageHelper 只读当前总伤害 Additive/Flat（新模型下不含装备百分比）；装备面板经 GetWeaponDamage→P 体现在武器基础伤害
+        fail("核心/ADAPt-EscAPADe", "MayhemPlayer.PostUpdateEquips 缺少 RestoreConvertedItemType → ApplyHeldWeaponConversion → ApplyOffense 链")
+    # RuneDamageHelper 只读当前总伤害 Additive/Flat（现含 ApplyOffense 注入的物理/魔法 AD/AP 增伤）
     shared = "RuneDamageHelper" in raw[p_rune] and "GetTotalDamage(held.DamageType)" in cs[p_rune] and "Equipment" not in cs[p_rune]
     if shared:
-        info("核心/符文与增幅器叠加", "RuneDamageHelper.GetHeldWeaponBonus 仍读 GetTotalDamage(held.DamageType).Additive + Flat/held.damage；新模型下装备不再写 Additive，故符文/增幅器只吃自身与其它系统加成；武器面板（含装备）由 GetWeaponDamage→P 进入武器基础伤害。ADAPt/EscAPADe 的固定点数转移仍基于锻体/增幅器 Flat。叠加数值 UNVERIFIED-RUNTIME")
+        info("核心/符文与增幅器叠加", "RuneDamageHelper.GetHeldWeaponBonus 读 GetTotalDamage(held.DamageType).Additive + Flat/held.damage；ApplyOffense 将 AD/AP 换算为物理/魔法 Additive 注入后，武器、符文与吃 GetPhysicalBonus/GetMagicalBonus 的增幅器都会吃到增伤；固定装备 proc 仍独立结算。ADAPt/EscAPADe 的固定点数转移仍基于锻体/增幅器 Flat。叠加数值 UNVERIFIED-RUNTIME")
     else:
         warn("核心/符文与增幅器叠加", "RuneDamageHelper 出现 Equipment 引用或不再只读 GetTotalDamage，请核对")
 
@@ -3112,6 +3129,9 @@ def audit_core_new(manifest_by_id, all_data, effects):
         ("public float FinalWeaponPanel { get; private set; }", "FinalWeaponPanel 只读缓存"),
         ("public float FinalAd { get; private set; }", "FinalAd 只读缓存"),
         ("public float FinalAp { get; private set; }", "FinalAp 只读缓存"),
+        ("public float PhysicalDamageBonus { get; private set; }", "PhysicalDamageBonus 只读缓存"),
+        ("public float MagicalDamageBonus { get; private set; }", "MagicalDamageBonus 只读缓存"),
+        ("public float EffectiveWeaponPanel { get; private set; }", "EffectiveWeaponPanel 只读缓存"),
         ("public float GearAd => (Stats?.Ad ?? 0f) + _effectAdBonus;", "GearAd = Stats.Ad + Atma 等效果层预留"),
         ("public float GearAp => Stats?.Ap ?? 0f;", "GearAp = Stats.Ap（已含 Rabadon 乘区/上限）"),
         ("public int ActiveEquipmentCount => ActiveDefs.Count;", "ActiveEquipmentCount = ActiveDefs.Count"),
@@ -3153,7 +3173,7 @@ def audit_core_new(manifest_by_id, all_data, effects):
                 fail("核心/AD-AP 注入与缓存", f"RefreshOffenseFromHeldWeapon 缺少：{desc}")
                 okp = False
         if all(c for _, c in need):
-            ok("核心/AD-AP 注入与缓存", "RefreshOffenseFromHeldWeapon：空手/非伤害物品 ClearOffenseCache→0；否则 _skipPanelHook=true 下 Player.GetWeaponDamage(held) 取 W（异常回退 held.damage），finally 复位，再按 AdApHelper.IsMagicalWeapon(held) 归属武器 40% 调 CacheOffense(w, magical, true)；EnsureOffenseCache 走同一路径")
+            ok("核心/AD-AP 注入与缓存", "RefreshOffenseFromHeldWeapon：空手/非伤害物品 ClearOffenseCache→0；否则 _skipPanelHook=true 下 Player.GetWeaponDamage(held) 取 W（异常回退 held.damage），finally 复位，再按 AdApHelper.IsMagicalWeapon(held) 归属武器 40% 调 CacheOffense(w, magical, true)；CacheOffense 同时缓存 PhysicalDamageBonus/MagicalDamageBonus/EffectiveWeaponPanel 与缓存 tick")
     else:
         fail("核心/AD-AP 注入与缓存", "未找到 RefreshOffenseFromHeldWeapon/EnsureOffenseCache")
         okp = False
@@ -3164,19 +3184,21 @@ def audit_core_new(manifest_by_id, all_data, effects):
         need = [
             ("_skipPanelHook 入口 return", "if (_skipPanelHook) return;" in mb),
             ("item null/damage<=0 return", "if (item == null || item.damage <= 0) return;" in mb),
-            ("w = damage.ApplyTo(item.damage) 取当前原始面板", "float w = damage.ApplyTo(item.damage);" in mb and "if (w <= 0.0001f) return;" in mb),
+            ("total = damage.ApplyTo(item.damage) 取入参当前面板", "float total = damage.ApplyTo(item.damage);" in mb and "if (total <= 0.0001f) return;" in mb),
+            ("按物品伤害类别取回本 tick AD/AP 注入量并还原未注入的原始 W", "float injected = GetInjectedDamageBonusForItem(item);" in mb and "new StatModifier(" in mb and "Math.Max(0f, damage.Additive - injected)" in mb and "float w = raw.ApplyTo(item.damage);" in mb),
             ("gearAd=GearAd, gearAp=GearAp", "float gearAd = GearAd;" in mb and "float gearAp = GearAp;" in mb),
             ("按 item 类型：ad=ComputeFinalAd(w,gearAd,magicalWeapon), ap=ComputeFinalAp(w,gearAp,magicalWeapon)", "bool magicalWeapon = AdApHelper.IsMagicalWeapon(item);" in mb and "float ad = EquipmentStatSystem.ComputeFinalAd(w, gearAd, magicalWeapon);" in mb and "float ap = EquipmentStatSystem.ComputeFinalAp(w, gearAp, magicalWeapon);" in mb),
             ("panel=ComputeFinalWeaponPanel(w,ad,ap,ActiveEquipmentCount)", "float panel = EquipmentStatSystem.ComputeFinalWeaponPanel(w, ad, ap, ActiveEquipmentCount);" in mb),
-            ("仅 panel < w-ε 时 ScaleWeaponDamageModifier(ref damage,w,panel)", "if (panel < w - 0.0001f)" in mb and "ScaleWeaponDamageModifier(ref damage, w, panel);" in mb),
-            ("仅手持物品更新缓存（ReferenceEquals(item, Player.HeldItem)）", "ReferenceEquals(item, Player.HeldItem)" in mb and "BaseWeaponPanel = w;" in mb and "FinalWeaponPanel = panel;" in mb and "FinalAd = ad;" in mb and "FinalAp = ap;" in mb),
+            ("AD/AP 增伤：physicalBonus=ComputeDamageBonus(ad), magicalBonus=ComputeDamageBonus(ap)，武器按类型取增伤、target=panel×(1+weaponBonus)", "float physicalBonus = EquipmentStatSystem.ComputeDamageBonus(ad);" in mb and "float magicalBonus = EquipmentStatSystem.ComputeDamageBonus(ap);" in mb and "float weaponBonus = magicalWeapon ? magicalBonus : physicalBonus;" in mb and "float target = panel * (1f + weaponBonus);" in mb),
+            ("total 与 target 有差时 ScaleWeaponDamageModifier(ref damage,total,target)（可升可降）", "if (MathF.Abs(target - total) > 0.0001f)" in mb and "ScaleWeaponDamageModifier(ref damage, total, target);" in mb),
+            ("仅手持物品更新缓存（ReferenceEquals(item, Player.HeldItem)）与增伤/有效面板", "ReferenceEquals(item, Player.HeldItem)" in mb and "BaseWeaponPanel = w;" in mb and "FinalWeaponPanel = panel;" in mb and "FinalAd = ad;" in mb and "FinalAp = ap;" in mb and "EffectiveWeaponPanel = target;" in mb),
         ]
         for desc, cond in need:
             if not cond:
                 fail("核心/AD-AP 注入与缓存", f"ModifyWeaponDamage 缺少/不符：{desc}")
                 okp = False
         if all(c for _, c in need):
-            ok("核心/AD-AP 注入与缓存", "ModifyWeaponDamage：_skipPanelHook 早退；item 有效且 w=damage.ApplyTo(item.damage)>0；按 GearAd/GearAp 计算 ad/ap/panel=min(W,y(x))；仅 panel<W 时缩放 StatModifier；仅对 Player.HeldItem 写回四项缓存（HUD/命令/GetWeaponDamage 一致）")
+            ok("核心/AD-AP 注入与缓存", "ModifyWeaponDamage：_skipPanelHook 早退；total=damage.ApplyTo(item.damage)>0；按类别减回本 tick Additive 注入量还原未注入 W；按 GearAd/GearAp 与类型算 ad/ap/panel=min(W,y)；增伤 bonus=stat/(stat+200)、target=panel×(1+武器增伤)；有差时把 StatModifier 缩放到 target（可升可降）；仅对 Player.HeldItem 写回缓存与增伤/有效面板")
     else:
         fail("核心/AD-AP 注入与缓存", "未找到 ModifyWeaponDamage override")
         okp = False
@@ -3195,7 +3217,7 @@ def audit_core_new(manifest_by_id, all_data, effects):
             m["f"] = max(0.0, target)
             return m
         factor = (target - m["f"]) / nonflat
-        m["m"] *= min(max(factor, 0.0), 1.0)
+        m["m"] *= max(factor, 0.0)
         return m
     sim_ok = True
     cases = [
@@ -3204,6 +3226,8 @@ def audit_core_new(manifest_by_id, all_data, effects):
         ({"b": 10, "a": 1.15, "m": 1.05, "f": 50}, 100, 200.0, 120.0),  # target below Flat? flat=50, P>=? use target 30
         ({"b": 0, "a": 1.3, "m": 1.0, "f": 80}, 100, 150.0, 110.0),   # flat 80, target 110
         ({"b": 0, "a": 1.0, "m": 1.0, "f": 90}, 100, 150.0, 60.0),    # target 60 < flat 90
+        ({"b": 0, "a": 1.0, "m": 1.0, "f": 0}, 100, 100.0, 150.0),     # AD/AP 增伤：放大到 150
+        ({"b": 0, "a": 1.0, "m": 1.0, "f": 30}, 100, 100.0, 150.0),    # 含 Flat 向上放大
     ]
     # rebuild 3rd case target below flat: W=current=126.875, P=40 (<flat 50) etc.
     cases[2] = ({"b": 10, "a": 1.15, "m": 1.05, "f": 50}, 100, 40.0, 40.0)
@@ -3216,7 +3240,7 @@ def audit_core_new(manifest_by_id, all_data, effects):
             fail("核心/AD-AP 面板缩放数学", f"TML StatModifier 语义仿真失败：{m} base={base} current={cur:.4f} target={target} → {got:.4f}")
     # 非 Flat 部分为 0 且 target>flat 的边界
     if sim_ok:
-        ok("核心/AD-AP 面板缩放数学", "ScaleWeaponDamageModifier 数学验证（按 tML StatModifier.ApplyTo=(base+Base)·Additive·Multiplicative+Flat、*=只缩放 Multiplicative）：对 Additive/Multiplicative/Base/Flat 组合，缩放后 final 精确等于 target=P；target≤Flat 分支（*=0 后 Flat=target）与非 Flat 分支均成立；未缩放时保持 W。当前 5 组含 Flat 边界用例全部精确到 1e-3")
+        ok("核心/AD-AP 面板缩放数学", "ScaleWeaponDamageModifier 数学验证（按 tML StatModifier.ApplyTo=(base+Base)·Additive·Multiplicative+Flat、*=只缩放 Multiplicative）：对 Additive/Multiplicative/Base/Flat 组合，缩放后 final 精确等于 target（可降为 P，也可因 AD/AP 增伤升到 P×(1+bonus)）；target≤Flat 分支（*=0 后 Flat=target）、非 Flat 分支与向上放大分支均成立；未缩放时保持 W。当前 7 组含 Flat 边界与向上放大用例全部精确到 1e-3")
 
     # ---- 4.8 Atma / Rabadon / Nashor 专项 ----
     at_t = strip_cs_comments(read_text(EFFECTS_DIR / "W3" / "AtmasReckoningEffect.cs"))

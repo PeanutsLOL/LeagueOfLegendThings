@@ -244,8 +244,11 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
             if (ModContent.GetInstance<RuneConfig>().EnableAramMayhemRune && !HasShardholder && !string.IsNullOrEmpty(SilverAugment))
                 ApplyHeldWeaponConversion();
 
-            // 2026-12-25 直接 AD/AP 改版：装备不再向伤害类别注入 Additive 百分比；
-            // 最终 AD/AP 与武器面板（min(W, y(x))）由 EquipmentPlayer 的 ModifyWeaponDamage 钩子统一结算。
+            // 2026-12-25 直接 AD/AP 改版 + 伤害类别注入恢复：
+            // 先由 EquipmentPlayer.UpdateEquips 以未注入的原始面板 W 结算最终 AD/AP 与 P=min(W, y(x))，
+            // 再在类型转换之后把 AD/AP 换算成物理/魔法伤害类别 Additive 增伤注入（bonus = stat/(stat+200)），
+            // 使武器命中、吃 GetPhysicalBonus/GetMagicalBonus 的符文/增幅器都吃到 AD/AP 增伤。
+            EquipmentStatSystem.ApplyOffense(Player);
         }
 
         /// <summary>

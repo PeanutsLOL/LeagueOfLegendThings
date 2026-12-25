@@ -73,8 +73,8 @@
 
 | 字段 | 单位 | 上限（Vanilla profile） | 说明 |
 |---|---|---|---|
-| `ad` | 点（`60` = +60 攻击力） | 100 | **直接 AD**（2026-12-25 改版）：不再注入伤害类别 Additive；参与 `最终AD = 0.4×W + 0.6×装备AD合计` 与面板曲线；工具提示直接显示 `+{0} 攻击力` |
-| `ap` | 点（`80` = +80 法术强度） | 150 | **直接 AP**：同上式（`AP 同理`）；Rabadon 的 `ApTotalMultiplier ×1.30` 对装备 AP 合计生效后再封顶 |
+| `ad` | 点（`60` = +60 攻击力） | 100 | **直接 AD**（2026-12-25 改版）：参与 `最终AD = 0.4×物理W + 0.6×装备AD合计`、面板曲线，并经 `ApplyOffense` 换算为物理伤害类别 Additive 增伤 `AD/(AD+200)`；工具提示直接显示 `+{0} 攻击力` |
+| `ap` | 点（`80` = +80 法术强度） | 150 | **直接 AP**：法术/召唤武器 `最终AP = 0.4×W + 0.6×装备AP合计`；并换算为魔法/召唤伤害类别 Additive 增伤 `AP/(AP+200)`；Rabadon 的 `ApTotalMultiplier ×1.30` 对装备 AP 合计生效后再封顶 |
 | `attackSpeedPct` | 百分点（`12` = +12%） | 45 | 加法攻速 |
 | `attackSpeedTarget` | 字符串 | — | `Physical`（默认，近战+远程）/ `Magic` / `All` |
 | `critChancePct` | 百分点（`25` = +25%） | 75 | 总暴击率可超过 100%，装备层只封顶 +75 |
@@ -93,7 +93,7 @@
 > **AD/AP 模型（2026-12-25 用户改版，取代原 `adPct/apPct` 百分比模型）**：
 > - **武器 40% 按武器伤害类型归属**：物理武器（Melee/Ranged/Throwing/Default）→ `最终AD = 0.4 × W + 0.6 × 装备AD合计`，`最终AP = 0.6 × 装备AP合计`；魔法/召唤武器（Magic/Summon/MagicSummonHybrid/SummonMeleeSpeed）→ `最终AP = 0.4 × W + 0.6 × 装备AP合计`，`最终AD = 0.6 × 装备AD合计`；`W` = 未穿装备时的手持武器原始面板。异类装备属性（物理武器上的 AP 装、法术武器上的 AD 装）仍计入对应属性。
 > - `最终武器面板 = min(W, y(x))`；`y(x) = (AD+AP)×0.9 + Δ×g((x-1)/(N-1))`，`g(t)=t^p`，`p=0.75`，`Δ = 0.10×(AD+AP)`，`N=7`，`x = clamp(有效装备件数, 1, 7)`。等价于 `y = (AD+AP)×(0.9 + 0.1×t^0.75)`，其中 `AD+AP = 0.4×W + 0.6×(装备AD+装备AP)`。空装时 `P=0.36×W`，7 件纯防御装 `P=0.40×W`，AD/AP 装备按曲线把面板拉回 `W` 且不会超过 `W`。
-> - `最终AD/AP` 与 `最终武器面板` 由 `EquipmentStatSystem` 计算、`EquipmentPlayer.ModifyWeaponDamage` 应用；装备不再向伤害类别注入 Additive。HUD 同时显示 AD/AP 与面板变化。
+> - `最终AD/AP` 与 `最终武器面板` 由 `EquipmentStatSystem` 计算、`EquipmentPlayer.ModifyWeaponDamage` 应用；**AD/AP 增伤（恢复伤害类别注入）**：`ApplyOffense` 将 `AD→物理类别`、`AP→魔法/召唤类别` 按递减公式 `bonus = stat/(stat+200)` 注入 Additive（`K=200`）；武器命中、吃 `GetPhysicalBonus/GetMagicalBonus` 的符文/增幅器均生效。基础面板仍 `P=min(W,y)`，有效武器面板为 `P×(1+武器类型增伤)`；装备固定 proc 仍走独立固定值/百分比结算，不吃该增伤。HUD 同时显示 AD/AP、面板变化与两条增伤百分比。
 > - 装备 AD/AP 合计上限：Vanilla AD 400 / AP 700；Calamity AD 450 / AP 800；Calamity 下直接 AD/AP 基础值 ×1.10。Atma 的暴击转 AD（每 1% 暴击 +0.5 AD，最多 +40）计入装备 AD 合计并受上限约束。
 > - **AD/AP 取值**：采用 `lr.ad` / `lr.ap`（Data Dragon 16.24.1 原始值）作为直接点数；`SteraksGage` 的 16.24.1 快照无基础 AD 词条，沿用其旧版 40 AD 作为 `local.ad: 40`（LR 保持原样，不伪造）。其余属性（攻速/暴击/生命/防御/法力/移速/吸血/治疗护盾/穿透/韧性/急速）仍按 §5.2 折算。
 > - 其他属性折算参考（§5.2）：攻速 `LR×0.30`、暴击率 `×1.0`、暴击伤害 `LR×0.50`（百分点→倍率）、生命 `LR×0.20`、护甲 `×0.35`+魔抗 `×0.25`→防御、法力 `LR×0.25`、移速 `LR×0.25`、吸血 `×0.50`、治疗护盾 `×0.40`、穿透 `×0.50`、韧性 `×0.35`、技能急速 `CDR=AH/(100+AH)`。
