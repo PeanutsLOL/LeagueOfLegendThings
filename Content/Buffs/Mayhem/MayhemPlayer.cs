@@ -244,6 +244,11 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
             if (ModContent.GetInstance<RuneConfig>().EnableAramMayhemRune && !HasShardholder && !string.IsNullOrEmpty(SilverAugment))
                 ApplyHeldWeaponConversion();
 
+            // ADAPt/EscAPADe 已在上面改变 HeldItem.DamageType（并转移固定点）；
+            // 先按转换后的有效类型刷新武器面板/AD/AP 与增伤归属缓存，再做伤害类别注入，
+            // 避免缓存与注入沿用转换前的武器类型（Copilot review PR #3）。
+            Player.GetModPlayer<EquipmentPlayer>().RefreshOffenseFromHeldWeapon();
+
             // 2026-12-25 直接 AD/AP 改版 + 伤害类别注入恢复：
             // 先由 EquipmentPlayer.UpdateEquips 以未注入的原始面板 W 结算最终 AD/AP 与 P=min(W, y(x))，
             // 再在类型转换之后把 AD/AP 换算成物理/魔法伤害类别 Additive 增伤注入（bonus = stat/(stat+200)），

@@ -3106,13 +3106,14 @@ def audit_core_new(manifest_by_id, all_data, effects):
               "Equipment 目录仅 EquipmentStatSystem.ApplyOffense 调用 AddAd(physicalBonus)/AddAp(magicalBonus) 并记录注入 tick；其余核心/效果/物品无 AddAd/AddAp/AddFlat/GetDamage 写入",
               "ApplyOffense 未按 AD→物理、AP→魔法注入并记录注入 tick")
     pue = find_method_body(cs[p_mayhem], r"public override void PostUpdateEquips\(\)")
-    if pue and "RestoreConvertedItemType();" in pue[0] and "ApplyHeldWeaponConversion();" in pue[0] and "EquipmentStatSystem.ApplyOffense(Player);" in pue[0]:
+    if pue and "RestoreConvertedItemType();" in pue[0] and "ApplyHeldWeaponConversion();" in pue[0] and "RefreshOffenseFromHeldWeapon();" in pue[0] and "EquipmentStatSystem.ApplyOffense(Player);" in pue[0]:
         i_rest = pue[0].find("RestoreConvertedItemType();")
         i_conv = pue[0].find("ApplyHeldWeaponConversion();")
+        i_ref = pue[0].find("Player.GetModPlayer<EquipmentPlayer>().RefreshOffenseFromHeldWeapon();")
         i_app = pue[0].find("EquipmentStatSystem.ApplyOffense(Player);")
-        check(0 <= i_rest < i_conv < i_app, "核心/ADAPt-EscAPADe",
-              "MayhemPlayer.PostUpdateEquips：RestoreConvertedItemType → (EnableAramMayhemRune && !HasShardholder && SilverAugment) ApplyHeldWeaponConversion → EquipmentStatSystem.ApplyOffense(Player)（类型转换之后注入 AD/AP 增伤）",
-              "PostUpdateEquips 调用顺序应为 Restore → Convert → ApplyOffense")
+        check(0 <= i_rest < i_conv < i_ref < i_app, "核心/ADAPt-EscAPADe",
+              "MayhemPlayer.PostUpdateEquips：RestoreConvertedItemType → ApplyHeldWeaponConversion → 按转换后有效类型 RefreshOffenseFromHeldWeapon → EquipmentStatSystem.ApplyOffense（避免 ADAPt/EscAPADe 沿用转换前缓存/注入错误类型，PR #3 review 修复）",
+              "PostUpdateEquips 调用顺序应为 Restore → Convert → RefreshOffenseFromHeldWeapon → ApplyOffense")
     else:
         fail("核心/ADAPt-EscAPADe", "MayhemPlayer.PostUpdateEquips 缺少 RestoreConvertedItemType → ApplyHeldWeaponConversion → ApplyOffense 链")
     # RuneDamageHelper 只读当前总伤害 Additive/Flat（现含 ApplyOffense 注入的物理/魔法 AD/AP 增伤）
