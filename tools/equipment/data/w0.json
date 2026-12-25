@@ -256,7 +256,7 @@
       },
       "local": {
         "ap": 15,
-        "penPct": 8,
+        "magicPenPct": 8,
         "moveSpeedPct": 8
       },
       "passive": null,

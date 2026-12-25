@@ -57,7 +57,8 @@ namespace LeagueOfLegendThings.Content.Commands
                 $"CritDmg +{F(s.CritDamageBonus)}/{F(profile.CapCritDamageBonus)} HP {s.MaxLife}/{profile.CapMaxLife} Def {s.Defense}/{profile.CapDefense} " +
                 $"Mana {s.Mana}/{profile.CapMana} Regen {F(s.ManaRegen)}/{F(profile.CapManaRegen)} Move {F(s.MoveSpeed * 100)}/{F(profile.CapMoveSpeed * 100)}% " +
                 $"Vamp {F(s.VampPct)}/{F(profile.CapVampPct)}% HealShield {F(s.HealShieldPct)}/{F(profile.CapHealShieldPct)}% " +
-                $"Pen {F(s.PenPct)}/{F(profile.CapPenPct)}% Tenacity {F(s.TenacityPct)}/{F(profile.CapTenacityPct)}% Haste {F(s.Haste)} (CDR {F(s.HasteCdr * 100)}%)",
+                $"ArmorPen {F(s.ArmorPenPct)}/{F(profile.CapArmorPenPct)}% MagicPen {F(s.MagicPenPct)}/{F(profile.CapMagicPenPct)}% " +
+                $"Tenacity {F(s.TenacityPct)}/{F(profile.CapTenacityPct)}% Haste {F(s.Haste)} (CDR {F(s.HasteCdr * 100)}%)",
                 190, 235, 200);
 
             AdApHelper.GetCurrentAdAp(player, out int ad, out int ap);
@@ -69,9 +70,11 @@ namespace LeagueOfLegendThings.Content.Commands
             float g = (float)Math.Pow(EquipmentStatSystem.PanelCurveProgress(pieces), EquipmentStatSystem.PanelCurveExponent);
             float curveY = EquipmentStatSystem.ComputePanelCurveValue(ep.FinalAd, ep.FinalAp, pieces);
             Main.NewText(
-                $"[Panel] held={heldName} baseW={F(ep.BaseWeaponPanel)} finalPanel={F(ep.FinalWeaponPanel)} (GetWeaponDamage={player.GetWeaponDamage(player.HeldItem)}) | " +
+                $"[Panel] held={heldName} baseW={F(ep.BaseWeaponPanel)} finalPanel={F(ep.FinalWeaponPanel)} effectivePanel={F(ep.EffectiveWeaponPanel)} (GetWeaponDamage={player.GetWeaponDamage(player.HeldItem)}) | " +
                 $"AD={F(ep.FinalAd)}≈{ad} AP={F(ep.FinalAp)}≈{ap} | gearAD={F(ep.GearAd)} gearAP={F(ep.GearAp)} | " +
+                $"hexAD={F(ep.HexAd)} hexAP={F(ep.HexAp)} | " +
                 $"x={Math.Clamp(pieces, 1, EquipmentStatSystem.PanelCurveMaxPieces)}/{EquipmentStatSystem.PanelCurveMaxPieces} g(t)={F(g)} y(x)={F(curveY)} min(W,y)={F(ep.FinalWeaponPanel)} | " +
+                $"AD/AP bonus: phys +{F(ep.PhysicalDamageBonus * 100)}% magic +{F(ep.MagicalDamageBonus * 100)}% | " +
                 $"physBonus={F(physBonus * 100)}% magicBonus={F(magicBonus * 100)}% runeHeldBonus={F(heldBonus * 100)}%",
                 235, 220, 170);
 

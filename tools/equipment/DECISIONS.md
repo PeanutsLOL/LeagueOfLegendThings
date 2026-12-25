@@ -97,3 +97,91 @@
 - **装备层上限**：`CapAd` Vanilla 400 / Calamity 450；`CapAp` Vanilla 700 / Calamity 800；`Aggregate` 对直接 AD/AP 合计封顶（Rabadon ×1.30 在 AP 封顶前生效）；`MultAd/MultAp` Calamity ×1.10。`AtmasReckoning` 每 1% 总暴击 +0.5 AD（最多 +40），经 `ReserveAdRoom` 计入装备 AD 合计与 CapAd，不再经由物理伤害类注入。
 - **移除旧注入**：删除 `EquipmentStatSystem.ApplyOffense` 与 `GetEffectiveOffenseForHud`，`MayhemPlayer.PostUpdateEquips` 不再注入装备百分比；`ADAPt/EscAPADe` 的手持武器类型转换、固定点数转换与其它系统保持原样（不再叠加装备百分比转换）。`NashorsToothEffect` 改用新 `GetAp`（直接 AP）计算 15% 法术强度加成。
 - **HUD / 开发命令**：左下角 HUD 显示 `AD`/`AP`（四舍五入整数；按当前武器类型分别由武器 40% + 装备 60% 得出，异类装备仍计入）；悬停显示 `AD = 0.4×物理武器面板 + 0.6×装备AD`（法术/召唤武器只计装备 AD）、`AP = 0.4×法术/召唤武器面板 + 0.6×装备AP`（物理武器只计装备 AP）、装备直接 AD/AP 贡献与 `武器面板 W→P（x 件数）`。`/equipstats` 打印直接 AD/AP、W、P、`x/N`、`g(t)`、`y(x)` 与装备合计，便于实机核对。
+
+
+## 2026-12-25 AD/AP 增伤恢复：伤害类别 Additive 注入（用户确认口径）
+
+> 用户反馈：“目前 AD/AP 的增伤未生效，只有吃 AD/AP 的装备才生效，这并非我想要的”；在确认选项中选定 **“恢复伤害类别注入”**：把 AD/AP 换算回伤害类别 Additive，让武器与吃 `GetPhysicalBonus/GetMagicalBonus` 的符文/增幅器生效，**装备固定 proc 仍不吃**。并授权提出更平衡的换算算法。
+
+### 实现
+
+- **递减换算公式**：`DamageBonusHalfPoint = 200f`；`ComputeDamageBonus(stat) = stat / (stat + 200)`（stat≤0 → 0）。
+  - `AD → 物理类增伤`（`AdApHelper.AddAd`，Melee/Ranged/Throwing/Default）；`AP → 魔法/召唤类增伤`（`AdApHelper.AddAp`，Magic/Summon，Hybrid 继承抵消）；均以 Additive 百分比加到伤害类别。
+  - 为什么用递减 `x/(x+K)` 而非直接 `x%` 或旧线性百分比：AD/AP 现在是直接点数（空装 40、满装物理 244 / 法术 460+），若直接当百分比使用会达到 +244%/+460% 的乘数爆炸；`x/(x+K)` 单调、凹性递减、天然封顶 100%，K=200 时：
+    - AD=40（空装 W=100 物理）→ **+16.7%**；AD=85（1×IE）→ **+29.8%**；AD=118（2×AD）→ **+37.1%**；AD=244（6×AD）→ **+55.0%**；AD=324（6×AD W=300）→ **+61.8%**。
+    - AP=40（空装法术 W=100）→ **+16.7%**；AP=460（6×AP+死亡之帽封顶）→ **+69.7%**；AP=540（W=300）→ **+73.0%**。
+    - 与旧装备层上限（+60% 物理 / +70% 法术）量级基本一致，但不再线性爆炸，也不会在高 AD/AP 时突然失效。
+- **面板与增伤的关系**：`P = min(W, y(x))` 仍是基础面板封顶值（不把增伤塞进 W 以免循环/重复封顶）；有效武器面板 `Effective = P × (1 + weaponBonus)`，武器按当前有效类型取 `PhysicalDamageBonus` 或 `MagicalDamageBonus`（ADAPt/EscAPADe 转换后自动取对应类型）。`ModifyWeaponDamage` 先把入参 `StatModifier` 的 `Additive` 减去本 tick 注入量还原未注入 W，再算出 `P`、增伤与 `target=P×(1+bonus)`，把最终 `StatModifier` 精确缩放到 target（可升可降；`ScaleWeaponDamageModifier` 支持 Flat 边界）。
+- **注入时机与单次注入**：`MayhemPlayer.PostUpdateEquips` 在 `RestoreConvertedItemType → ApplyHeldWeaponConversion` **之后先调用 `EquipmentPlayer.RefreshOffenseFromHeldWeapon()`**，按转换后的有效武器类型重建 W/AD/AP/增伤归属缓存（修复 Copilot review PR #3：ADAPt 把物理武器临时转为 Magic/Summon、EscAPADe 把纯魔法武器转为物理类型后，不能沿用 `UpdateEquips` 时按旧类型缓存的 AD/AP 与注入类别），再调用 `EquipmentStatSystem.ApplyOffense(Player)`；记录注入 tick/数值（`EquipmentPlayer.RecordDamageInjection`），下一次 `UpdateEquips` 前引擎已重置伤害类别，避免重复滚动。`RefreshOffenseFromHeldWeapon` 在注入前以 `_skipPanelHook` 读原始 W；`EnsureOffenseCache` 同一 tick 复用缓存，避免注入后重算 W 造成循环。
+- **生效范围**：武器命中（`GetWeaponDamage`/`ModifyWeaponDamage`）；`RuneDamageHelper.GetHeldWeaponBonus` 读取的 Additive 含注入增伤（符文生效）；读 `GetPhysicalBonus/GetMagicalBonus` 的增幅器（LightemUp、Zealot、WarlockJuicebox 等）也看到注入增伤；`GetWeaponDamage` 的装备效果（Trinity/Galeforce 等）同样按有效面板提升。**装备 proc（`EquipmentDamage.Deal/DealPercentHp` 的固定值/%生命）不经过伤害类别，仍不吃 AD/AP 增伤**（用户确认口径，后续如需可另开 PR）。
+- **HUD/命令**：悬停新增 `AD/AP damage bonus: 物理 +X% / 法术 +Y%` 与增伤后有效面板；`/equipstats` 的 `[Panel]` 增加 `effectivePanel` 与 `AD/AP bonus`。
+
+### 数值样例（对齐 §2026-12-25 类型归属版本）
+
+| 场景 | AD/AP | 增伤 | P=min(W,y) | 有效面板（实际武器命中） |
+|---|---|---|---|---|
+| 物理空装 W=100 | AD=40, AP=0 | 物理 +16.7% | 36 | 42.0 |
+| 物理 1×IE W=100 | AD=85, AP=0 | 物理 +29.8% | 76.5 | 99.3 |
+| 物理 2×AD W=100 | AD=118, AP=0 | 物理 +37.1% | 100 | 137.1 |
+| 物理 6×AD W=100 | AD=244, AP=0 | 物理 +55.0% | 100 | 155.0 |
+| 物理 6×AD W=300 | AD=324, AP=0 | 物理 +61.8% | 300 | 485.5 |
+| 法术 6×AP W=100 | AP=460 | 法术 +69.7% | 100 | 169.7 |
+| 7 件纯防御 W=100 | AD=40, AP=0 | 物理 +16.7% | 40 | 46.7 |
+
+> 平衡观察：空装/纯防御虽然面板 P 低（0.36W/0.40W），但 AD/AP 增伤提供 +16.7% 后裸装约 0.42W；1 件 IE 后约 0.99W，6 件 AD 约 1.55W（旧模型约 1.6W），法术满装约 1.70W（旧约 1.7W）。若希望提高裸装/纯防御下限，可把 `PanelCurveBaseFactor` 从 0.9 上调（如 1.4–1.8）或把 `DamageBonusHalfPoint` 调小（如 150）；当前保留用户给定曲线系数，仅提出建议。
+
+
+## 2026-12-25 海克斯数值纳入最终 AD/AP（用户确认范围：锻造器 + 增幅器全部）
+
+> 用户反馈：“海克斯给的数值不会体现在 AD/AP 上”。确认口径：**属性锻造器固定 AD/AP（含全伤/信仰子碎片）+ 银/金/棱彩增幅器提供的 AD/AP、适应之力、AP%、ADAPt/EscAPADe 转换全部计入最终 AD/AP**。
+
+### 来源与提取
+
+- **固定点**：`GetPhysicalFlat = max(Melee/Ranged/Throwing/Default 的 Flat − Generic)`、`GetMagicalFlat = max(Magic/Summon 的 Flat − Generic)`。覆盖 `_cachedAD/_cachedAP`（属性锻造器 AD/AP/全伤/ Faith 子碎片）、`ADAPt/EscAPADe` 的固定点转移（`ApplyHeldWeaponConversion`）。
+- **百分比**：`GetPhysicalBonus/GetMagicalBonus` 扣除本 tick 由 `ApplyOffense` 注入的 AD/AP 增伤后，得到增幅器自身 Additive：BluntForce +20%、WitchfulThinking 5–20%、MasterofDuality 每层 1.5–4.5%、OminousPact 最多 30%、Goliath +15%、HandOfBaron +25% 适应之力、ADAPt/EscAPADe 的 +15% 与转换产生的 Additive 等。
+- **折算**：`hexAD = physFlat + physPct × unitW`，`hexAP = magFlat + magPct × unitW`；`unitW` 由当次原始武器面板（已减 AD/AP 增伤注入）剥离**当前武器类型**对应类别的海克斯直接 Additive/Flat 得到：`unitW = (rawWeaponPanel - matchingFlat) / (1 + matchingPct)`。
+- **最终公式**：`baseAD/AP = 类型归属公式(unitW, 装备)`；`FinalAD = baseAD + hexAD`，`FinalAP = baseAP + hexAP`。`P = min(rawWeaponPanel, y(FinalAD, FinalAP, x))`（rawWeaponPanel 含海克斯直接加成，仍符合 `P≤原始面板`）；有效面板 `P×(1+基础 AD/AP 增伤)`。AD/AP 增伤只按 `baseAD/baseAP` 计算，避免海克斯直接 Additive/Flat 再被 `stat/(stat+200)` 二次放大。
+- **刷新时机**：`EquipmentPlayer.ComputeOffenseFromRaw` 在 UpdateEquips / ModifyWeaponDamage 路径统一结算；`MayhemPlayer.PostUpdateMiscEffects` 在全部 `ApplyPassive/ApplyLatePassive` 后调用 `EquipmentPlayer.RefreshOffenseAfterAugments()`（走一次 `GetWeaponDamage` 触发 `ModifyWeaponDamage` 重算），保证 HUD/命令在当前 tick 就能看到海克斯 AD/AP，无需等命中。
+
+### 数值示例（W=100、x=0、无装备，物理/法术空装）
+
+| 海克斯来源 | 原始面板 raw | unitW | FinalAD | FinalAP | P | 有效面板 |
+|---|---|---|---|---|---|---|
+| 属性锻造器 AD +30（物理） | 130 | 100 | 40+30=70 | 0 | 63 | 73.5 |
+| BluntForce +20% AD（物理） | 120 | 100 | 40+20=60 | 0 | 54 | 63.0 |
+| BluntForce +20% + AD 碎片 +30 | 150 | 100 | 40+50=90 | 0 | 81 | 94.5 |
+| WitchfulThinking +20% AP（法术）+ AP 碎片 +30 | 150 | 100 | 0 | 40+50=90 | 81 | 94.5 |
+| 异类：物理武器 + AP 碎片 +30 | 100 | 100 | 40 | 30 | 63 | 73.5 |
+| 满 6 AD（G_AD=340）+ BluntForce + AD 碎片 +30 | 150 | 100 | 244+50=294 | 0 | 150 | 232.4 |
+
+> 结论：固定碎片 / 20% 增幅器按 `+30 AD` / `+20 AD` 名义值完整体现在 FinalAD/FinalAP（不再只通过 0.4×W 的 40% 隐性折算）；异类属性的海克斯也进入对应 AD/AP；获得 AD/AP 的海克斯会同步提高 `y(x)` 与面板。ADAPt/EscAPADe 的转换由 `GetPhysicalFlat/GetMagicalFlat` + `GetPhysicalBonus/GetMagicalBonus` 自动捕获（固定点转移、+15% 与转换 Additive），但两者同时出现在 AD/AP 上属按现有转换语义保留，实机如觉异常可再单独调。
+- **HUD/命令**：悬停新增 `海克斯加成：AD +X / AP +Y`；`/equipstats` 的 `[Panel]` 增加 `hexAD/hexAP`。
+
+
+## 2026-12-25 护甲穿透与法术穿透分离（用户反馈“穿甲和法穿共同生效”）
+
+### 问题
+
+此前只有一个 `penPct`/`PenPct`/`CapPenPct` 与单一 `ApplyWeaponHitModifiers` 注入：所有装备（凡性的提醒护甲穿透 + 虚空之杖/影焰/法师之靴法术穿透）的数值先相加，再对**所有**命中统一加到 `ScalingArmorPenetration`——导致物理命中吃到了法术穿透装的法穿、魔法命中吃到了凡性的提醒的穿甲，两类还共享一个 30%/35% 上限。Erosion 的护甲穿透也错误作用于魔法命中。
+
+### 修复
+
+- **数据与上限**：`penPct` 拆为 `armorPenPct` / `magicPenPct`；`EquipmentProfile` 拆为 `CapArmorPenPct`、`CapMagicPenPct`（均 Vanilla 30 / Calamity 35，**各自独立封顶**）、`MultArmorPenPct`/`MultMagicPenPct`=1；`EquipmentDef.EquipStatField`、`EquipmentStats`、`EquipmentStatBlock`、`EffectiveStats/Aggregate`、`EquipmentCatalog.Generated.cs`、`balance_sheet.csv`、本地化、工具提示、`/equipstats` 同步拆分。
+- **数据归属**：
+  - `MortalReminder.armorPenPct = 15`（AD 穿甲装）；
+  - `SorcerersShoes.magicPenPct = 8`、`VoidStaff.magicPenPct = 20`、`Shadowflame.magicPenPct = 8`（AP 法穿装）；
+  - 其余装备无穿透字段；旧 `penPct` 无残留。
+- **命中类型判定**：`AdApHelper.IsMagicalDamageClass(DamageClass)`（Magic/Summon/MagicSummonHybrid/SummonMeleeSpeed → 魔法，其余 → 物理），与 `IsMagicalWeapon`、`W1HitTypes.IsMagical` 一致。`EquipmentPlayer.ModifyHitNPCWithItem` 用 `item.DamageType`、`ModifyHitNPCWithProj` 用 `proj.DamageType` 求 `magicalHit` 并传给 `ApplyWeaponHitModifiers(..., magicalHit)`。
+- **命中注入**：`typePenPct = magicalHit ? Stats.MagicPenPct : Stats.ArmorPenPct`；只把对应一类按 `min(typePen/100, 1-cur)` 加法并入 `ScalingArmorPenetration`（Terraria 敌人统一防御，不加真实伤害；同一命中不会同时叠加两类装备穿透）。
+- **破甲**：`ApplyShredToHit`（Black Cleaver 等）只在 `!magicalHit` 时调用——护甲削减只折算到物理命中；魔法命中不借破甲。Black Cleaver 本身仍只由物理命中叠层（已有 `W1HitTypes.IsPhysical` 守卫）。
+- **增幅器**：`MayhemPlayer` 的 `ModifyHitNPCWithItem/Proj` 计算 `magical` 并传给 `SilverAugments/GoldAugments.ModifyHitNPC(..., bool magicalHit)`：
+  - `SilverAugments.Erosion`：护甲穿透只在 `!magicalHit` 时注入；侵蚀层数仍按任意伤害叠层（描述同步说明“护甲降低只对物理命中生效”）。
+  - `GoldAugments.ThreadtheNeedle`：同时给 18% 护甲穿透与 18% 法术穿透；物理命中只结算护甲穿透、魔法/召唤命中只结算法术穿透（同一命中只有对应一项 18%，不叠成 36%）。
+- **验证断言**：`verify_equipment.py` 更新 schema/字段/本地化/聚合上限/数据归属（4 件穿透装备映射）并新增分离断言：物理/魔法各取对应字段、破甲仅物理、Erosion 仅物理、ThreadtheNeedle 双 18%、旧 `PenPct/CapPenPct/StatPen` 无残留。
+
+### 数值影响
+
+- 全 AD 物伤 build 出凡性的提醒：仍 +15% 护甲穿透（与旧相同，不再额外混入 AP 装的法穿）。
+- 全 AP 法伤 build 出虚空/影焰/法师之靴：分别 +20/+8/+8，合计 36 但各自受 30% cap（实际法穿=30%）；物理命中不再吃到这 30%。
+- 混出 AD 穿甲装 + AP 法穿装：物理命中只吃 15% 护甲穿透，魔法命中只吃 30% 法术穿透（此前两类相加共享 30% 上限并同时作用于任意命中）。
+- 纯固定装备 proc 不经过 `ApplyWeaponHitModifiers`（无暴击/穿透/增伤），维持既有口径。

@@ -556,7 +556,9 @@ UI: {
 		TooltipDrag: 按住左键拖动位置；可在 设置 → 符文配置 中隐藏、缩放或锁定。
 		TooltipEquip: 装备提供：攻击力 +{0:0.#} / 法术强度 +{1:0.#}
 		TooltipEquipCalamity: 装备提供（灾厄）：攻击力 +{0:0.#} / 法术强度 +{1:0.#}
-		TooltipPanel: 武器面板：{0:0.#} → {1:0.#}（原始面板 {0:0.#} 封顶；x = {2}/{3} 件）
+		TooltipPanel: 武器面板：{0:0.#} → {1:0.#}（封顶 min(W, y)；x = {2}/{3} 件），AD/AP 增伤后有效面板 {4:0.#}
+        TooltipDamage: 基础 AD/AP 增伤：物理伤害 +{0:0.#}% / 法术伤害 +{1:0.#}%（不含海克斯直接加成；武器命中、符文与增幅器生效；装备固定 proc 不吃）
+        TooltipHex: 海克斯加成：攻击力 +{0:0.#} / 法术强度 +{1:0.#}（锻造器固定点 + 增幅器 AD/AP/适应之力/AP%/转换）
 	}
 
 	EquipmentHud: {
@@ -838,7 +840,7 @@ MayhemAugments: {
 
 		Erosion: {
 			DisplayName: 侵蚀
-			Description: 造成伤害会施加持续 4 秒的侵蚀：每层使目标护甲降低 1.5%，最多 20 层（30%），以护甲穿透结算。
+			Description: 造成伤害会施加持续 4 秒的侵蚀：每层使目标护甲降低 1.5%，最多 20 层（30%），以护甲穿透结算；护甲降低只对物理命中生效，魔法/召唤命中只吃法术穿透。
 		}
 
 		DiveBomber: {
@@ -985,7 +987,7 @@ MayhemAugments: {
 
 		ThreadtheNeedle: {
 			DisplayName: 穿针引线
-			Description: 获得 18% 护甲穿透和法术穿透。
+			Description: 获得 18% 护甲穿透和 18% 法术穿透（物理命中结算护甲穿透，魔法/召唤命中结算法术穿透）。
 		}
 
 		StatsOnStats: {
@@ -1421,7 +1423,8 @@ Equipment: {
 		StatMoveSpeed: "+{0}% 移动速度"
 		StatVamp: "+{0}% 生命偷取"
 		StatHealShield: "+{0}% 治疗与护盾强度"
-		StatPen: "+{0}% 护甲与法术穿透"
+		StatArmorPen: "+{0}% 护甲穿透"
+		StatMagicPen: "+{0}% 法术穿透"
 		StatTenacity: "+{0}% 韧性（减益时长缩短）"
 		StatHaste: "+{0} 技能急速"
 		ProfileCalamity: "灾厄联动配置"

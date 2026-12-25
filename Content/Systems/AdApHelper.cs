@@ -6,10 +6,11 @@ using LeagueOfLegendThings.Content.Systems.Equipment;
 namespace LeagueOfLegendThings.Content.Systems
 {
     /// <summary>
-    /// AD / AP 计算（2026-12-25 直接 AD/AP 改版）：
-    /// <c>最终 AD = 0.4 × 手持武器原始面板 W + 0.6 × 装备 AD 合计</c>；
-    /// <c>最终 AP = 0.4 × W + 0.6 × 装备 AP 合计</c>。
-    /// 两者均以武器原始面板的 40% 起算（AP 同理），再由 <see cref="EquipmentPlayer"/> 缓存。
+    /// AD / AP 计算（2026-12-25 直接 AD/AP 改版 + 类型归属）：
+    /// 物理武器 <c>AD = 0.4 × W + 0.6 × 装备 AD</c>、<c>AP = 0.6 × 装备 AP</c>；
+    /// 魔法/召唤武器 <c>AP = 0.4 × W + 0.6 × 装备 AP</c>、<c>AD = 0.6 × 装备 AD</c>。
+    /// 最终 AD/AP 经 <see cref="EquipmentStatSystem.ApplyOffense"/> 换算为物理/魔法伤害类别 Additive 增伤
+    /// （<c>stat/(stat+200)</c>）。由 <see cref="EquipmentPlayer"/> 缓存。
     /// </summary>
     public static class AdApHelper
     {
@@ -17,10 +18,20 @@ namespace LeagueOfLegendThings.Content.Systems
         public static bool IsMagicalWeapon(Item item)
         {
             if (item == null || item.IsAir || item.damage <= 0) return false;
-            return item.CountsAsClass(DamageClass.Magic)
-                || item.CountsAsClass(DamageClass.Summon)
-                || item.CountsAsClass(DamageClass.MagicSummonHybrid)
-                || item.CountsAsClass(DamageClass.SummonMeleeSpeed);
+            return IsMagicalDamageClass(item.DamageType);
+        }
+
+        /// <summary>
+        /// 伤害类别是否属于魔法 / 召唤系（对应法术穿透与 AP）；其余（Melee/Ranged/Throwing/Default 等）视为物理（对应护甲穿透与 AD）。
+        /// 与 <see cref="IsMagicalWeapon"/>、W1HitTypes.IsMagical 分类保持一致。
+        /// </summary>
+        public static bool IsMagicalDamageClass(DamageClass type)
+        {
+            if (type == null) return false;
+            return type.CountsAsClass(DamageClass.Magic)
+                || type.CountsAsClass(DamageClass.Summon)
+                || type.CountsAsClass(DamageClass.MagicSummonHybrid)
+                || type.CountsAsClass(DamageClass.SummonMeleeSpeed);
         }
 
         /// <summary>

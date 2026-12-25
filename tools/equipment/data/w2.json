@@ -224,7 +224,7 @@
       },
       "local": {
         "ap": 95,
-        "penPct": 20
+        "magicPenPct": 20
       },
       "passive": null,
       "tooltip": {
@@ -328,7 +328,7 @@
       },
       "local": {
         "ap": 110,
-        "penPct": 8
+        "magicPenPct": 8
       },
       "passive": "Shadowflame",
       "tooltip": {

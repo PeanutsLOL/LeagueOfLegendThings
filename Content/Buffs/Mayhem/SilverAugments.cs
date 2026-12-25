@@ -183,13 +183,15 @@ namespace LeagueOfLegendThings.Content.Buffs.Mayhem
 
         // ============ 命中前修正 ============
 
-        public static void ModifyHitNPC(MayhemPlayer mp, NPC target, ref NPC.HitModifiers modifiers)
+        public static void ModifyHitNPC(MayhemPlayer mp, NPC target, ref NPC.HitModifiers modifiers, bool magicalHit)
         {
             if (mp == null || mp.HasShardholder || string.IsNullOrEmpty(mp.SilverAugment)) return;
 
             switch (mp.SilverAugment)
             {
                 case "Erosion":
+                    // 侵蚀的护甲穿透只在物理命中生效；魔法/召唤命中只走法术穿透（穿甲与法穿分开）
+                    if (magicalHit) break;
                     float pen = Math.Min(0.30f, mp.erosionStacks * 0.015f);
                     modifiers.ScalingArmorPenetration += pen;
                     break;
